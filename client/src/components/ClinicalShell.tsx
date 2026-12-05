@@ -1,3 +1,4 @@
+import { ReadingProgress } from "@/components/HomeMotion";
 import { PrintOpen } from "@/components/PrintOpen";
 import { PrivacySchema } from "@/components/PrivacySchema";
 import { ExportFallback } from "@/components/ExportFallback";
@@ -144,7 +145,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
         })}
       </ol>
     </nav> : null}
-    <main key={location} id="main-content" tabIndex={-1}><PrintOpen /><ExportFallback lang={location.startsWith("/en") ? "en" : "fr"} />{children}{(normalizePath(location) === "/fr/confidentialite" || normalizePath(location) === "/en/privacy") ? <PrivacySchema lang={location.startsWith("/en") ? "en" : "fr"} /> : null}</main>
+    <main key={location} id="main-content" tabIndex={-1}><ReadingProgress /><PrintOpen /><ExportFallback lang={location.startsWith("/en") ? "en" : "fr"} />{children}{(normalizePath(location) === "/fr/confidentialite" || normalizePath(location) === "/en/privacy") ? <PrivacySchema lang={location.startsWith("/en") ? "en" : "fr"} /> : null}</main>
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-12">
         <div className="max-w-xl">
