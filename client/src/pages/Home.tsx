@@ -60,7 +60,6 @@ function SiteOverviewSection() {
 export default function Home() {
   useScrollReveal();
   return <ClinicalShell>
-    <ReadingProgress/>
     <div className="cn-editorial">
       <section className="cn-hero"><div className="container cn-hero-grid">
         <div><p className="cn-eyebrow"><span className="cn-small-rule"/> Recherche clinique · Repères & méthode</p><h1>Concevoir avec méthode.<br/><em>Comprendre à chaque étape.</em></h1><p className="cn-hero-intro">De la question scientifique aux vérifications du protocole, un espace pour apprendre, structurer et documenter votre réflexion.</p><div className="cn-hero-actions"><Link className="cn-action-primary" href="/fr/concevoir-un-essai">Concevoir un essai <ArrowRight size={18}/></Link><a className="cn-action-text" href="#orientation">Trouver mon point de départ <span aria-hidden="true">↓</span></a></div><ul className="cn-hero-reassurance"><li><CheckCircle2 size={16}/>Sources à portée de lecture</li><li><CheckCircle2 size={16}/>Sans données patient</li><li><CheckCircle2 size={16}/>Hypothèses à vérifier</li></ul></div>
