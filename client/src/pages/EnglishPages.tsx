@@ -55,7 +55,7 @@ export function useEnglishMeta(key: string, title: string, description: string, 
 
 export function EnShell({ children, current, frHref: frHrefProp }: { children: ReactNode; current: string; frHref?: string }) {
   const frHref = frHrefProp ?? enRoutes[current].fr;
-  return <div lang="en">
+  return <div lang="en"><ReadingProgress />
     <header className="sticky top-0 z-40 border-b border-[#dfe9e6]/90 bg-[#f8fbfa]/95">
       <div className="container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
         <Link href="/en" className="flex items-center gap-3 no-underline">
@@ -96,7 +96,7 @@ export function EnHome() {
   useScrollReveal();
   useEnglishMeta("home", "Clinical research, landmarks and method", "KAKÈLAB: a free site with landmarks and method for clinical research, from the scientific question to protocol checks. No patient data.");
   const h = enHome;
-  return <EnShell current="home"><ReadingProgress />
+  return <EnShell current="home">
     <div className="cn-editorial">
       <section className="cn-hero"><div className="container cn-hero-grid">
         <div><p className="cn-eyebrow"><span className="cn-small-rule" /> {h.eyebrow}</p><h1>{h.title1}<br /><em>{h.title2}</em></h1><p className="cn-hero-intro">{h.intro}</p>
