@@ -201,3 +201,9 @@ Carte standard blanche, rayon 12px, padding 24px. Variante card-tinted en bleu d
 
 - **Do :** bleu + encre pétrole + crème ; Cormorant Garamond pour les titres de guides ; pictogrammes avant les titres ; lisibilité mobile.
 - **Don't :** violet/néon, dégradés agressifs, ombres dures, capitales espacées pour les labels, plus de deux polices.
+
+## Alignement sur Café Bénin (5 décembre 2026)
+- Typographie : titres en Cormorant Garamond (600), texte en DM Sans 17 px, comme Café Bénin.
+- Surfaces crème (#fcfaf5), bordures chaudes (#e3dccf), cartes à rayon 14 px.
+- Accent conservé : bleu #17419c (identité KAKÈLAB, contraste validé).
+- Effets : barre de lecture sur toutes les pages, apparitions au défilement, compteurs des chiffres, bordure lumineuse sur la carte du hero. Tout est coupé si l'utilisateur demande moins d'animations (prefers-reduced-motion).
