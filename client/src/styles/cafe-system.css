@@ -1,0 +1,29 @@
+/* Système typographique et visuel aligné sur Café Bénin (DM Sans + Cormorant Garamond, surfaces crème, rayons 14 px).
+   Chargé en dernier. Les couleurs d'accent KAKÈLAB (bleu #17419c, bleu profond #1a304e) sont conservées. Rien n'est retiré du contenu. */
+:root{
+  --cn-font-sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cn-font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --cb-radius:14px; --cb-border:#e3dccf;
+}
+:root:not(.dark){ --cn-bg:#fcfaf5; --cn-surface-elevated:#f5f0e6; --cn-border:#e3dccf; }
+body{font-family:var(--cn-font-sans);font-size:17px;line-height:1.65;font-feature-settings:"kern","liga"}
+/* titres en serif, comme Café */
+:is(h1,h2,h3):not([class*="font-sans"]){font-family:var(--cn-font-serif)!important;font-weight:600!important;letter-spacing:-.01em!important}
+:is(h1,h2):not([class*="uppercase"]):not([class*="tracking"]){line-height:1.08!important}
+main h1{font-size:clamp(2.6rem,5.6vw,4.4rem)}
+.cn-editorial h2{font-size:clamp(2rem,3.8vw,3rem)}
+.cn-editorial h3,main h3{font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.2}
+:is(h4,h5){font-family:var(--cn-font-sans)}
+.cn-eyebrow,[class*="uppercase"][class*="tracking"]{font-family:var(--cn-font-sans);font-weight:700;letter-spacing:.14em}
+/* cartes : rayon et bordure chaude de Café */
+main :is([class*="rounded-2xl"][class*="border"],.pf-card,.cn-module-card){border-radius:var(--cb-radius);border-color:var(--cb-border)}
+:root:not(.dark) .cn-hero{background:radial-gradient(ellipse at 90% 75%,#efe9dc 0,transparent 55%),var(--cn-bg)}
+@media (prefers-reduced-motion:no-preference){
+  /* bordure lumineuse sur la carte clé (illustration du hero) */
+  @property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  @keyframes fx-rot{to{--fx-a:360deg}}
+  .cn-hero-figure{position:relative;border-radius:calc(var(--cb-radius) + 6px)}
+  .cn-hero-figure::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+    background:conic-gradient(from var(--fx-a),transparent 0 75%,#17419c 90%,transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:fx-rot 7s linear infinite}
+}
