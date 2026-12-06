@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
+import { recordVisit } from "@/lib/passport";
 import { breadcrumbFor, navGroups, normalizePath, type NavGroup } from "@/lib/navigation";
 
 function GroupPanel({ group, align, onNavigate }: { group: NavGroup; align: "left" | "right"; onNavigate: () => void }) {
@@ -43,6 +44,8 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const crumbs = breadcrumbFor(location, t);
   const current = normalizePath(location);
+
+  useEffect(() => { recordVisit(location); }, [location]);
 
   useEffect(() => {
     setOpen(false);
