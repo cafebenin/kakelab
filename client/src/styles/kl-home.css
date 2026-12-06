@@ -116,3 +116,11 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
   .cn-journey-list>li{flex:0 0 min(78%,300px);width:min(78%,300px);min-width:0;scroll-snap-align:start;box-sizing:border-box}
   .cn-journey-list>li small{display:block;overflow-wrap:anywhere}
 }
+
+/* Sections repliées sur téléphone */
+.kl-sec-wrap{margin:.5rem 0 1rem}
+.kl-sec-btn{min-height:44px;padding:.55rem 1rem;border:1px solid #17419c;border-radius:10px;background:#eaf0fb;color:#17419c;font-weight:700;font-size:.9rem;cursor:pointer}
+.kl-sec-btn[aria-expanded="true"]{background:#fff}
+.kl-sec-btn::after{content:" \25BE"}.kl-sec-btn[aria-expanded="true"]::after{content:" \25B4"}
+[data-kl-body][hidden]{display:none!important}
+@media print{[data-kl-body][hidden]{display:block!important}.kl-sec-wrap{display:none}}
