@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { recordVisit } from "@/lib/passport";
 import { PageKit } from "@/components/PageKit";
+import { SectionFold } from "@/components/SectionFold";
 import "@/styles/kl-home.css";
 import { breadcrumbFor, navGroups, normalizePath, type NavGroup } from "@/lib/navigation";
 
@@ -150,7 +151,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
         })}
       </ol>
     </nav> : null}
-    <main key={location} id="main-content" tabIndex={-1}><ReadingProgress /><PageKit /><PrintOpen /><ExportFallback lang={location.startsWith("/en") ? "en" : "fr"} />{children}{(normalizePath(location) === "/fr/confidentialite" || normalizePath(location) === "/en/privacy") ? <PrivacySchema lang={location.startsWith("/en") ? "en" : "fr"} /> : null}</main>
+    <main key={location} id="main-content" tabIndex={-1}><ReadingProgress /><PageKit /><SectionFold /><PrintOpen /><ExportFallback lang={location.startsWith("/en") ? "en" : "fr"} />{children}{(normalizePath(location) === "/fr/confidentialite" || normalizePath(location) === "/en/privacy") ? <PrivacySchema lang={location.startsWith("/en") ? "en" : "fr"} /> : null}</main>
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-12">
         <div className="max-w-xl">
