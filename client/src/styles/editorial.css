@@ -21,8 +21,8 @@
 .cn-map{background:#202e41;color:#eceef0;padding-block:65px}
 .cn-map .cn-eyebrow{color:#a9b4c3}
 .cn-section-heading-light h2{color:#f2f4f7}
-.cn-action-text-light{color:#d3d8df}
-.cn-action-text-light:hover{color:#fff}
+.cn-action-text.cn-action-text-light,html:not(.cn-dark) .cn-action-text.cn-action-text-light{color:#d3d8df}
+.cn-action-text.cn-action-text-light:hover,html:not(.cn-dark) .cn-action-text.cn-action-text-light:hover{color:#fff}
 .cn-map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:40px}
 .cn-map-col-title{font-family:var(--cn-font-serif);font-size:22px;font-weight:600}
 .cn-map-col-tagline{font-size:12px;color:#a9b2bf;margin-top:6px;line-height:1.5}
