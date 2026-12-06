@@ -207,3 +207,18 @@ Carte standard blanche, rayon 12px, padding 24px. Variante card-tinted en bleu d
 - Surfaces crème (#fcfaf5), bordures chaudes (#e3dccf), cartes à rayon 14 px.
 - Accent conservé : bleu #17419c (identité KAKÈLAB, contraste validé).
 - Effets : barre de lecture sur toutes les pages, apparitions au défilement, compteurs des chiffres, bordure lumineuse sur la carte du hero. Tout est coupé si l'utilisateur demande moins d'animations (prefers-reduced-motion).
+
+## Composants interactifs (6 décembre 2026)
+- **Accueil par niveaux** : onglets Débutant / Intermédiaire / Avancé (`HomeLevels`), grille bento de 8 tuiles, passeport de progression stocké en local (`lib/passport.ts`). Aucune donnée n'est envoyée.
+- **Kit de page** (`PageKit`) : panneau « Sur cette page » (3 à 18 titres h2), temps de lecture dès 2 min, marque « Déjà consulté » sur les liens, bouton retour en haut.
+- **Pastilles de filtre** (`ChipBar`) : catégories avec compteurs, filtres actifs retirables un par un, vue compacte mémorisée, état dans l'URL (?q=, ?cat=).
+- **Outils** : le résultat se calcule en direct à chaque saisie ; cartes avec bande bleue.
+- **Sources, limites, campus** : sections numérotées, puces et liens soulignés en bleu.
+
+## Accessibilité (règles)
+- Contraste AA minimum, vérifié avec axe-core ; accent #17419c, bleu profond #1a304e.
+- Cibles tactiles d'au moins 44 px, focus visible sur tout élément interactif.
+- `prefers-reduced-motion` coupe toutes les animations et survols animés.
+- Le mode sombre est opt-in (classe `cn-dark`) ; la classe shadcn `.dark` reste désactivée.
+- Résultats dynamiques annoncés avec `role="status"` ou `role="alert"`.
+- Inspirations : liste de contrôle Vercel Web Interface Guidelines (MIT), utilisée comme référence sans copie de code.
