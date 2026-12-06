@@ -18,6 +18,7 @@
     s.setAttribute('data-website-id', SITE);
     s.setAttribute('data-domains', 'kakelab-africa.pages.dev');
     s.setAttribute('data-do-not-track', 'true');
+    s.setAttribute('data-exclude-hash', 'true');
     document.head.appendChild(s);
   };
   var box = null;
