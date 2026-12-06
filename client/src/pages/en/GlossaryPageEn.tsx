@@ -20,7 +20,7 @@ const roleFilters = [
 const glossary: { term: string; definition: string; roles: string[] }[] = [
   {"term": "AE", "definition": "Adverse event reported or observed during a study; how it is classified depends on the applicable context.", "roles": ["investigateur", "arc", "apprenant", "benin"]},
   {"term": "SAE", "definition": "Serious adverse event: the classification and the reporting channels must be confirmed by the applicable procedures.", "roles": ["investigateur", "arc", "apprenant", "benin"]},
-  {"term": "SUSAR", "definition": "Pharmacovigilance term whose application needs specialist assessment and the relevant rules.", "roles": ["investigateur", "arc", "chef-projet", "apprenant"]},
+  {"term": "SUSAR", "definition": "Suspected Unexpected Serious Adverse Reaction: a serious adverse reaction suspected to be linked to the product and not expected given the reference information. Reporting follows the applicable rules.", "roles": ["investigateur", "arc", "chef-projet", "apprenant"]},
   {"term": "ARC (French term for CRA)", "definition": "French term for a clinical research associate; the scope of their activities depends on their organisation and delegation.", "roles": ["arc", "chef-projet", "apprenant"]},
   {"term": "CRA", "definition": "Clinical Research Associate; often used as the equivalent of the French ARC.", "roles": ["arc", "chef-projet", "apprenant"]},
   {"term": "CRC", "definition": "Clinical Research Coordinator; operational coordination of the site according to the assigned role.", "roles": ["investigateur", "arc", "apprenant", "benin"]},
@@ -68,6 +68,22 @@ const glossary: { term: string; definition: string; roles: string[] }[] = [
   {"term": "Pseudonymisation", "definition": "Processing that reduces the direct link with an identity, without necessarily being equivalent to anonymisation.", "roles": ["data-manager", "admin", "benin", "chef-projet"]},
   {"term": "Data minimisation", "definition": "Principle of collecting only the information needed for a defined purpose.", "roles": ["data-manager", "admin", "benin", "chef-projet"]},
   {"term": "Jurisdiction", "definition": "Territorial and regulatory framework to be confirmed before any normative conclusion.", "roles": ["chef-projet", "benin", "admin", "investigateur"]},
+  {"term": "ICH", "definition": "International Council for Harmonisation: the body that publishes the international E-series guidelines, for example E6 (good clinical practice), E8 and E9.", "roles": ["investigateur","arc","chef-projet","data-manager","formateur","apprenant","benin","admin"]},
+  {"term": "CONSORT", "definition": "Consolidated Standards of Reporting Trials: a checklist of items to report when publishing a randomised trial.", "roles": ["chef-projet","formateur","apprenant"]},
+  {"term": "SPIRIT", "definition": "Standard Protocol Items: Recommendations for Interventional Trials: a list of the items a trial protocol should contain.", "roles": ["chef-projet","formateur","apprenant","investigateur"]},
+  {"term": "CDISC", "definition": "Clinical Data Interchange Standards Consortium: the organisation that publishes standards for structuring and exchanging clinical data.", "roles": ["data-manager","chef-projet"]},
+  {"term": "EDC", "definition": "Electronic Data Capture: an electronic system for entering trial data, used in place of a paper case report form.", "roles": ["data-manager","arc","investigateur"]},
+  {"term": "DSMB", "definition": "Data and Safety Monitoring Board: an independent committee that reviews the safety data collected during a trial.", "roles": ["chef-projet","investigateur","apprenant"]},
+  {"term": "IMP", "definition": "Investigational Medicinal Product: the medicine being tested, or its comparator, used in the trial.", "roles": ["investigateur","arc","chef-projet","apprenant"]},
+  {"term": "eTMF", "definition": "Electronic Trial Master File: the trial master file kept in electronic form, holding the essential documents.", "roles": ["arc","chef-projet","admin"]},
+  {"term": "RBQM", "definition": "Risk-Based Quality Management: quality management that focuses checks on what matters most for participant safety and the reliability of results.", "roles": ["arc","chef-projet","data-manager"]},
+  {"term": "CTIS", "definition": "Clinical Trials Information System: the EU portal for submitting and tracking clinical trials, set up under Regulation (EU) No 536/2014.", "roles": ["chef-projet","investigateur"]},
+  {"term": "PICO(T)", "definition": "Population, Intervention, Comparator, Outcome, Time: a framework for writing a research question.", "roles": ["chef-projet","formateur","apprenant","investigateur"]},
+  {"term": "Estimand", "definition": "The precisely defined treatment effect a trial sets out to estimate (population, variable, intercurrent events, summary measure). Framework described in ICH E9(R1).", "roles": ["chef-projet","data-manager","apprenant"]},
+  {"term": "CNIL", "definition": "Commission nationale de l’informatique et des libertés: the French data protection authority.", "roles": ["chef-projet","admin","data-manager"]},
+  {"term": "RGPD", "definition": "General Data Protection Regulation (GDPR), Regulation (EU) 2016/679. In French: RGPD.", "roles": ["chef-projet","admin","data-manager","benin"]},
+  {"term": "CNERS", "definition": "Comité National d’Éthique pour la Recherche en Santé (CNERS), the national health research ethics committee in Benin.", "roles": ["investigateur","chef-projet","benin","apprenant"]},
+  {"term": "ABMed", "definition": "Agence béninoise du Médicament, Benin’s medicines agency.", "roles": ["chef-projet","benin","investigateur"]}
 ];
 
 export default function GlossaryPageEn() {
