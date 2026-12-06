@@ -44,23 +44,50 @@ function fold() {
 
 function openFor(target: Element | null) {
   const el = target?.closest?.("[data-kl-body]") as HTMLElement | null; if (!el) return;
-  const h = document.querySelector<HTMLElement>(`[data-kl-sec="${el.dataset.klBody}"]`); if (h) setOpen(h, true);
+  const h = document.querySelector<HTMLElement>(`[data-kl-sec="${el.dataset.klBody}"]`); if (h) { setOpen(h, true); return; }
+  const b = document.querySelector<HTMLButtonElement>(`button[data-kl-btn="${el.dataset.klBody}"]`); if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+}
+
+// Listes très longues (ressources, métiers) : on garde les premiers éléments visibles, les suivants se déplient. Rien n'est retiré.
+const KEEP_ITEMS = 4;
+let tallN = 0;
+function foldTall() {
+  if (!window.matchMedia("(max-width:767px)").matches) return;
+  const main = document.getElementById("main-content");
+  if (!main || SKIP.test(window.location.pathname)) return;
+  const en = /^\/en(\/|$)/.test(window.location.pathname);
+  const cands = Array.from(main.querySelectorAll<HTMLElement>("div,ul,ol,section,dl")).filter(e => !e.closest("[data-kl-body],[hidden],details,nav,header,footer,aside,[role=dialog]") && !e.dataset.klTall && Array.from(e.children).filter(k => k.getBoundingClientRect().height > 0).length >= KEEP_ITEMS + 2 && e.getBoundingClientRect().height > 1500);
+  const deepest = cands.filter(e => !cands.some(o => o !== e && e.contains(o)));
+  deepest.forEach(e => {
+    e.dataset.klTall = "1";
+    const kids = Array.from(e.children).filter((k): k is HTMLElement => k instanceof HTMLElement && !k.hasAttribute("data-kl-btn-wrap") && k.getBoundingClientRect().height > 0);
+    const rest = kids.slice(KEEP_ITEMS); if (rest.length < 2) return;
+    tallN += 1; const id = `t${tallN}`;
+    rest.forEach(k => { k.dataset.klBody = id; k.hidden = true; });
+    const wrap = document.createElement("div"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "kl-sec-btn"; btn.dataset.klBtn = id; btn.setAttribute("aria-expanded", "false");
+    const label = (o: boolean) => en ? (o ? "Show fewer" : `Show ${rest.length} more`) : (o ? "Afficher moins" : `Afficher les ${rest.length} suivants`);
+    btn.textContent = label(false);
+    btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") !== "true"; rest.forEach(k => { k.hidden = !o; }); btn.setAttribute("aria-expanded", String(o)); btn.textContent = label(o); });
+    wrap.appendChild(btn); e.insertAdjacentElement("afterend", wrap);
+  });
 }
 
 export function SectionFold() {
   const [loc] = useLocation();
   useEffect(() => {
     let timer = 0;
-    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(fold, 450); };
+    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { fold(); foldTall(); }, 450); };
     const obs = new MutationObserver(run); obs.observe(document.body, { childList: true, subtree: true });
     run();
     const stop = window.setTimeout(() => obs.disconnect(), 9000);
     const onClick = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.("a[href*='#']") as HTMLAnchorElement | null; if (!a) return; const hash = a.hash; if (hash.length > 1) { try { openFor(document.getElementById(decodeURIComponent(hash.slice(1)))); } catch { /* ignore */ } } };
     const onHash = () => { const hash = window.location.hash; if (hash.length > 1) openFor(document.getElementById(decodeURIComponent(hash.slice(1)))); };
-    document.addEventListener("click", onClick, true); window.addEventListener("hashchange", onHash);
+    const onInput = () => document.querySelectorAll<HTMLButtonElement>("button[data-kl-btn^=t][aria-expanded=false]").forEach(b => b.click());
+    document.addEventListener("input", onInput, true); document.addEventListener("click", onClick, true); window.addEventListener("hashchange", onHash);
     const beforePrint = () => document.querySelectorAll<HTMLElement>("[data-kl-body]").forEach(n => { n.hidden = false; });
     window.addEventListener("beforeprint", beforePrint);
-    return () => { obs.disconnect(); window.clearTimeout(timer); window.clearTimeout(stop); document.removeEventListener("click", onClick, true); window.removeEventListener("hashchange", onHash); window.removeEventListener("beforeprint", beforePrint); };
+    return () => { obs.disconnect(); window.clearTimeout(timer); window.clearTimeout(stop); document.removeEventListener("input", onInput, true); document.removeEventListener("click", onClick, true); window.removeEventListener("hashchange", onHash); window.removeEventListener("beforeprint", beforePrint); };
   }, [loc]);
   return null;
 }
