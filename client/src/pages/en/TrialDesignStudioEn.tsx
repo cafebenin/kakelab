@@ -10,7 +10,7 @@ import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, BookOpenCheck, CheckCircle2, ClipboardCheck,
   Download, FlaskConical, GitBranch, Lightbulb, Save, ShieldCheck, Sparkles, Target, UsersRound,
 } from "lucide-react";
-import { Children, cloneElement, isValidElement, useEffect, useId, useMemo, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 
 type StudyState = {
@@ -150,15 +150,76 @@ function designEffect(m: number, icc: number) { return 1 + Math.max(0, m - 1) * 
 
 function formatPct(v: number) { return `${(v * 100).toFixed(1)}%`; }
 
+const PHASES: { id: string; label: string; why: string; keys: StepId[] }[] = [
+  { id: "cadrer", label: "Frame", why: "Set the question, the objective and the population before any calculation. A clear question avoids rewriting the protocol later.", keys: ["question", "objective", "population"] },
+  { id: "construire", label: "Build", why: "Describe what is compared, what is measured, how groups are formed and how many participants are needed. Assumptions stay visible.", keys: ["intervention", "outcome", "design", "sample"] },
+  { id: "planifier", label: "Plan", why: "Turn the design into visits, realistic recruitment and an analysis plan.", keys: ["schedule", "operations", "statistics"] },
+  { id: "verifier", label: "Verify", why: "Review quality, prepare the protocol and run the consistency audit. The result remains a draft to be validated.", keys: ["quality", "protocol", "audit"] },
+];
+const GUIDE: Record<StepId, string> = { question: "Which research question do you want to ask, in PICO(T) form?", objective: "What do you want to show?", population: "Who is targeted, and who can enter the trial?", intervention: "What will you compare, and how are participants followed?", outcome: "Which measure answers your question, and when?", design: "Which design answers the question, and how are groups allocated?", sample: "How many participants, under which assumptions?", schedule: "When do visits and measurements take place?", operations: "Is recruitment realistic at each site?", statistics: "How will the data be analysed?", quality: "Which risks threaten quality and safety?", protocol: "Where does protocol preparation stand?", audit: "Are the protocol elements consistent with each other?" };
+const STEP_FIELDS: Partial<Record<StepId, (keyof StudyState)[]>> = { question: ["title", "question", "population", "intervention", "comparator", "time"], objective: ["objective"], population: ["population", "quality", "risks"], intervention: ["intervention", "comparator", "followUp", "safety"], outcome: ["outcome", "endpointType", "time", "estimandStrategy"], design: ["design", "randomisation", "blinding"], sample: ["alpha", "power", "attrition", "pControl", "pTreatment"], schedule: ["followUp", "visits"], operations: ["recruitmentCenters", "monthlyPerCenter", "risks"], statistics: ["analysis", "missingData", "references"], quality: ["quality", "risks", "safety"] };
+const LABELS: Partial<Record<keyof StudyState, string>> = { title: "Working title", question: "Scientific question", population: "Population", intervention: "Intervention", comparator: "Comparator", time: "Time horizon", objective: "Primary objective", outcome: "Primary endpoint", endpointType: "Endpoint type", estimandStrategy: "Estimand strategy", design: "Design", randomisation: "Randomisation", blinding: "Blinding", alpha: "Alpha", power: "Power", attrition: "Attrition", pControl: "Control risk", pTreatment: "Intervention risk", followUp: "Follow-up", visits: "Visits and windows", safety: "Safety", quality: "Quality / inclusion criteria", risks: "Risks / exclusion criteria", recruitmentCenters: "Sites", monthlyPerCenter: "Patients / site / month", analysis: "Primary analysis", missingData: "Missing data", references: "References / sensitivity" };
+const TEMPLATES: Partial<Record<StepId, [keyof StudyState, string]>> = {
+  question: ["question", "In [population], does [intervention] compared with [comparator] change [outcome] at [time horizon]?"],
+  objective: ["objective", "Compare [intervention] with [comparator] on [primary endpoint] in [population] at [time horizon]."],
+  outcome: ["outcome", "[Measure] assessed by [instrument or method] at [time point], expressed in [unit]."],
+  schedule: ["visits", "Screening D-28 to D0; Baseline D0; M3 ±14d; M6 ±14d; M12 ±30d"],
+  statistics: ["analysis", "Estimand → estimator → model → covariates → analysis population."],
+};
+type Status = "vide" | "en cours" | "terminé" | "audit";
+const STATE_LABEL: Record<string, string> = { "vide": "empty", "en cours": "in progress", "terminé": "done", "audit": "audit" };
+const STATE_ICON: Record<string, string> = { "vide": "○", "en cours": "◐", "terminé": "✓", "audit": "◆" };
+const isSet = (study: StudyState, k: keyof StudyState) => { const v = String(study[k] ?? "").trim(); return v !== "" && v !== String(initial[k]) && v !== "To be defined"; };
+function stepStatus(study: StudyState, id: StepId): Status {
+  const keys = STEP_FIELDS[id]; if (!keys) return "audit";
+  const n = keys.filter(k => isSet(study, k)).length;
+  return n === 0 ? "vide" : n === keys.length ? "terminé" : "en cours";
+}
+function toMarkdown(study: StudyState) {
+  const out = ["# Protocol draft (KAKÈLAB)", "", "> Planning aid. Validation required by a methodologist, a biostatistician and the competent bodies.", ""];
+  for (const [id, label] of steps) { const keys = STEP_FIELDS[id]; if (!keys) continue; out.push(`## ${label}`); for (const k of keys) out.push(`- **${LABELS[k]}** : ${isSet(study, k) ? String(study[k]) : "To complete"}`); out.push(""); }
+  return out.join("\n");
+}
+const encodeShare = (study: StudyState) => btoa(unescape(encodeURIComponent(JSON.stringify(study))));
+const decodeShare = (s: string): Partial<StudyState> | null => { try { const o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (!o || typeof o !== "object" || Array.isArray(o)) return null; const out: Record<string, string> = {}; for (const k of Object.keys(initial)) { const v = (o as Record<string, unknown>)[k]; if (typeof v === "string") out[k] = v.slice(0, 5000); } return Object.keys(out).length ? (out as Partial<StudyState>) : null; } catch { return null; } };
+
+function Drawer({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null; ref.current?.focus();
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", key); document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", key); document.body.style.overflow = ""; prev?.focus?.(); };
+  }, [onClose]);
+  return <div className="tf-overlay" onClick={onClose}><div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="tf-drawer" onClick={e => e.stopPropagation()}><div className="tf-drawer-head"><h2>{title}</h2><button type="button" className="tf-btn tf-btn-ghost" onClick={onClose}>Close</button></div>{children}</div></div>;
+}
+function Ring({ value, label }: { value: number; label: string }) {
+  const r = 22, c = 2 * Math.PI * r;
+  return <div className="tf-ring" role="img" aria-label={label}><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r={r} className="tf-ring-track" /><circle cx="28" cy="28" r={r} className="tf-ring-bar" strokeDasharray={c} strokeDashoffset={c * (1 - value)} transform="rotate(-90 28 28)" /></svg><span>{Math.round(value * 100)}%</span></div>;
+}
+function Preview({ study, active, onJump }: { study: StudyState; active: StepId; onJump: (id: StepId) => void }) {
+  return <div className="tf-preview" aria-live="polite">{steps.map(([id, label], i) => { const keys = STEP_FIELDS[id]; if (!keys) return null; const st = stepStatus(study, id); const filled = keys.filter(k => isSet(study, k)); return <section key={id} className={`tf-pv ${id === active ? "is-active" : ""}`}><button type="button" onClick={() => onJump(id)} className="tf-pv-title"><span className="tf-pv-n">{String(i + 1).padStart(2, "0")}</span>{label}<span className={`tf-chip tf-${st.replace(" ", "-")}`}><span aria-hidden="true">{STATE_ICON[st]}</span> {STATE_LABEL[st]}</span></button>{filled.length ? <dl>{filled.map(k => <div key={k}><dt>{LABELS[k]}</dt><dd>{String(study[k])}</dd></div>)}</dl> : <p className="tf-pv-empty">To complete</p>}</section>; })}</div>;
+}
+
 export default function TrialDesignStudioEn() {
   useEnglishMeta("design", "Design a trial end to end", "A guided, in-browser workshop to structure a clinical trial design: question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol and audit. Nothing is sent to a server.");
-  const [study, setStudy] = useState<StudyState>(() => { try { return { ...initial, ...JSON.parse(readMigrated("kakelab-design-en", "clinical-navigator-design-en") || "{}") }; } catch { return initial; } });
-  const [step, setStep] = useState<StepId>("question");
+  const [study, setStudy] = useState<StudyState>(() => {
+    try { const raw = readMigrated("kakelab-design-en", "clinical-navigator-design-en"); if (raw) return { ...initial, ...JSON.parse(raw) }; } catch { /* brouillon illisible */ }
+    return initial;
+  });
+  const [step, setStep] = useState<StepId>(() => { const m = /[?&]etape=(\d+)/.exec(typeof location !== "undefined" ? location.search : ""); const i = m ? Math.min(Math.max(Number(m[1]) - 1, 0), steps.length - 1) : 0; return steps[i][0]; });
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [challengeOpen, setChallengeOpen] = useState(false);
+  const [drawer, setDrawer] = useState<null | "etapes" | "apercu">(null);
+  const [incoming, setIncoming] = useState<Partial<StudyState> | null>(null);
+  const [copied, setCopied] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
 
-  useEffect(() => { localStorage.setItem("kakelab-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }, [study]);
+  useEffect(() => { const read = () => { const m = /[#&]?p=([^&]+)/.exec(typeof location !== "undefined" ? location.hash.slice(1) : ""); if (m) { const d = decodeShare(m[1]); if (d) setIncoming(d); history.replaceState(null, "", location.pathname + location.search); } }; read(); window.addEventListener("hashchange", read); return () => window.removeEventListener("hashchange", read); }, []);
+  useEffect(() => { const t = window.setTimeout(() => { try { localStorage.setItem("kakelab-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })); } catch { /* stockage indisponible */ } }, 500); return () => window.clearTimeout(t); }, [study]);
 
+  useEffect(() => { const set = () => { const h = document.querySelector("header") as HTMLElement | null; const pos = h ? getComputedStyle(h).position : ""; document.documentElement.style.setProperty("--tf-top", h && (pos === "sticky" || pos === "fixed") ? `${Math.round(h.getBoundingClientRect().height)}px` : "0px"); }; set(); window.addEventListener("resize", set); return () => window.removeEventListener("resize", set); }, []);
   const update = <K extends keyof StudyState>(key: K, value: StudyState[K]) => setStudy(prev => ({ ...prev, [key]: value }));
   const alpha = Math.max(0.0001, Math.min(0.5, Number(study.alpha) || 0.05));
   const power = Math.max(0.5, Math.min(0.999, Number(study.power) || 0.8));
@@ -189,21 +250,72 @@ export default function TrialDesignStudioEn() {
     const payload = { application: "KAKÈLAB", version: "4.0", exportedAt: new Date().toISOString(), study, completeness, challenge };
     saveFile(`${(study.title || "clinical-trial-design").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`, JSON.stringify(payload, null, 2));
   };
+  const exportMd = () => saveFile("kakelab-protocol.md", toMarkdown(study), "text/markdown");
+  const share = async () => { if (!window.confirm("The review link contains a copy readable by anyone who receives it. Do not put any patient or confidential data in it. Copy the link?")) return; const url = `${location.origin}${location.pathname}#p=${encodeShare(study)}`; try { await navigator.clipboard.writeText(url); setCopied(true); window.setTimeout(() => setCopied(false), 3000); } catch { window.prompt("Copy this review link:", url); } };
 
   const activeIndex = steps.findIndex(([id]) => id === step);
   const currentStep = steps[activeIndex];
+  const pi = PHASES.findIndex(p => p.keys.includes(step)); const phase = PHASES[pi];
+  const states = steps.map(([id]) => stepStatus(study, id));
+  const contentIds = steps.filter(([id]) => STEP_FIELDS[id]);
+  const doneSteps = contentIds.filter(([id]) => stepStatus(study, id) === "terminé").length;
+  const phaseDone = PHASES.map(p => p.keys.every(k => { const s = stepStatus(study, k); return s === "terminé" || s === "audit"; }));
+  const phasesDone = phaseDone.filter(Boolean).length;
+  const firstIssue = challenge.find(c => c.level === "CRITICAL");
+  const isLast = activeIndex === steps.length - 1;
+  const go = (id: StepId) => { setStep(id); setDrawer(null); };
+  const goI = (i: number) => go(steps[Math.min(Math.max(i, 0), steps.length - 1)][0]);
+  useEffect(() => { if (first.current) { first.current = false; return; } titleRef.current?.focus({ preventScroll: true }); document.getElementById("tf-main")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [step]);
+  const tpl = TEMPLATES[step];
 
   return <EnShell current="design">
     <DraftBackup lang="en" study={study as unknown as Record<string, unknown>} onImport={next => setStudy(prev => ({ ...prev, ...next }))} onReset={() => setStudy(initial)} />
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-8"><Link href="/en" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566]"><ArrowLeft className="h-4 w-4" />Home</Link><div className="mt-6 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#365f56]">Clinical Trial Design Studio · v4.0</p><h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-[#0d2b36] sm:text-5xl">Design a trial end to end</h1><p className="mt-3 max-w-3xl text-lg leading-8 text-[#526b67]">A guided workshop that links question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol, registration and audit. The calculations are planning tools and require methodological validation.</p></div><div className="flex items-center gap-2"><Button onClick={exportDesign} variant="outline" className="border-[#b8d7cd]"><Download className="mr-2 h-4 w-4" />Export</Button><Button onClick={() => { localStorage.setItem("kakelab-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }} className="bg-[#0d2b36]"><Save className="mr-2 h-4 w-4" />Save</Button></div></div>{savedAt && <p className="mt-3 text-xs text-[#6a817c]">Local draft saved · {savedAt}</p>}</div></section>
-
-    <section className="container py-8"><div className="grid gap-6 lg:grid-cols-[270px_1fr]">
-      <aside className="h-fit rounded-2xl border border-[#dbe8e3] bg-white p-4 shadow-sm lg:sticky lg:top-24"><div className="mb-4 rounded-xl bg-[#0d2b36] p-4 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#a6d6c6]">Design Health</p><p className="mt-2 text-3xl font-bold">{completeness}%</p><p className="mt-1 text-xs text-[#c7ddd7]">Indicative structural completeness</p></div><div className="grid gap-1">{steps.map(([id, label], index) => <button type="button" key={id} onClick={() => setStep(id)} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm ${step === id ? "bg-[#e7f3ed] font-bold text-[#0d5b52]" : "text-[#526d68] hover:bg-[#f3f7f5]"}`}><span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${index <= activeIndex ? "bg-[#2b8372] text-white" : "bg-[#eaf0ee] text-[#4f6660]"}`}>{index + 1}</span>{label}</button>)}</div></aside>
-      <div><div className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm sm:p-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#365f56]">Step {activeIndex + 1} / {steps.length}</p><h2 className="mt-1 font-serif text-3xl font-bold text-[#0d2b36]">{currentStep[1]}</h2><p className="mt-1 text-sm text-[#657c77]">{currentStep[2]}</p></div><span className="rounded-full bg-[#eaf6ef] px-3 py-1.5 text-xs font-bold text-[#1d6e60]">Draft · human review required</span></div>
-          <div className="mt-8">{step === "question" && <QuestionStep study={study} update={update} />}{step === "objective" && <ObjectiveStep study={study} update={update} />}{step === "population" && <PopulationStep study={study} update={update} />}{step === "intervention" && <InterventionStep study={study} update={update} />}{step === "outcome" && <OutcomeStep study={study} update={update} />}{step === "design" && <DesignStep study={study} update={update} />}{step === "sample" && <SampleStep study={study} update={update} binaryN={binaryN} continuousN={continuousN} survivalD={survivalD} clusterDE={clusterDE} clusterN={clusterN} />}{step === "schedule" && <ScheduleStep study={study} update={update} />}{step === "operations" && <OperationsStep study={study} update={update} />}{step === "statistics" && <StatisticsStep study={study} update={update} />}{step === "quality" && <QualityStep study={study} update={update} />}{step === "protocol" && <ProtocolStep study={study} spiritItems={spiritItems} consortItems={consortItems} />}{step === "audit" && <AuditStep completeness={completeness} challenge={challenge} open={challengeOpen} setOpen={setChallengeOpen} />}</div>
-          <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-[#e3ece8] pt-5"><Button variant="outline" disabled={activeIndex === 0} onClick={() => setStep(steps[Math.max(0, activeIndex - 1)][0])}><ArrowLeft className="mr-2 h-4 w-4" />Previous</Button><Button className="bg-[#0d2b36]" onClick={() => setStep(steps[Math.min(steps.length - 1, activeIndex + 1)][0])}>{activeIndex === steps.length - 1 ? "Stay on the audit" : "Continue"}<ArrowRight className="ml-2 h-4 w-4" /></Button></div>
-        </div></div>
+    <div className="tf-root tf-screen">
+      <section className="tf-hero"><div className="container">
+        <Link href="/en" className="tf-back"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Home</Link>
+        <div className="tf-eyebrow"><FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />Clinical Trial Design Studio · v4.0</div>
+        <h1>Design a trial end to end</h1>
+        <p>A guided workshop linking question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol, registration and audit. Calculations are planning tools and require methodological validation.</p>
+        <div className="tf-notice"><ShieldCheck className="h-4 w-4" aria-hidden="true" /><p>Planning-aid draft: validation by a methodologist is required. Local by default: the draft stays on this device, no account. The review link, however, contains a copy readable by anyone who receives it. Do not put any patient or confidential data in it.</p></div>
       </div></section>
+
+      {incoming && <div className="tf-incoming container" role="alert"><p>A draft received through a review link is available. Loading it replaces the draft on this device (confirmation asked if one exists). Ignoring changes nothing.</p><div className="tf-row"><button type="button" className="tf-btn tf-btn-main" onClick={() => { const hasLocal = JSON.stringify(study) !== JSON.stringify(initial); if (hasLocal && !window.confirm("A draft already exists on this device. Replace it with the received draft?")) return; setStudy({ ...initial, ...incoming }); setIncoming(null); }}>Load</button><button type="button" className="tf-btn" onClick={() => setIncoming(null)}>Ignore</button></div></div>}
+
+      <div className="tf-bar"><div className="container">
+        <div className="tf-bar-row">
+          <Ring value={doneSteps / contentIds.length} label={`${doneSteps} steps completed out of ${contentIds.length}`} />
+          <div className="tf-bar-text"><p className="tf-bar-title">Phase {pi + 1}/4 · {phase.label} · Step {activeIndex + 1}/{steps.length}</p><p className="tf-bar-sub">Draft: {phasesDone} of 4 phase{phasesDone > 1 ? "s" : ""} completed{firstIssue ? ` · missing: ${firstIssue.text.replace(/ (non formulée|absent)e?\.?$/, "").replace(/\.$/, "").toLowerCase()}` : ""} · <span aria-live="polite">{savedAt ? `Saved on this device at ${savedAt}` : "Automatic local save"}</span></p></div>
+          <div className="tf-bar-actions"><button type="button" className="tf-btn tf-only-mobile" onClick={() => setDrawer("apercu")}>Preview</button><button type="button" className="tf-btn" onClick={() => setDrawer("etapes")}>{steps.length} steps</button></div>
+        </div>
+        <nav aria-label="Phases" className="tf-phases"><ol>{PHASES.map((p, i) => <li key={p.id}><button type="button" aria-current={i === pi ? "step" : undefined} className={`tf-phase ${i === pi ? "is-on" : ""}`} onClick={() => go(p.keys[0])}><span className="tf-phase-n">{phaseDone[i] ? "✓" : i + 1}</span>{p.label}</button></li>)}</ol></nav>
+      </div></div>
+
+      <div className="container tf-grid">
+        <main className="tf-card" id="tf-main" key={step}>
+          <p className="tf-kicker">{phase.label} · step {activeIndex + 1} / {steps.length}</p>
+          <h2 ref={titleRef} tabIndex={-1} className="tf-title">{currentStep[1]}</h2>
+          <p className="tf-guide">{GUIDE[step]}</p>
+          <p className="tf-sub">{currentStep[2]}</p>
+          <details className="tf-why"><summary>Why this step?</summary><p>{phase.why}</p></details>
+          {tpl && <div className="tf-row"><button type="button" className="tf-btn" disabled={isSet(study, tpl[0])} onClick={() => update(tpl[0], tpl[1] as never)}><Lightbulb className="h-4 w-4" aria-hidden="true" /> Insert a sentence template</button></div>}
+          <div className="tf-body">
+            {step === "question" && <QuestionStep study={study} update={update} />}{step === "objective" && <ObjectiveStep study={study} update={update} />}{step === "population" && <PopulationStep study={study} update={update} />}{step === "intervention" && <InterventionStep study={study} update={update} />}{step === "outcome" && <OutcomeStep study={study} update={update} />}{step === "design" && <DesignStep study={study} update={update} />}{step === "sample" && <SampleStep study={study} update={update} binaryN={binaryN} continuousN={continuousN} survivalD={survivalD} clusterDE={clusterDE} clusterN={clusterN} />}{step === "schedule" && <ScheduleStep study={study} update={update} />}{step === "operations" && <OperationsStep study={study} update={update} />}{step === "statistics" && <StatisticsStep study={study} update={update} />}{step === "quality" && <QualityStep study={study} update={update} />}{step === "protocol" && <ProtocolStep study={study} spiritItems={spiritItems} consortItems={consortItems} />}{step === "audit" && <AuditStep completeness={completeness} challenge={challenge} open={challengeOpen} setOpen={setChallengeOpen} />}
+          </div>
+          {step === "sample" && <section className="tf-assump"><h3>Assumptions used</h3><ul><li>Alpha (two-sided): {alpha}</li><li>Power: {power}</li><li>Attrition: {study.attrition || "0"}</li><li>Control / intervention risk: {study.pControl} / {study.pTreatment}</li><li>Mean difference / SD: {study.meanDifference} / {study.sd}</li><li>Hazard ratio: {study.hazardRatio}</li><li>ICC / cluster size: {study.icc} / {study.clusterSize}</li></ul><p>Planning aid, validation by a methodologist required.</p></section>}
+          {isLast && <section className="tf-summary"><h3>Summary and exports</h3><p>{doneSteps} steps completed out of {contentIds.length}. Planning-aid draft. Local by default; the review link contains a copy readable by anyone who receives it.</p><div className="tf-row"><button type="button" className="tf-btn tf-btn-main" onClick={exportDesign}><Download className="h-4 w-4" aria-hidden="true" /> JSON</button><button type="button" className="tf-btn" onClick={exportMd}><Download className="h-4 w-4" aria-hidden="true" /> Markdown</button><button type="button" className="tf-btn" onClick={() => window.print()}>Print</button><button type="button" className="tf-btn" onClick={share}>{copied ? "Link copied" : "Copy a review link"}</button></div><p className="tf-small">Local by default; the link contains a copy readable by anyone who receives it (the draft is in the address, after the #, no server). Do not put any patient or confidential data in it. The link can be long.</p></section>}
+          <div className="tf-nav"><button type="button" className="tf-btn" disabled={activeIndex === 0} onClick={() => goI(activeIndex - 1)}><ArrowLeft className="h-4 w-4" aria-hidden="true" />Previous</button><span className="tf-nav-mid">{activeIndex + 1} / {steps.length}</span><button type="button" className="tf-btn tf-btn-main" disabled={isLast} onClick={() => goI(activeIndex + 1)}>{isLast ? "Last step" : "Next"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button></div>
+        </main>
+
+        <aside className="tf-side">
+          <section className="tf-card tf-card-sm tf-hide-mobile"><div className="tf-side-head"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /><h3>Protocol preview</h3></div><Preview study={study} active={step} onJump={go} /><div className="tf-row"><button type="button" className="tf-btn" onClick={exportDesign}><Download className="h-4 w-4" aria-hidden="true" /> JSON</button><button type="button" className="tf-btn" onClick={exportMd}>Markdown</button><button type="button" className="tf-btn" onClick={share}>{copied ? "Link copied" : "Review link"}</button></div></section>
+          <section className="tf-card tf-card-sm"><div className="tf-side-head"><AlertTriangle className="h-5 w-5" aria-hidden="true" /><h3>To check</h3></div><ul className="tf-todo">{challenge.slice(0, 5).map(item => <li key={item.text}><span aria-hidden="true">!</span> <strong>{item.level}</strong> · {item.text}</li>)}{challenge.length === 0 && <li className="ok"><span aria-hidden="true">✓</span> No structural alert detected by the local rules.</li>}</ul></section>
+        </aside>
+      </div>
+    </div>
+
+    <div className="tf-printdoc"><pre>{toMarkdown(study)}</pre></div>
+    {drawer === "etapes" && <Drawer title="The steps" onClose={() => setDrawer(null)}>{PHASES.map((p, k) => <section key={p.id} className="tf-dgroup"><h3>{k + 1}. {p.label}</h3><ol>{p.keys.map(id => { const i = steps.findIndex(s => s[0] === id); const st = states[i]; return <li key={id}><button type="button" aria-current={id === step ? "step" : undefined} className={`tf-step ${id === step ? "is-on" : ""}`} onClick={() => go(id)}><span className="tf-pv-n">{i + 1}</span><span>{steps[i][1]}</span><span className={`tf-chip tf-${st.replace(" ", "-")}`}><span aria-hidden="true">{STATE_ICON[st]}</span> {STATE_LABEL[st]}</span></button></li>; })}</ol></section>)}</Drawer>}
+    {drawer === "apercu" && <Drawer title="Protocol preview" onClose={() => setDrawer(null)}><Preview study={study} active={step} onJump={go} /></Drawer>}
   </EnShell>;
 }
 
