@@ -109,3 +109,10 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
 .kl-menu>ul a{display:block;padding:.5rem .6rem;border-radius:8px;text-decoration:none;color:#1a304e;font-weight:500;min-height:40px}
 .kl-menu>ul a:hover,.kl-menu>ul a[aria-current]{background:#eaf0fb}
 @media (max-width:640px){.kl-menu>ul{position:fixed;left:4vw;right:4vw;top:auto;width:auto;margin-top:8px}}
+
+/* Correctif mobile : le carrousel "parcours de l'atelier" est une rangée flex (plus de colonnes de grille écrasées) */
+@media (max-width:767px){
+  .cn-journey-list{display:flex!important;flex-wrap:nowrap;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+  .cn-journey-list>li{flex:0 0 min(78%,300px);width:min(78%,300px);min-width:0;scroll-snap-align:start;box-sizing:border-box}
+  .cn-journey-list>li small{display:block;overflow-wrap:anywhere}
+}
