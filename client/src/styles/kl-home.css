@@ -49,3 +49,18 @@ html.cn-dark .kl-tab,html.cn-dark .kl-step,html.cn-dark .kl-tile:not(.kl-tile-bi
 html.cn-dark .kl-read{background:#223a63;color:#dbe5fb}html.cn-dark .kl-seen{background:#17402b;color:#bff0d2}html.cn-dark .kl-toc-btn,html.cn-dark .kl-top{background:#16263ce6;color:#e6ebf4;border-color:#3a5078}html.cn-dark .kl-toc-panel{background:#16263cf2;border-color:#2c3f5c}html.cn-dark .kl-toc-head,html.cn-dark .kl-toc-head button,html.cn-dark .kl-toc-panel a{color:#e6ebf4}html.cn-dark .kl-toc-panel a:hover{background:#223a63}html.cn-dark .kl-toc-panel a[aria-current=true]{background:#2b5fd0}
 /* Vercel Web Interface Guidelines (MIT) used as a checklist only: no 300ms tap delay on controls, visible focus ring */
 a,button,summary,[role=tab]{touch-action:manipulation}
+/* Filter chips, active filters, compact view */
+.kl-bar{display:grid;gap:12px;margin-bottom:20px}.kl-count{font-size:13px;color:#46536b;margin:0}
+.kl-search input{width:100%;min-height:48px;padding:0 16px;border:1px solid #9aa6bd;border-radius:12px;background:#fff;color:#1a304e;font-size:16px}
+.kl-search input:focus-visible{outline:3px solid #17419c;outline-offset:2px}
+.kl-chips,.kl-active-list{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kl-chips{margin-top:14px}
+.kl-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid #9aa6bd;border-radius:99px;background:#fff;color:#1a304e;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.kl-chip small{padding:0 6px;border-radius:99px;background:#e8eefb;font-size:11px;font-weight:700}
+.kl-chip:hover{border-color:#17419c;transform:translateY(-1px)}
+.kl-chip[aria-pressed=true],.kl-chip-on{background:#17419c;border-color:#17419c;color:#fff}.kl-chip[aria-pressed=true] small{background:#ffffff33;color:#fff}
+.kl-chip:focus-visible,.kl-link:focus-visible{outline:3px solid #17419c;outline-offset:3px}
+.kl-active{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed #b4bfd4;border-radius:12px}
+.kl-muted{font-size:13px;color:#46536b}.kl-link{background:none;border:0;color:#17419c;font-size:13px;font-weight:700;text-decoration:underline;min-height:40px;cursor:pointer}
+.kl-compact article{padding:14px!important}.kl-compact article>p,.kl-compact article>div.mt-5:not(:first-child){display:none}.kl-compact article h2{margin-top:8px!important;font-size:1.2rem!important}
+html.cn-dark .kl-search input,html.cn-dark .kl-chip{background:#16263c;color:#e6ebf4;border-color:#3a5078}html.cn-dark .kl-chip small{background:#223a63;color:#dbe5fb}html.cn-dark .kl-chip[aria-pressed=true],html.cn-dark .kl-chip-on{background:#2b5fd0;border-color:#2b5fd0;color:#fff}html.cn-dark .kl-count,html.cn-dark .kl-muted{color:#b9c4d8}html.cn-dark .kl-link{color:#9db8f5}html.cn-dark .kl-active{border-color:#3a5078}
