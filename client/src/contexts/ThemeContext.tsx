@@ -17,7 +17,15 @@ export function ThemeProvider({ children, defaultTheme = "system", switchable = 
     media.addEventListener?.("change", listener);
     return () => media.removeEventListener?.("change", listener);
   }, []);
-  useEffect(() => { document.documentElement.classList.toggle("dark", resolvedTheme === "dark"); document.documentElement.dataset.theme = theme; }, [resolvedTheme, theme]);
+  // The visible dark mode is the opt-in "cn-dark" class (ThemeSwitch), which is tuned for the light shadcn tokens.
+  // The shadcn ".dark" tokens must stay off, otherwise visitors whose OS is dark get light-grey text on light pages.
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => { if (root.classList.contains("dark")) root.classList.remove("dark"); };
+    sync(); root.dataset.theme = theme;
+    const mo = new MutationObserver(sync); mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, [theme]);
   const toggleTheme = useMemo(() => () => { if (!switchable) return; setTheme(theme === "light" ? "dark" : theme === "dark" ? "system" : "light"); }, [switchable, theme]);
   return <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme, switchable }}>{children}</ThemeContext.Provider>;
 }
