@@ -71,3 +71,11 @@ html.cn-dark .kl-search input,html.cn-dark .kl-chip{background:#16263c;color:#e6
 .kl-live{display:inline-flex;gap:.25rem}
 .kl-live::first-letter{color:#0b7a4b}
 @media (prefers-reduced-motion:reduce){.kl-tool{transition:none}.kl-tool:hover{transform:none}}
+
+/* Sources, limites, campus: numbered sections as cards */
+body[data-kl-doc] #main-content{counter-reset:klsec}
+body[data-kl-doc] #main-content h2{counter-increment:klsec;display:flex;align-items:center;gap:.6rem}
+body[data-kl-doc] #main-content h2::before{content:counter(klsec);flex:none;min-width:1.9rem;height:1.9rem;border-radius:999px;background:#17419c;color:#fff;font:600 .85rem/1.9rem "DM Sans",system-ui,sans-serif;text-align:center}
+body[data-kl-doc="limites"] #main-content h2::before,body[data-kl-doc="limits"] #main-content h2::before{background:#1a304e}
+body[data-kl-doc] #main-content ul>li::marker{color:#17419c}
+body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;text-underline-offset:3px}
