@@ -77,13 +77,13 @@ export function SectionFold() {
   const [loc] = useLocation();
   useEffect(() => {
     let timer = 0;
+    const onInput = () => document.querySelectorAll<HTMLButtonElement>("button[data-kl-btn^=t][aria-expanded=false]").forEach(b => b.click());
     const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { fold(); foldTall(); }, 450); };
     const obs = new MutationObserver(run); obs.observe(document.body, { childList: true, subtree: true });
     run();
     const stop = window.setTimeout(() => obs.disconnect(), 9000);
-    const onClick = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.("a[href*='#']") as HTMLAnchorElement | null; if (!a) return; const hash = a.hash; if (hash.length > 1) { try { openFor(document.getElementById(decodeURIComponent(hash.slice(1)))); } catch { /* ignore */ } } };
+    const onClick = (e: MouseEvent) => { const tb = (e.target as HTMLElement).closest?.("#main-content button:not(.kl-sec-btn)"); if (tb) window.setTimeout(onInput, 0); const a = (e.target as HTMLElement).closest?.("a[href*='#']") as HTMLAnchorElement | null; if (!a) return; const hash = a.hash; if (hash.length > 1) { try { openFor(document.getElementById(decodeURIComponent(hash.slice(1)))); } catch { /* ignore */ } } };
     const onHash = () => { const hash = window.location.hash; if (hash.length > 1) openFor(document.getElementById(decodeURIComponent(hash.slice(1)))); };
-    const onInput = () => document.querySelectorAll<HTMLButtonElement>("button[data-kl-btn^=t][aria-expanded=false]").forEach(b => b.click());
     document.addEventListener("input", onInput, true); document.addEventListener("click", onClick, true); window.addEventListener("hashchange", onHash);
     const beforePrint = () => document.querySelectorAll<HTMLElement>("[data-kl-body]").forEach(n => { n.hidden = false; });
     window.addEventListener("beforeprint", beforePrint);
