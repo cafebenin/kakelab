@@ -98,3 +98,14 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
 .kl-step:hover{transform:translateX(4px)}
 .kl-step[data-done="1"]{box-shadow:inset 4px 0 0 #17419c}
 @media (prefers-reduced-motion:reduce){.kl-fill{animation:none}.kl-ring,.kl-wing,.kl-step{transition:none}.kl-wing:hover,.kl-step:hover{transform:none}}
+
+/* Menu EN "All pages" */
+.kl-menu{position:relative}
+.kl-menu>summary{cursor:pointer;list-style:none;padding:.3rem .75rem;border:1px solid #cfd9ee;border-radius:8px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.kl-menu>summary::-webkit-details-marker{display:none}
+.kl-menu>summary::after{content:"\25BE";margin-left:.4rem;font-size:.8em}
+.kl-menu[open]>summary{background:#eaf0fb;border-color:#17419c}
+.kl-menu>ul{position:absolute;right:0;top:calc(100% + 8px);z-index:60;margin:0;padding:.6rem;list-style:none;width:min(92vw,520px);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;background:#fff;border:1px solid #cfd9ee;border-radius:12px;box-shadow:0 18px 40px -16px rgba(26,48,78,.45)}
+.kl-menu>ul a{display:block;padding:.5rem .6rem;border-radius:8px;text-decoration:none;color:#1a304e;font-weight:500;min-height:40px}
+.kl-menu>ul a:hover,.kl-menu>ul a[aria-current]{background:#eaf0fb}
+@media (max-width:640px){.kl-menu>ul{position:fixed;left:4vw;right:4vw;top:auto;width:auto;margin-top:8px}}
