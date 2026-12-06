@@ -16,6 +16,12 @@ export function PageKit() {
   const [open, setOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const seg = location.replace(/^\/(fr|en)\//, "").split("/")[0];
+    const group = ["sources", "limites", "limits", "campus"].includes(seg) ? "doc" : "";
+    if (group) document.body.setAttribute("data-kl-doc", seg); else document.body.removeAttribute("data-kl-doc");
+    return () => document.body.removeAttribute("data-kl-doc");
+  }, [location]);
 
   useEffect(() => {
     setOpen(false); setItems([]); setActive("");
