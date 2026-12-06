@@ -73,12 +73,57 @@ function foldTall() {
   });
 }
 
+
+// Blocs de page (section) encore longs : on garde le premier élément visible, le reste se déplie. Rien n'est retiré.
+let blockN = 0;
+function foldBlocks() {
+  if (!window.matchMedia("(max-width:767px)").matches) return;
+  const main = document.getElementById("main-content");
+  if (!main || SKIP.test(window.location.pathname)) return;
+  const en = /^\/en(\/|$)/.test(window.location.pathname);
+  let root: HTMLElement = main; let best = 0;
+  [main, ...Array.from(main.querySelectorAll<HTMLElement>("main,div"))].forEach(e => { const c = Array.from(e.children).filter(k => k.tagName === "SECTION").length; if (c > best) { best = c; root = e; } });
+  const secs = Array.from(root.querySelectorAll<HTMLElement>(":scope > section")).filter(s => s.getBoundingClientRect().height > 0);
+  if (secs.length < 3) return;
+  secs.slice(1).forEach(sec => {
+    if (sec.dataset.klBlock || sec.querySelector("[data-kl-sec],[data-kl-body],[data-kl-tall]") || sec.closest("[data-kl-body]")) return;
+    if (sec.getBoundingClientRect().height < 800) return;
+    const kids = Array.from(sec.children).filter((k): k is HTMLElement => k instanceof HTMLElement && k.getBoundingClientRect().height > 0);
+    if (kids.length < 2) return;
+    const rest = kids.slice(1); sec.dataset.klBlock = "1"; blockN += 1; const id = `b${blockN}`;
+    rest.forEach(k => { k.dataset.klBody = id; k.hidden = true; });
+    const wrap = document.createElement("p"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
+    const hh = sec.querySelector("h2,h3"); const t = (hh?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+    const label = (o: boolean) => en ? (o ? "Hide this section" : (t ? `Show: ${t}` : "Show this section")) : (o ? "Masquer cette section" : (t ? `Afficher : ${t}` : "Afficher cette section"));
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "kl-sec-btn"; btn.dataset.klBtn = id; btn.setAttribute("aria-expanded", "false"); btn.textContent = label(false);
+    btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") !== "true"; rest.forEach(k => { k.hidden = !o; }); btn.setAttribute("aria-expanded", String(o)); btn.textContent = label(o); });
+    wrap.appendChild(btn); kids[0].insertAdjacentElement("afterend", wrap);
+  });
+}
+
+
+// Pied de page : très long sur téléphone, replié derrière un bouton (les liens restent dans la page).
+function foldFooter() {
+  if (!window.matchMedia("(max-width:767px)").matches) return;
+  const f = document.querySelector<HTMLElement>("footer"); if (!f || f.dataset.klFoot) return;
+  const c = f.querySelector<HTMLElement>(":scope > .container") ?? f;
+  const kids = Array.from(c.children).filter((k): k is HTMLElement => k instanceof HTMLElement && k.getBoundingClientRect().height > 0);
+  if (kids.length < 2 || f.getBoundingClientRect().height < 700) return;
+  f.dataset.klFoot = "1"; const rest = kids.slice(1); const en = /^\/en(\/|$)/.test(window.location.pathname);
+  rest.forEach(k => { k.dataset.klBody = "foot"; k.hidden = true; });
+  const wrap = document.createElement("p"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
+  const L = (o: boolean) => en ? (o ? "Hide footer links" : "Show footer links") : (o ? "Masquer les liens du pied de page" : "Afficher les liens du pied de page");
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "kl-sec-btn"; btn.dataset.klBtn = "foot"; btn.setAttribute("aria-expanded", "false"); btn.textContent = L(false);
+  btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") !== "true"; rest.forEach(k => { k.hidden = !o; }); btn.setAttribute("aria-expanded", String(o)); btn.textContent = L(o); });
+  wrap.appendChild(btn); kids[0].insertAdjacentElement("afterend", wrap);
+}
+
 export function SectionFold() {
   const [loc] = useLocation();
   useEffect(() => {
     let timer = 0;
     const onInput = () => document.querySelectorAll<HTMLButtonElement>("button[data-kl-btn^=t][aria-expanded=false]").forEach(b => b.click());
-    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { fold(); foldTall(); }, 450); };
+    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { fold(); foldTall(); foldBlocks(); foldFooter(); }, 450); };
     const obs = new MutationObserver(run); obs.observe(document.body, { childList: true, subtree: true });
     run();
     const stop = window.setTimeout(() => obs.disconnect(), 9000);
