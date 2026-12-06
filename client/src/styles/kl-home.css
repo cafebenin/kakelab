@@ -79,3 +79,22 @@ body[data-kl-doc] #main-content h2::before{content:counter(klsec);flex:none;min-
 body[data-kl-doc="limites"] #main-content h2::before,body[data-kl-doc="limits"] #main-content h2::before{background:#1a304e}
 body[data-kl-doc] #main-content ul>li::marker{color:#17419c}
 body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Campus */
+.kl-ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#17419c calc(var(--p)*1%),#d6e0f2 0);transition:background .8s ease;position:relative}
+.kl-ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+.kl-ring span{position:relative;text-align:center;display:grid}
+.kl-ring b{font:700 1.9rem/1 "DM Sans",system-ui,sans-serif;color:#1a304e}
+.kl-ring small{font-size:.72rem;color:#4d5f7a;margin-top:.25rem}
+.kl-wing{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.kl-wing::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(#17419c26 1.5px,transparent 1.6px) 0 0/9px 9px}
+.kl-wing:hover{transform:translateY(-3px);box-shadow:0 14px 34px -14px rgba(23,65,156,.4)}
+.kl-wing:nth-child(1){border-top:4px solid #17419c!important}.kl-wing:nth-child(2){border-top:4px solid #3b6fd1!important}.kl-wing:nth-child(3){border-top:4px solid #1a304e!important}
+.kl-fill{background:repeating-linear-gradient(45deg,#17419c 0 10px,#2d5cc0 10px 20px)!important;background-size:28px 28px;animation:klstripe 1.2s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes klstripe{to{background-position:28px 0}}
+.kl-timeline{position:relative}
+.kl-timeline::before{content:"";position:absolute;left:1.55rem;top:1rem;bottom:1rem;width:2px;background:#cfd9ee}
+.kl-step{position:relative;transition:transform .15s ease,background .2s ease}
+.kl-step:hover{transform:translateX(4px)}
+.kl-step[data-done="1"]{box-shadow:inset 4px 0 0 #17419c}
+@media (prefers-reduced-motion:reduce){.kl-fill{animation:none}.kl-ring,.kl-wing,.kl-step{transition:none}.kl-wing:hover,.kl-step:hover{transform:none}}
