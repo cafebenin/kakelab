@@ -116,11 +116,12 @@ export default function CampusPage() {
   const percent = Math.round((done.length / pathSteps.length) * 100);
 
   return <ClinicalShell>
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
-      <div className="container py-10">
+    <section className="kl-campus-hero border-b border-[#dce9e4] bg-[#edf5f1]">
+      <div className="container flex flex-wrap items-center justify-between gap-8 py-10"><div className="min-w-0 flex-1 basis-96">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Campus · apprendre, s'exercer, construire</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Le campus de recherche clinique</h1>
-        <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Un seul endroit pour progresser : comprendre par niveau, s'entraîner sur des cas fictifs, puis construire un projet étape par étape. Gratuit, sans compte, et pensé pour le Bénin et l'Afrique de l'Ouest.</p>
+        <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Un seul endroit pour progresser : comprendre par niveau, s'entraîner sur des cas fictifs, puis construire un projet étape par étape. Gratuit, sans compte, et pensé pour le Bénin et l'Afrique de l'Ouest.</p></div>
+        <div className="kl-ring" style={{ "--p": `${ready ? percent : 0}` } as React.CSSProperties} role="img" aria-label={`Progression du parcours : ${ready ? percent : 0} pour cent`}><span><b>{ready ? percent : 0}%</b><small>{done.length}/{pathSteps.length} étapes</small></span></div>
       </div>
     </section>
 
@@ -128,7 +129,7 @@ export default function CampusPage() {
       <h2 id="campus-wings-title" className="sr-only">Les trois ailes du campus</h2>
       <div className="grid gap-5 md:grid-cols-3">
         {wings.map(wing => (
-          <article key={wing.title} className="flex flex-col rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm">
+          <article key={wing.title} className="kl-wing flex flex-col rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f5ef] text-[#2c8271]"><wing.icon className="h-5 w-5" aria-hidden="true" /></span>
             <h3 className="mt-4 font-serif text-2xl font-bold text-[#143c41]">{wing.title}</h3>
             <p className="mt-2 flex-1 text-sm leading-6 text-[#4d6661]">{wing.text}</p>
@@ -149,13 +150,13 @@ export default function CampusPage() {
           <span className="rounded-full bg-[#e5f3ec] px-3 py-1.5 text-xs font-bold text-[#207666]">{done.length} / {pathSteps.length} étapes · {percent}%</span>
         </div>
         <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#e4eeea]" role="progressbar" aria-label="Progression du parcours campus" aria-valuenow={ready ? percent : 0} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full rounded-full bg-[#2c8777] transition-all" style={{ width: `${ready ? percent : 0}%` }} />
+          <div className="kl-fill h-full rounded-full bg-[#2c8777] transition-all" style={{ width: `${ready ? percent : 0}%` }} />
         </div>
-        <ol className="mt-7 grid gap-3">
+        <ol className="kl-timeline mt-7 grid gap-3">
           {pathSteps.map((step, index) => {
             const checked = done.includes(step.id);
             return (
-              <li key={step.id} className={`flex flex-wrap items-start gap-4 rounded-2xl border p-4 sm:p-5 ${checked ? "border-[#9dcabb] bg-[#f0f8f3]" : "border-[#e2ece7] bg-[#fbfcfc]"}`}>
+              <li key={step.id} data-done={checked ? "1" : "0"} className={`kl-step flex flex-wrap items-start gap-4 rounded-2xl border p-4 sm:p-5 ${checked ? "border-[#9dcabb] bg-[#f0f8f3]" : "border-[#e2ece7] bg-[#fbfcfc]"}`}>
                 <button type="button" onClick={() => toggle(step.id)} aria-pressed={checked} aria-label={`${checked ? "Décocher" : "Cocher"} l'étape ${index + 1} : ${step.title}`} className="mt-0.5 text-[#2c8777]">
                   {checked ? <CheckCircle2 className="h-6 w-6" aria-hidden="true" /> : <Circle className="h-6 w-6 text-[#9db8b0]" aria-hidden="true" />}
                 </button>
