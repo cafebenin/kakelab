@@ -8,7 +8,9 @@ import { useState } from "react";
 import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardCheck, Compass, GraduationCap, Search, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { Collapsible, HomeShowcase, ReadingProgress, StudioJourney, useScrollReveal } from "@/components/HomeMotion";
+import { LevelPath, Bento, Passport } from "@/components/HomeLevels";
 import "@/styles/editorial.css";
+import "@/styles/kl-home.css";
 
 const paths = [
   { n:"01", title:"J'ai une question de terrain", text:"Décrire une situation et repérer les vérifications à préparer.", action:"Trouver mes repères", href:"/fr/probleme", icon:Compass },
@@ -67,7 +69,10 @@ export default function Home() {
       </div></section>
       <div className="cn-scope-strip"><div className="container"><ShieldCheck size={21}/><p><strong>Un appui à la réflexion, pas une validation.</strong> Ni conseil médical individuel, ni autorisation réglementaire. Les décisions critiques demandent une revue compétente.</p><Link href="/fr/limites">Lire les limites ↗</Link></div></div>
       <HomeShowcase lang="fr" stats={[{ value: modules.length, label: "modules" },{ value: scenarios.length, label: "scénarios" },{ value: 13, label: "étapes dans l'atelier" }]}/>
+      <LevelPath/>
+      <Bento/>
       <OrientationSection/>
+      <Passport/>
       <Collapsible id="cn-primer-block" targetId="cn-primer-title" eyebrow="Le carnet méthodologique" title="Leçons, glossaire et auto-test" hint="Quatre leçons illustrées, termes clés et une question de compréhension. Cliquez pour déplier."><IllustratedPrimer/></Collapsible>
       <section className="container cn-library" aria-labelledby="cn-library-title"><div className="cn-section-heading"><div><p className="cn-eyebrow">La bibliothèque de travail</p><h2 id="cn-library-title">Les briques du quotidien.</h2></div><Link className="cn-action-text" href="/fr/modules">Tous les modules <ArrowRight size={17}/></Link></div><p className="cn-module-legend" style={{fontSize:".88rem",color:"#49556d",margin:"0 0 14px"}}>Vérifié : contrôlé à la source à la date indiquée. À vérifier : pas encore contrôlé, à lire avec prudence.</p><div className="cn-module-grid">{modules.slice(0,6).map((m,i)=><Link href={`/fr/modules/${m.id}`} key={m.id} className="cn-module-card"><div className="cn-module-top"><span>0{i+1}</span><span>{({VERIFIED:"Vérifié",NEEDS_REVIEW:"À vérifier",DRAFT:"Brouillon",OUTDATED:"À actualiser"} as Record<string,string>)[m.status] ?? m.status}</span></div><h3>{m.title}</h3><p>{m.summary}</p><div className="cn-topic-list">{m.topics.slice(0,3).map(t=><span key={t}>{t}</span>)}</div><ArrowRight className="cn-module-arrow" size={18}/></Link>)}</div></section>
       <section className="container cn-paths" aria-labelledby="cn-platform-title"><div className="cn-section-heading"><div><p className="cn-eyebrow">La plateforme</p><h2 id="cn-platform-title">Ce qui marche aujourd'hui, ce qui arrive.</h2></div><p>Chaque fonction affiche son état réel. Sans compte, sans donnée patient.</p></div><div className="cn-path-grid">{[{n:"01",t:"Fonctionnalités et cas d'usage",x:"Par rôle : investigateur, ARC, chef de projet, formateur.",h:"/fr/plateforme"},{n:"02",t:"Gratuit",x:"Tout est gratuit, sans compte.",h:"/fr/gratuit"},{n:"03",t:"Questions fréquentes",x:"Limites, données, IA : des réponses courtes.",h:"/fr/faq"},{n:"04",t:"Contact",x:"Signaler une erreur ou demander un contenu.",h:"/fr/contact"}].map(c=><Link key={c.n} href={c.h} className="cn-path-card"><div className="cn-path-top"><span>{c.n}</span></div><h3>{c.t}</h3><p>{c.x}</p><span className="cn-card-action">Voir<ArrowRight size={17}/></span></Link>)}</div></section>
