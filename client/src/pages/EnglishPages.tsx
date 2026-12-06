@@ -1,6 +1,7 @@
 import { PrintOpen } from "@/components/PrintOpen";
 import { ExportFallback } from "@/components/ExportFallback";
 import { PrivacySchema } from "@/components/PrivacySchema";
+import { PageKit } from "@/components/PageKit";
 import { useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
@@ -63,12 +64,13 @@ export function EnShell({ children, current, frHref: frHrefProp }: { children: R
           <span className="leading-none"><span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#58716f]">Clinical research</span><span className="mt-1 block font-serif text-xl font-bold tracking-tight text-[#0d2b36]">KAKÈLAB</span></span>
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-[#123c40]">
-          {["tools", "status", "method", "limits", "author"].map(key => <Link key={key} href={enRoutes[key].en} aria-current={current === key ? "page" : undefined} className={current === key ? "underline" : "no-underline hover:underline"}>{enLabels[key]}</Link>)}
+          {["modules", "scenarios", "campus", "tools"].filter(key => enRoutes[key]).map(key => <Link key={key} href={enRoutes[key].en} aria-current={current === key ? "page" : undefined} className={current === key ? "underline" : "no-underline hover:underline"}>{enLabels[key]}</Link>)}
+          <details className="kl-menu"><summary>All pages</summary><ul>{navKeys.filter(key => enRoutes[key]).map(key => <li key={key}><Link href={enRoutes[key].en} aria-current={current === key ? "page" : undefined}>{enLabels[key]}</Link></li>)}</ul></details>
           <Link href={frHref} aria-label="Lire cette page en français" className="rounded-lg border border-[#cfe0da] px-3 py-1.5 text-xs font-bold text-[#294d4b] no-underline hover:bg-[#eaf3ef]">Français</Link>
         </nav>
       </div>
     </header>
-    <main id="main-content" tabIndex={-1}><PrintOpen /><ExportFallback lang="en" />{children}{current === "privacy" ? <PrivacySchema lang="en" /> : null}</main>
+    <main id="main-content" tabIndex={-1}><PageKit /><PrintOpen /><ExportFallback lang="en" />{children}{current === "privacy" ? <PrivacySchema lang="en" /> : null}</main>
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-10">
         <div className="flex items-center gap-2 font-serif text-xl font-bold text-[#0d2b36]"><Compass className="h-5 w-5 text-[#287c71]" aria-hidden="true" />KAKÈLAB</div>
