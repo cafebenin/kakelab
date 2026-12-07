@@ -161,7 +161,7 @@ export default function CampusPage() {
           {pathSteps.map((step, index) => {
             const checked = done.includes(step.id);
             return (
-              <li key={step.id} data-done={checked ? "1" : "0"} className={`kl-step flex flex-wrap items-start gap-4 rounded-2xl border p-4 sm:p-5 ${checked ? "border-[#9dcabb] bg-[#f0f8f3]" : "border-[#e2ece7] bg-[#fbfcfc]"}`}>
+              <li key={step.id} data-done={checked ? "1" : "0"} className={`kl-tstep flex flex-wrap items-start gap-4 rounded-2xl border p-4 sm:p-5 ${checked ? "border-[#9dcabb] bg-[#f0f8f3]" : "border-[#e2ece7] bg-[#fbfcfc]"}`}>
                 <button type="button" onClick={() => toggle(step.id)} aria-pressed={checked} aria-label={`${checked ? "Décocher" : "Cocher"} l'étape ${index + 1} : ${step.title}`} className="mt-0.5 text-[#2c8777]">
                   {checked ? <CheckCircle2 className="h-6 w-6" aria-hidden="true" /> : <Circle className="h-6 w-6 text-[#9db8b0]" aria-hidden="true" />}
                 </button>
