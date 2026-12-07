@@ -1,3 +1,5 @@
+import { useToolsOnly } from "@/components/ToolsOnly";
+import { CampusBack, CampusCards, campusItems } from "@/components/CampusBack";
 import { EnShell, useEnglishMeta } from "@/pages/EnglishPages";
 import { ArrowRight, BookOpenCheck, CheckCircle2, Circle, Compass, FlaskConical, GraduationCap, Hammer, ShieldAlert } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -93,7 +95,8 @@ function loadProgress(): string[] {
 }
 
 export default function CampusPageEn() {
-  useEnglishMeta("campus", "Clinical research campus", "A free campus without accounts: learn by level, practise on fictional cases and build a project step by step, for Benin and West Africa. No certification is awarded.");
+  const only = useToolsOnly();
+  const _ci = campusItems.find(c => c.en === only); useEnglishMeta("campus", _ci ? _ci.enTitle : "Clinical research campus", _ci ? _ci.enText : "A free campus without accounts: learn by level, practise on fictional cases and build a project step by step, for Benin and West Africa. No certification is awarded.", _ci ? { en: `/en/campus/${_ci.en}`, fr: `/fr/campus/${_ci.fr}` } : undefined);
   const [done, setDone] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
@@ -117,15 +120,16 @@ export default function CampusPageEn() {
   const percent = Math.round((done.length / pathSteps.length) * 100);
 
   return <EnShell current="campus">
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
+    <CampusBack lang="en" />
+    {only === undefined && <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Campus · learn, practise, build</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">The clinical research campus</h1>
         <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">One place to make progress: understand by level, train on fictional cases, then build a project step by step. Free, no account, and designed for Benin and West Africa.</p>
       </div>
-    </section>
+    </section>}
 
-    <section className="container py-10" aria-labelledby="campus-wings-title">
+    {only === undefined && <section className="container py-10" aria-labelledby="campus-wings-title">
       <h2 id="campus-wings-title" className="sr-only">The three wings of the campus</h2>
       <div className="grid gap-5 md:grid-cols-3">
         {wings.map(wing => (
@@ -137,9 +141,10 @@ export default function CampusPageEn() {
           </article>
         ))}
       </div>
-    </section>
+    </section>}
+    {only === undefined && <CampusCards lang="en" />}
 
-    <section className="container pb-10" aria-labelledby="campus-path-title">
+    {only === "path" && <section className="container pb-10" aria-labelledby="campus-path-title">
       <div className="rounded-3xl border border-[#d8e7e1] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -173,9 +178,9 @@ export default function CampusPageEn() {
           })}
         </ol>
       </div>
-    </section>
+    </section>}
 
-    <section className="container pb-10" aria-labelledby="campus-case-title">
+    {only === "case-awa" && <section className="container pb-10" aria-labelledby="campus-case-title">
       <div className="rounded-3xl border border-[#d8e7e1] bg-[#f7faf8] p-6 shadow-sm sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Guided case · entirely fictional</p>
         <h2 id="campus-case-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">The case of Awa: from the idea to the file to be reviewed</h2>
@@ -197,9 +202,9 @@ export default function CampusPageEn() {
         </ol>
         <p className="mt-5 text-xs leading-5 text-[#5e7671]">The decision to start, change or abandon a project belongs to competent people, ethics committees and authorised authorities, never to an online tool.</p>
       </div>
-    </section>
+    </section>}
 
-    <section className="container pb-12" aria-labelledby="campus-rules-title">
+    {only === "rules" && <section className="container pb-12" aria-labelledby="campus-rules-title">
       <div className="grid gap-5 lg:grid-cols-2">
         <aside className="rounded-2xl bg-[#0d2b36] p-7 text-white">
           <div className="flex items-center gap-3"><ShieldAlert className="h-5 w-5 text-[#a9dac6]" aria-hidden="true" /><h2 id="campus-rules-title" className="font-serif text-2xl font-bold">Campus rules</h2></div>
@@ -224,6 +229,6 @@ export default function CampusPageEn() {
           </div>
         </aside>
       </div>
-    </section>
+    </section>}
   </EnShell>;
 }
