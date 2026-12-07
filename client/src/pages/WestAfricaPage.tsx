@@ -1,3 +1,5 @@
+import { useToolsOnly } from "@/components/ToolsOnly";
+import { SubBack, SubCards, westSet } from "@/components/SubPages";
 import { TermBox } from "@/components/TermBox";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { ArrowUpRight, Building2, Flag, Globe2, Landmark, ScrollText, ShieldAlert } from "lucide-react";
@@ -112,34 +114,37 @@ function StructureCard({ structure }: { structure: { icon: any; name: string; ur
 }
 
 export default function WestAfricaPage() {
+  const only = useToolsOnly();
   return <ClinicalShell>
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
+    <SubBack set={westSet} lang="fr" />
+    {only === undefined && <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Repères régionaux vérifiés</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Bénin & Afrique de l'Ouest</h1>
         <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Les structures qui comptent pour la recherche clinique au Bénin et dans la région, décrites à partir de leurs pages officielles. Chaque encadré distingue ce qui est documenté de ce qui reste à confirmer : un mandat affiché n'est pas la preuve d'une procédure en vigueur.</p>
       </div>
-    </section>
-    <section className="container py-10">
-      <div className="flex items-center gap-3">
+    </section>}
+    {only === undefined && <SubCards set={westSet} lang="fr" />}
+    {(only === "structures" || only === "langues") && <section className="container py-10">
+      {only === "structures" && <div className="flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Bénin</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">Autorités et formation</h2>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      </div>}
+      {only === "structures" && <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {beninStructures.map(structure => <StructureCard key={structure.name} structure={structure} />)}
-      </div>
-      <div className="mt-10 flex items-center gap-3">
+      </div>}
+      {only === "structures" && <div className="mt-10 flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Région</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">Afrique de l'Ouest et partenariats</h2>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      </div>}
+      {only === "structures" && <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {regionalStructures.map(structure => <StructureCard key={structure.name} structure={structure} />)}
-      </div>
-      <div className="mt-10 flex items-center gap-3">
+      </div>}
+      {only === "langues" && <div className="mt-10 flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Patients</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">Expliquer dans les langues du Bénin</h2>
-      </div>
-      <div className="mt-5">
+      </div>}
+      {only === "langues" && <div className="mt-5">
         <article className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f5ef] text-[#2c8271]"><Flag className="h-5 w-5" aria-hidden="true" /></span>
@@ -159,8 +164,8 @@ export default function WestAfricaPage() {
           <Link href="/fr/consentement-audio" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Écouter le prototype d'explication audio du site <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </article>
         <TermBox />
-      </div>
-      <aside className="mt-10 rounded-2xl bg-[#0d2b36] p-7 text-white">
+      </div>}
+      {only === "structures" && <aside className="mt-10 rounded-2xl bg-[#0d2b36] p-7 text-white">
         <h2 className="font-serif text-2xl font-bold">Avant de citer une structure</h2>
         <ul className="mt-4 grid gap-2 text-sm leading-6 text-[#c9ded7]">
           <li>· Vérifier le texte en vigueur, pas seulement la page de présentation : lois, décrets et arrêtés priment.</li>
@@ -172,10 +177,10 @@ export default function WestAfricaPage() {
           <Link href="/fr/sources" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">Consulter les sources du site <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           <Link href="/fr/consentement-cas" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">Voir le consentement au Bénin, cas par cas <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
-      </aside>
-    </section>
+      </aside>}
+    </section>}
 
-    <section className="border-t border-[#dce9e4] bg-white" aria-labelledby="wa-dossier-title">
+    {only === "dossier" && <section className="border-t border-[#dce9e4] bg-white" aria-labelledby="wa-dossier-title">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Dossier éthique et données · pages officielles consultées le 25 novembre 2026</p>
         <h2 id="wa-dossier-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">Ce que disent les pages officielles sur le dépôt d'un dossier</h2>
@@ -210,9 +215,9 @@ export default function WestAfricaPage() {
           </article>
         </div>
       </div>
-    </section>
+    </section>}
 
-    <section className="border-t border-[#dce9e4] bg-[#f7faf8]" aria-labelledby="wa-checklist-title">
+    {only === "verifications" && <section className="border-t border-[#dce9e4] bg-[#f7faf8]" aria-labelledby="wa-checklist-title">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">En pratique</p>
         <h2 id="wa-checklist-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">Avant de démarrer un projet : cinq vérifications concrètes</h2>
@@ -240,6 +245,6 @@ export default function WestAfricaPage() {
           </li>
         </ol>
       </div>
-    </section>
+    </section>}
   </ClinicalShell>;
 }
