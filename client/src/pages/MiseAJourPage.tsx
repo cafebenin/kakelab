@@ -3,7 +3,7 @@ import { ClinicalShell } from "@/components/ClinicalShell";
 import { saveFile } from "@/lib/saveFile";
 
 // Page "Mise à jour" : un dossier à copier ou télécharger et à coller au début
-// d'une conversation avec un assistant de code (ChatGPT, Gemini ou autre) pour
+// d'une conversation avec un assistant de code de votre choix pour
 // qu'il modifie le site sans casser les règles. Aucun secret n'y figure.
 const DOSSIER = `DOSSIER DE MISE A JOUR — KAKELAB (à coller avant toute demande de modification)
 
@@ -53,7 +53,7 @@ export default function MiseAJourPage() {
       <section className="container max-w-3xl py-12">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Maintenance</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Dossier de mise à jour</h1>
-        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">Ce dossier décrit le site pour un assistant de code (ChatGPT, Gemini ou autre). Collez-le au début de la conversation avant toute demande de modification : il pose l'identité du site, son architecture et les règles à respecter. Il ne contient aucun secret.</p>
+        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">Ce dossier décrit le site pour un assistant de code de votre choix. Collez-le au début de la conversation avant toute demande de modification : il pose l'identité du site, son architecture et les règles à respecter. Il ne contient aucun secret.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" onClick={copy} className="rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-semibold text-white">{copied ? "Copié" : "Copier le dossier"}</button>
           <button type="button" onClick={() => saveFile("kakelab-dossier-mise-a-jour.txt", DOSSIER, "text/plain")} className="rounded-lg border border-[#b8d7cd] px-4 py-2 text-sm font-semibold text-[#1c5a50]">Télécharger le dossier</button>
