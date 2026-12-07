@@ -111,14 +111,39 @@ export function EnHome() {
       <HomeShowcase lang="en" stats={[{ value: MODULE_COUNT, label: "modules" }, { value: SCENARIO_COUNT, label: "scenarios" }, { value: 13, label: "steps in the workshop" }]} />
       <section className="container cn-paths" aria-labelledby="en-doors"><div className="cn-section-heading"><div><h2 id="en-doors">{h.doorsTitle}</h2></div><p>{h.doorsIntro}</p></div>
         <div className="cn-path-grid">{h.doors.map((door, index) => <Link key={door.href} href={door.href} className="cn-path-card"><div className="cn-path-top"><span>0{index + 1}</span></div><h3>{door.title}</h3><p>{door.text}</p><span className="cn-card-action">{door.label}<ArrowRight size={17} aria-hidden="true" /></span></Link>)}</div></section>
+      <section className="container cn-paths" id="intentions" aria-labelledby="en-more"><div className="cn-section-heading"><div><h2 id="en-more">More ways in</h2></div><p>One click takes you straight to what you need.</p></div>
+        <div className="cn-path-grid"><Link href="/en/paths/design" className="cn-path-card"><div className="cn-path-top"><span>01</span></div><h3>Design a trial in 13 steps</h3><p>The workshop path, plus the pages available in English.</p><span className="cn-card-action">Open<ArrowRight size={17} aria-hidden="true" /></span></Link><Link href="/en/paths/trust" className="cn-path-card"><div className="cn-path-top"><span>02</span></div><h3>Can I rely on it?</h3><p>Sources first, limits too. Then start with a real question.</p><span className="cn-card-action">Open<ArrowRight size={17} aria-hidden="true" /></span></Link></div></section>
+    </div>
+  </EnShell>;
+}
+
+function EnPathShell({ slug, title, sub, children }: { slug: string; title: string; sub: string; children: ReactNode }) {
+  useScrollReveal();
+  useEnglishMeta("home", title, sub);
+  return <EnShell current="home" frHref={slug === "design" ? "/fr/parcours/concevoir" : "/fr/parcours/confiance"}>
+    <div className="cn-editorial">
+      <section className="container cn-start-section" style={{ paddingBottom: 8 }}><p className="cn-eyebrow"><Link href="/en" className="cn-action-text">← Home</Link></p><h1 style={{ marginTop: 8 }}>{title}</h1><p>{sub}</p></section>
+      {children}
+      <section className="container cn-paths" aria-label="Other ways in"><div className="cn-path-grid"><Link href={slug === "design" ? "/en/paths/trust" : "/en/paths/design"} className="cn-path-card"><h3>{slug === "design" ? "Can I rely on it?" : "Design a trial in 13 steps"}</h3><span className="cn-card-action">Open<ArrowRight size={17} aria-hidden="true" /></span></Link></div><p style={{ marginTop: 16 }}><Link className="cn-action-text" href="/en">← Back to home</Link></p></section>
+    </div>
+  </EnShell>;
+}
+
+export function EnPathDesign() {
+  const h = enHome;
+  return <EnPathShell slug="design" title="Design a trial in 13 steps" sub="The workshop path, and the pages available in English.">
       <StudioJourney lang="en" />
       <section className="container cn-paths" aria-labelledby="en-read"><div className="cn-section-heading"><div><h2 id="en-read">{h.readTitle}</h2></div></div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{h.readItems.filter(key => enRoutes[key]).map(key => <li key={key}><Link href={enRoutes[key].en} className="block rounded-xl border border-[#dbe8e3] bg-white px-4 py-3 font-semibold text-[#153e43] no-underline hover:bg-[#eaf3ef]">{enLabels[key]}</Link></li>)}</ul>
         <h3 className="mt-10 font-serif text-xl font-bold text-[#153e43]">{h.frOnlyTitle}</h3><p className="mt-2 max-w-3xl leading-7 text-[#506965]">{h.frOnlyText}</p></section>
+  </EnPathShell>;
+}
+
+export function EnPathTrust() {
+  return <EnPathShell slug="trust" title="Sources first. Limits too." sub="How to read this site, and where to start.">
       <section className="cn-trust-section"><div className="container cn-trust-grid"><div><p className="cn-eyebrow">The trust rule</p><h2>Sources first.<br /><em>Limits too.</em></h2><p>The layout makes reading easier. It does not turn a documentary landmark into proof of compliance.</p><Link className="cn-action-text" href="/en/sources">Read the sources <ArrowRight size={17} aria-hidden="true" /></Link><Link className="cn-action-text" href="/en/watch">Read the watch <ArrowRight size={17} aria-hidden="true" /></Link></div><div className="cn-trust-notes">{[["No patient data", "Scenarios and projects stay abstract and non-identifying."], ["Traceability", "Calculations, sources, versions and assumptions must stay visible."], ["Separate jurisdictions", "A European rule does not automatically become a Beninese rule."], ["Human review", "A consistency audit replaces neither expertise nor approval."]].map(([title, text], i) => <div key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></div></section>
       <section className="container cn-start-section"><Search size={26} aria-hidden="true" /><p className="cn-eyebrow">From landmark to work</p><h2>Start with a real question.</h2><p>The workshop helps you link design, endpoints, estimands, sample size, timeline and consistency review. Calculations remain hypothetical.</p><div className="cn-start-links"><Link className="cn-action-primary" href="/fr/concevoir-un-essai">Open the workshop (French) <ArrowRight size={18} aria-hidden="true" /></Link><Link className="cn-action-text" href="/en/templates">Browse the templates ↗</Link><Link className="cn-action-text" href="/en/training">Open the training ↗</Link></div></section>
-    </div>
-  </EnShell>;
+  </EnPathShell>;
 }
 
 export function EnAuthor() {
