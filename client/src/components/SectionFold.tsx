@@ -56,12 +56,12 @@ function foldTall() {
   const main = document.getElementById("main-content");
   if (!main || SKIP.test(window.location.pathname)) return;
   const en = /^\/en(\/|$)/.test(window.location.pathname);
-  const cands = Array.from(main.querySelectorAll<HTMLElement>("div,ul,ol,section,dl")).filter(e => !e.closest("[data-kl-body],[hidden],details,nav,header,footer,aside,[role=dialog]") && !e.dataset.klTall && Array.from(e.children).filter(k => k.getBoundingClientRect().height > 0).length >= KEEP_ITEMS + 2 && e.getBoundingClientRect().height > 1500);
+  const cands = Array.from(main.querySelectorAll<HTMLElement>("div,ul,ol,section,dl")).filter(e => !e.closest("[data-kl-body],[hidden],details,nav,header,footer,aside,[role=dialog]") && !e.dataset.klTall && Array.from(e.children).filter(k => k.getBoundingClientRect().height > 0).length >= 4 && e.getBoundingClientRect().height > 1500);
   const deepest = cands.filter(e => !cands.some(o => o !== e && e.contains(o)));
   deepest.forEach(e => {
     e.dataset.klTall = "1";
     const kids = Array.from(e.children).filter((k): k is HTMLElement => k instanceof HTMLElement && !k.hasAttribute("data-kl-btn-wrap") && k.getBoundingClientRect().height > 0);
-    const rest = kids.slice(KEEP_ITEMS); if (rest.length < 2) return;
+    const rest = kids.slice(kids.length >= KEEP_ITEMS + 2 ? KEEP_ITEMS : 2); if (rest.length < 2) return;
     tallN += 1; const id = `t${tallN}`;
     rest.forEach(k => { k.dataset.klBody = id; k.hidden = true; });
     const wrap = document.createElement("div"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
@@ -108,7 +108,7 @@ function foldFooter() {
   const f = document.querySelector<HTMLElement>("footer"); if (!f || f.dataset.klFoot) return;
   const c = f.querySelector<HTMLElement>(":scope > .container") ?? f;
   const kids = Array.from(c.children).filter((k): k is HTMLElement => k instanceof HTMLElement && k.getBoundingClientRect().height > 0);
-  if (kids.length < 2 || f.getBoundingClientRect().height < 700) return;
+  if (kids.length < 2 || f.getBoundingClientRect().height < 400) return;
   f.dataset.klFoot = "1"; const rest = kids.slice(1); const en = /^\/en(\/|$)/.test(window.location.pathname);
   rest.forEach(k => { k.dataset.klBody = "foot"; k.hidden = true; });
   const wrap = document.createElement("p"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
