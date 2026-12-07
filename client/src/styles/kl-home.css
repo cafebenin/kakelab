@@ -124,3 +124,10 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
 .kl-sec-btn::after{content:" \25BE"}.kl-sec-btn[aria-expanded="true"]::after{content:" \25B4"}
 [data-kl-body][hidden]{display:none!important}
 @media print{[data-kl-body][hidden]{display:block!important}.kl-sec-wrap{display:none}}
+
+/* Liste verticale de cartes (pas de carrousel) : tous les titres visibles sans glisser. */
+.cn-editorial .cn-path-grid.kl-stack{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:10px;padding-bottom:0}
+.cn-editorial .cn-path-grid.kl-stack .cn-path-card{scroll-snap-align:none;border:1px solid var(--line,#cfd4dc);border-radius:14px;padding:16px 18px;min-height:44px}
+.cn-editorial .cn-path-grid.kl-stack .cn-path-card h3{font-size:20px;margin:6px 0 4px}
+.cn-editorial .cn-path-grid.kl-stack .cn-path-card p{margin:0 0 6px}
+@media(min-width:720px){.cn-editorial .cn-path-grid.kl-stack{grid-template-columns:repeat(2,1fr)}}
