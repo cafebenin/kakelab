@@ -81,7 +81,7 @@ export function UpdateKitPageEn() {
       <section className="container max-w-3xl py-12">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Maintenance</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Update kit</h1>
-        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">This kit describes the site for a coding assistant (ChatGPT, Gemini or another). Paste it at the start of the conversation before any change request: it states the site's identity, architecture and rules. It contains no secrets.</p>
+        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">This kit describes the site for a coding assistant of your choice. Paste it at the start of the conversation before any change request: it states the site's identity, architecture and rules. It contains no secrets.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" onClick={copy} className="rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-semibold text-white">{copied ? "Copied" : "Copy the kit"}</button>
           <button type="button" onClick={() => saveFile("kakelab-update-kit.txt", KIT, "text/plain")} className="rounded-lg border border-[#b8d7cd] px-4 py-2 text-sm font-semibold text-[#1c5a50]">Download the kit</button>
