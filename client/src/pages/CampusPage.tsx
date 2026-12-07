@@ -1,3 +1,5 @@
+import { useToolsOnly } from "@/components/ToolsOnly";
+import { CampusBack, CampusCards, campusItems } from "@/components/CampusBack";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { ArrowRight, BookOpenCheck, CheckCircle2, Circle, Compass, FlaskConical, GraduationCap, Hammer, ShieldAlert } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -93,6 +95,7 @@ function loadProgress(): string[] {
 }
 
 export default function CampusPage() {
+  const only = useToolsOnly();
   const [done, setDone] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
@@ -116,16 +119,17 @@ export default function CampusPage() {
   const percent = Math.round((done.length / pathSteps.length) * 100);
 
   return <ClinicalShell>
-    <section className="kl-campus-hero border-b border-[#dce9e4] bg-[#edf5f1]">
+    <CampusBack lang="fr" />
+    {only === undefined && <section className="kl-campus-hero border-b border-[#dce9e4] bg-[#edf5f1]">
       <div className="container flex flex-wrap items-center justify-between gap-8 py-10"><div className="min-w-0 flex-1 basis-96">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Campus · apprendre, s'exercer, construire</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Le campus de recherche clinique</h1>
         <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Un seul endroit pour progresser : comprendre par niveau, s'entraîner sur des cas fictifs, puis construire un projet étape par étape. Gratuit, sans compte, et pensé pour le Bénin et l'Afrique de l'Ouest.</p></div>
         <div className="kl-ring" style={{ "--p": `${ready ? percent : 0}` } as React.CSSProperties} role="img" aria-label={`Progression du parcours : ${ready ? percent : 0} pour cent`}><span><b>{ready ? percent : 0}%</b><small>{done.length}/{pathSteps.length} étapes</small></span></div>
       </div>
-    </section>
+    </section>}
 
-    <section className="container py-10" aria-labelledby="campus-wings-title">
+    {only === undefined && <section className="container py-10" aria-labelledby="campus-wings-title">
       <h2 id="campus-wings-title" className="sr-only">Les trois ailes du campus</h2>
       <div className="grid gap-5 md:grid-cols-3">
         {wings.map(wing => (
@@ -137,9 +141,10 @@ export default function CampusPage() {
           </article>
         ))}
       </div>
-    </section>
+    </section>}
+    {only === undefined && <CampusCards lang="fr" />}
 
-    <section className="container pb-10" aria-labelledby="campus-path-title">
+    {only === "parcours" && <section className="container pb-10" aria-labelledby="campus-path-title">
       <div className="rounded-3xl border border-[#d8e7e1] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -173,9 +178,9 @@ export default function CampusPage() {
           })}
         </ol>
       </div>
-    </section>
+    </section>}
 
-    <section className="container pb-10" aria-labelledby="campus-case-title">
+    {only === "cas-awa" && <section className="container pb-10" aria-labelledby="campus-case-title">
       <div className="rounded-3xl border border-[#d8e7e1] bg-[#f7faf8] p-6 shadow-sm sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Cas guidé · entièrement fictif</p>
         <h2 id="campus-case-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">Le cas Awa : de l'idée au dossier à faire relire</h2>
@@ -197,9 +202,9 @@ export default function CampusPage() {
         </ol>
         <p className="mt-5 text-xs leading-5 text-[#5e7671]">La décision de lancer, modifier ou abandonner un projet appartient aux personnes compétentes, aux comités d'éthique et aux autorités habilitées — jamais à un outil en ligne.</p>
       </div>
-    </section>
+    </section>}
 
-    <section className="container pb-12" aria-labelledby="campus-rules-title">
+    {only === "regles" && <section className="container pb-12" aria-labelledby="campus-rules-title">
       <div className="grid gap-5 lg:grid-cols-2">
         <aside className="rounded-2xl bg-[#0d2b36] p-7 text-white">
           <div className="flex items-center gap-3"><ShieldAlert className="h-5 w-5 text-[#a9dac6]" aria-hidden="true" /><h2 id="campus-rules-title" className="font-serif text-2xl font-bold">Les règles du campus</h2></div>
@@ -219,6 +224,6 @@ export default function CampusPage() {
           </div>
         </aside>
       </div>
-    </section>
+    </section>}
   </ClinicalShell>;
 }
