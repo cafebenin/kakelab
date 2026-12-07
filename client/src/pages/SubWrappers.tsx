@@ -1,0 +1,10 @@
+import { lazy } from "react";
+import type React from "react";
+import { ToolsOnlyCtx } from "@/components/ToolsOnly";
+import { resourcesSet, westSet } from "@/components/SubPages";
+const ResourcesPage = lazy(() => import("@/pages/ResourcesPage"));
+const WestAfricaPage = lazy(() => import("@/pages/WestAfricaPage"));
+const WestAfricaPageEn = lazy(() => import("@/pages/en/WestAfricaPageEn"));
+export const resSubFr: Record<string, () => React.JSX.Element> = Object.fromEntries(resourcesSet.items.map(c => [c.fr, () => <ToolsOnlyCtx.Provider value={c.fr}><ResourcesPage /></ToolsOnlyCtx.Provider>]));
+export const westSubFr: Record<string, () => React.JSX.Element> = Object.fromEntries(westSet.items.map(c => [c.fr, () => <ToolsOnlyCtx.Provider value={c.fr}><WestAfricaPage /></ToolsOnlyCtx.Provider>]));
+export const westSubEn: Record<string, () => React.JSX.Element> = Object.fromEntries(westSet.items.map(c => [c.en, () => <ToolsOnlyCtx.Provider value={c.en}><WestAfricaPageEn /></ToolsOnlyCtx.Provider>]));
