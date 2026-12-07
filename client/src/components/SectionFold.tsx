@@ -6,7 +6,7 @@ import { useLocation } from "wouter";
 // Sans JavaScript, tout reste visible. À l'impression, tout est déplié (voir kl-home.css).
 const KEEP = 2;
 const MIN_SECTIONS = 4;
-const SKIP = /\/(confidentialite|privacy|mentions-legales|conditions|terms|mes-donnees|probleme|problem|concevoir-un-essai|trial-design)(\/|$)/;
+const SKIP = /\/(confidentialite|privacy|mentions-legales|conditions|terms|mes-donnees|probleme|problem|concevoir-un-essai|trial-design|parcours)(\/|$)/;
 
 function setOpen(h: HTMLElement, open: boolean) {
   const id = h.dataset.klSec!;
@@ -31,7 +31,7 @@ function fold() {
     const body: HTMLElement[] = []; for (let s = node.nextElementSibling; s; s = s.nextElementSibling) { if (s.tagName === "H2" || s.querySelector("h2")) break; if (s instanceof HTMLElement && !s.hasAttribute("data-kl-btn-wrap")) body.push(s); }
     if (body.length === 0) return;
     n += 1; const idx = n;
-    if (idx <= KEEP) { h.dataset.klSec = `keep${idx}`; return; }
+    if (idx <= (/^\/(en\/?)?$/.test(window.location.pathname) ? 1 : KEEP)) { h.dataset.klSec = `keep${idx}`; return; }
     const id = `s${idx}`; h.dataset.klSec = id;
     body.forEach(b => { b.dataset.klBody = id; });
     const wrap = document.createElement("p"); wrap.setAttribute("data-kl-btn-wrap", "1"); wrap.className = "kl-sec-wrap";
