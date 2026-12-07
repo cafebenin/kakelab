@@ -5,7 +5,7 @@ import { PageKit } from "@/components/PageKit";
 import { SectionFold } from "@/components/SectionFold";
 import { useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass, Search, ShieldCheck } from "lucide-react";
 import { TrialIllustration } from "@/components/IllustratedPrimer";
 import { instagramHandle, instagramUrl, tiktokUrl } from "@/lib/contactInfo";
 import { ProtectedMail } from "@/components/ProtectedMail";
@@ -115,6 +115,8 @@ export function EnHome() {
       <section className="container cn-paths" aria-labelledby="en-read"><div className="cn-section-heading"><div><h2 id="en-read">{h.readTitle}</h2></div></div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{h.readItems.filter(key => enRoutes[key]).map(key => <li key={key}><Link href={enRoutes[key].en} className="block rounded-xl border border-[#dbe8e3] bg-white px-4 py-3 font-semibold text-[#153e43] no-underline hover:bg-[#eaf3ef]">{enLabels[key]}</Link></li>)}</ul>
         <h3 className="mt-10 font-serif text-xl font-bold text-[#153e43]">{h.frOnlyTitle}</h3><p className="mt-2 max-w-3xl leading-7 text-[#506965]">{h.frOnlyText}</p></section>
+      <section className="cn-trust-section"><div className="container cn-trust-grid"><div><p className="cn-eyebrow">The trust rule</p><h2>Sources first.<br /><em>Limits too.</em></h2><p>The layout makes reading easier. It does not turn a documentary landmark into proof of compliance.</p><Link className="cn-action-text" href="/en/sources">Read the sources <ArrowRight size={17} aria-hidden="true" /></Link><Link className="cn-action-text" href="/en/watch">Read the watch <ArrowRight size={17} aria-hidden="true" /></Link></div><div className="cn-trust-notes">{[["No patient data", "Scenarios and projects stay abstract and non-identifying."], ["Traceability", "Calculations, sources, versions and assumptions must stay visible."], ["Separate jurisdictions", "A European rule does not automatically become a Beninese rule."], ["Human review", "A consistency audit replaces neither expertise nor approval."]].map(([title, text], i) => <div key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></div></section>
+      <section className="container cn-start-section"><Search size={26} aria-hidden="true" /><p className="cn-eyebrow">From landmark to work</p><h2>Start with a real question.</h2><p>The workshop helps you link design, endpoints, estimands, sample size, timeline and consistency review. Calculations remain hypothetical.</p><div className="cn-start-links"><Link className="cn-action-primary" href="/fr/concevoir-un-essai">Open the workshop (French) <ArrowRight size={18} aria-hidden="true" /></Link><Link className="cn-action-text" href="/en/templates">Browse the templates ↗</Link><Link className="cn-action-text" href="/en/training">Open the training ↗</Link></div></section>
     </div>
   </EnShell>;
 }
