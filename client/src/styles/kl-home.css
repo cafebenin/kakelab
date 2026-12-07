@@ -131,3 +131,7 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
 .cn-editorial .cn-path-grid.kl-stack .cn-path-card h3{font-size:20px;margin:6px 0 4px}
 .cn-editorial .cn-path-grid.kl-stack .cn-path-card p{margin:0 0 6px}
 @media(min-width:720px){.cn-editorial .cn-path-grid.kl-stack{grid-template-columns:repeat(2,1fr)}}
+.kl-tstep{position:relative;transition:transform .15s ease,background .2s ease}
+.kl-tstep:hover{transform:translateX(4px)}
+.kl-tstep[data-done="1"]{box-shadow:inset 4px 0 0 #17419c}
+@media (prefers-reduced-motion:reduce){.kl-tstep{transition:none}.kl-tstep:hover{transform:none}}
