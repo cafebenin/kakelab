@@ -6,7 +6,7 @@ import { useLocation } from "wouter";
 // Sans JavaScript, tout reste visible. À l'impression, tout est déplié (voir kl-home.css).
 const KEEP = 2;
 const MIN_SECTIONS = 4;
-const SKIP = /\/(confidentialite|privacy|mentions-legales|conditions|terms|mes-donnees|probleme|problem|concevoir-un-essai|trial-design|parcours|paths)(\/|$)/;
+const SKIP = /\/(confidentialite|privacy|mentions-legales|conditions|terms|mes-donnees|probleme|problem|concevoir-un-essai|trial-design|parcours|paths|campus\/(?:cas-awa|regles|path|case-awa|rules)|(?:outils|tools|ressources|afrique-ouest|west-africa)\/[a-z-]+)(\/|$)/;
 
 function setOpen(h: HTMLElement, open: boolean) {
   const id = h.dataset.klSec!;
