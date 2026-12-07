@@ -1,3 +1,5 @@
+import { useToolsOnly } from "@/components/ToolsOnly";
+import { SubBack, SubCards, westSet } from "@/components/SubPages";
 import { EnShell, useEnglishMeta } from "@/pages/EnglishPages";
 import { ArrowUpRight, Building2, Flag, Globe2, Landmark, ScrollText, ShieldAlert } from "lucide-react";
 import { Link } from "wouter";
@@ -110,35 +112,38 @@ function StructureCard({ structure }: { structure: { icon: any; name: string; ur
 }
 
 export default function WestAfricaPageEn() {
-  useEnglishMeta("westafrica", "Benin & West Africa", "Verified regional landmarks for clinical research in Benin and West Africa: authorities, ethics, data protection and partnerships, with what is documented and what remains to be confirmed.");
+  const only = useToolsOnly();
+  const _wi = westSet.items.find(c => c.en === only); useEnglishMeta("westafrica", _wi ? _wi.enTitle : "Benin & West Africa", _wi ? _wi.enText : "Verified regional landmarks for clinical research in Benin and West Africa: authorities, ethics, data protection and partnerships, with what is documented and what remains to be confirmed.", _wi ? { en: `/en/west-africa/${_wi.en}`, fr: `/fr/afrique-ouest/${_wi.fr}` } : undefined);
   return <EnShell current="westafrica">
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
+    <SubBack set={westSet} lang="en" />
+    {only === undefined && <section className="border-b border-[#dce9e4] bg-[#edf5f1]">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Verified regional landmarks</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Benin & West Africa</h1>
         <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">The structures that matter for clinical research in Benin and in the region, described from their official pages. Each box distinguishes what is documented from what remains to be confirmed: a stated mandate is not proof of a procedure in force.</p>
       </div>
-    </section>
-    <section className="container py-10">
-      <div className="flex items-center gap-3">
+    </section>}
+    {only === undefined && <SubCards set={westSet} lang="en" />}
+    {(only === "structures" || only === "languages") && <section className="container py-10">
+      {only === "structures" && <div className="flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Benin</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">Authorities and training</h2>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      </div>}
+      {only === "structures" && <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {beninStructures.map(structure => <StructureCard key={structure.name} structure={structure} />)}
-      </div>
-      <div className="mt-10 flex items-center gap-3">
+      </div>}
+      {only === "structures" && <div className="mt-10 flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Region</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">West Africa and partnerships</h2>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      </div>}
+      {only === "structures" && <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {regionalStructures.map(structure => <StructureCard key={structure.name} structure={structure} />)}
-      </div>
-      <div className="mt-10 flex items-center gap-3">
+      </div>}
+      {only === "languages" && <div className="mt-10 flex items-center gap-3">
         <span className="rounded-lg bg-[#0d2b36] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b7e0cf]">Patients</span>
         <h2 className="font-serif text-2xl font-bold text-[#143c41]">Explaining in the languages of Benin</h2>
-      </div>
-      <div className="mt-5">
+      </div>}
+      {only === "languages" && <div className="mt-5">
         <article className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f5ef] text-[#2c8271]"><Flag className="h-5 w-5" aria-hidden="true" /></span>
@@ -158,8 +163,8 @@ export default function WestAfricaPageEn() {
           <Link href="/fr/consentement-audio" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Listen to the site's audio explanation prototype (in French) <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </article>
         <p className="mt-6 rounded-xl border border-[#dbe8e3] bg-[#f7fbf9] p-4 text-sm leading-6 text-[#46605b]">The French / Fongbe term box (fifteen terms to explain to a participant) is available in French only: <Link href="/fr/afrique-ouest" className="font-bold text-[#1c7566] underline">open the French page</Link>.</p>
-      </div>
-      <aside className="mt-10 rounded-2xl bg-[#0d2b36] p-7 text-white">
+      </div>}
+      {only === "structures" && <aside className="mt-10 rounded-2xl bg-[#0d2b36] p-7 text-white">
         <h2 className="font-serif text-2xl font-bold">Before citing a structure</h2>
         <ul className="mt-4 grid gap-2 text-sm leading-6 text-[#c9ded7]">
           <li>· Check the text in force, not only the presentation page: laws, decrees and orders take precedence.</li>
@@ -171,10 +176,10 @@ export default function WestAfricaPageEn() {
           <Link href="/en/sources" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">See the site's sources <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           <Link href="/fr/consentement-cas" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">See consent in Benin, case by case (in French) <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
-      </aside>
-    </section>
+      </aside>}
+    </section>}
 
-    <section className="border-t border-[#dce9e4] bg-white" aria-labelledby="wa-dossier-title">
+    {only === "dossier" && <section className="border-t border-[#dce9e4] bg-white" aria-labelledby="wa-dossier-title">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Ethics and data file · official pages consulted on 25 November 2026</p>
         <h2 id="wa-dossier-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">What the official pages say about submitting a file</h2>
@@ -209,9 +214,9 @@ export default function WestAfricaPageEn() {
           </article>
         </div>
       </div>
-    </section>
+    </section>}
 
-    <section className="border-t border-[#dce9e4] bg-[#f7faf8]" aria-labelledby="wa-checklist-title">
+    {only === "checks" && <section className="border-t border-[#dce9e4] bg-[#f7faf8]" aria-labelledby="wa-checklist-title">
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">In practice</p>
         <h2 id="wa-checklist-title" className="mt-2 font-serif text-3xl font-bold text-[#143c41]">Before starting a project: five concrete checks</h2>
@@ -239,6 +244,6 @@ export default function WestAfricaPageEn() {
           </li>
         </ol>
       </div>
-    </section>
+    </section>}
   </EnShell>;
 }
