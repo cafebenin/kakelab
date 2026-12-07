@@ -95,6 +95,12 @@ const extraRoutes: Record<string, { label: string; parent?: string }> = {
   "/fr/conservation-securite": { label: "Conservation et sécurité" },
   "/fr/contact": { label: "Contact" },
   "/fr/plateforme": { label: "La plateforme" },
+  "/fr/parcours/apprendre": { label: "Apprendre", parent: "/" },
+  "/fr/parcours/orienter": { label: "Trouver ma porte d’entrée", parent: "/" },
+  "/fr/parcours/concevoir": { label: "Concevoir un essai", parent: "/" },
+  "/fr/parcours/explorer": { label: "Explorer les modules", parent: "/" },
+  "/fr/parcours/confiance": { label: "Sources et limites", parent: "/" },
+
   "/fr/gratuit": { label: "Gratuit" },
   "/fr/tableau-de-bord": { label: "Mon tableau de bord" },
   "/fr/campus/roles": { label: "Parcours par rôle" },
