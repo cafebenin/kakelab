@@ -56,7 +56,7 @@ function foldTall() {
   const main = document.getElementById("main-content");
   if (!main || SKIP.test(window.location.pathname)) return;
   const en = /^\/en(\/|$)/.test(window.location.pathname);
-  const cands = Array.from(main.querySelectorAll<HTMLElement>("div,ul,ol,section,dl")).filter(e => !e.closest("[data-kl-body],[hidden],details,nav,header,footer,aside,[role=dialog]") && !e.dataset.klTall && Array.from(e.children).filter(k => k.getBoundingClientRect().height > 0).length >= 4 && e.getBoundingClientRect().height > 1500);
+  const cands = Array.from(main.querySelectorAll<HTMLElement>("div,ul,ol,section,dl")).filter(e => !e.closest("[data-kl-body],[hidden],details,nav,header,footer,aside,[role=dialog]") && !e.dataset.klTall && !e.querySelector("[data-kl-btn-wrap],[data-kl-sec]") && Array.from(e.children).filter(k => k.getBoundingClientRect().height > 0).length >= 4 && e.getBoundingClientRect().height > 1500);
   const deepest = cands.filter(e => !cands.some(o => o !== e && e.contains(o)));
   deepest.forEach(e => {
     e.dataset.klTall = "1";
