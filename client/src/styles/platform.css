@@ -65,3 +65,9 @@
 .pf-contactblock p{margin:.25rem 0}
 .pf-contactblock a{color:#223f68;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .pf-contactblock a:hover{color:#111f32}
+
+/* Mode sombre (filtre d'inversion) : les bandeaux et panneaux marine restent sombres au lieu de devenir clairs */
+html.cn-dark .pf-head{background:#dfe6f1}
+html.cn-dark .pf-head,html.cn-dark .pf-head *{color:#15263d!important}
+html.cn-dark .rounded-2xl.bg-\[\#0d2b36\]{background:#dfe6f1}
+html.cn-dark .rounded-2xl.bg-\[\#0d2b36\],html.cn-dark .rounded-2xl.bg-\[\#0d2b36\] *{color:#15263d!important}
