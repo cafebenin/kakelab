@@ -135,3 +135,23 @@ body[data-kl-doc] #main-content a:not([class]){text-decoration-thickness:2px;tex
 .kl-tstep:hover{transform:translateX(4px)}
 .kl-tstep[data-done="1"]{box-shadow:inset 4px 0 0 #17419c}
 @media (prefers-reduced-motion:reduce){.kl-tstep{transition:none}.kl-tstep:hover{transform:none}}
+
+/* Mode sombre : champ de recherche (le filtre d'inversion rendait le fond pâle) */
+html.cn-dark .kl-search input{background:#fff;color:#1a304e;border-color:#9aa6bd}
+html.cn-dark .kl-search input::placeholder{color:#4a5d7a}
+/* Avis médical et mesure d'audience : empilés au lieu de se superposer */
+body:has(aside[aria-label="Avertissement médical"]) aside[aria-label^="Mesure d"],body:has(aside[aria-label="Medical notice"]) aside[aria-label^="Audience measurement"]{bottom:136px!important}
+@media(max-width:640px){body:has(aside[aria-label="Avertissement médical"]) aside[aria-label^="Mesure d"],body:has(aside[aria-label="Medical notice"]) aside[aria-label^="Audience measurement"]{bottom:190px!important}}
+
+/* Keep the French navigation and all header controls inside the viewport. */
+header:has(nav[aria-label="Navigation principale"]) select{max-width:5.5rem}
+@media(max-width:639px){
+  header:has(nav[aria-label="Navigation principale"]) a[aria-label="Read this site in English"]{padding-inline:.5rem}
+  header:has(nav[aria-label="Navigation principale"]) a[aria-label="Read this site in English"] span{display:none}
+  header:has(nav[aria-label="Navigation principale"]) a.group{gap:.5rem}
+  header:has(nav[aria-label="Navigation principale"]) a.group .leading-none>span:first-child{display:none}
+  header:has(nav[aria-label="Navigation principale"]) button[aria-controls="cn-mobile-nav"]{flex-shrink:0}
+}
+@media(min-width:1024px) and (max-width:1359px){
+  header nav[aria-label="Navigation principale"] button{padding-inline:.375rem;font-size:.8125rem}
+}
