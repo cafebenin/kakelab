@@ -144,14 +144,14 @@ body:has(aside[aria-label="Avertissement médical"]) aside[aria-label^="Mesure d
 @media(max-width:640px){body:has(aside[aria-label="Avertissement médical"]) aside[aria-label^="Mesure d"],body:has(aside[aria-label="Medical notice"]) aside[aria-label^="Audience measurement"]{bottom:190px!important}}
 
 /* Keep the French navigation and all header controls inside the viewport. */
-header:has(nav[aria-label="Navigation principale"]) select{max-width:5.5rem}
+header:has(button[aria-controls="cn-mobile-nav"]) select{max-width:5.5rem;padding-inline:.375rem}
 @media(max-width:639px){
-  header:has(nav[aria-label="Navigation principale"]) a[aria-label="Read this site in English"]{padding-inline:.5rem}
-  header:has(nav[aria-label="Navigation principale"]) a[aria-label="Read this site in English"] span{display:none}
-  header:has(nav[aria-label="Navigation principale"]) a.group{gap:.5rem}
-  header:has(nav[aria-label="Navigation principale"]) a.group .leading-none>span:first-child{display:none}
-  header:has(nav[aria-label="Navigation principale"]) button[aria-controls="cn-mobile-nav"]{flex-shrink:0}
+  header:has(button[aria-controls="cn-mobile-nav"]) a[aria-label="Read this site in English"]{padding-inline:.5rem}
+  header:has(button[aria-controls="cn-mobile-nav"]) a[aria-label="Read this site in English"] span{display:none}
+  header:has(button[aria-controls="cn-mobile-nav"]) a.group{gap:.5rem}
+  header:has(button[aria-controls="cn-mobile-nav"]) a.group .leading-none>span:first-child{display:none}
+  header:has(button[aria-controls="cn-mobile-nav"]) button[aria-controls="cn-mobile-nav"]{flex-shrink:0}
 }
 @media(min-width:1024px) and (max-width:1359px){
-  header nav[aria-label="Navigation principale"] button{padding-inline:.375rem;font-size:.8125rem}
+  header:has(button[aria-controls="cn-mobile-nav"]) nav button{padding-inline:.375rem;font-size:.8125rem}
 }
