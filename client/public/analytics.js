@@ -44,7 +44,7 @@
   var prefs = function () {
     if (pb) return;
     pb = document.createElement('button'); pb.type = 'button'; pb.textContent = t('Mesure d\u2019audience', 'Audience measurement');
-    pb.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:40;padding:4px 8px;min-height:24px;border-radius:8px;border:1px solid #b9d8cc;background:#fff;color:#1c4f45;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85';
+    pb.style.cssText = 'position:fixed;left:72px;bottom:8px;z-index:40;padding:4px 8px;min-height:24px;border-radius:8px;border:1px solid #b9d8cc;background:#fff;color:#1c4f45;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85';
     pb.addEventListener('click', function () { show(); });
     document.body.appendChild(pb);
   };
