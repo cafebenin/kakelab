@@ -1,4 +1,5 @@
-// English copy of enrollment.ts: same calculation, English messages.
+// English messages with the shared exact recruitment threshold.
+import { recruitmentMonths } from "../enrollment";
 export type EnrollmentInput = { completers: number; centres: number; screenedPerCentreMonth: number; screenFailPct: number; dropoutPct: number; activationLagMonths: number };
 export type EnrollmentResult = { ok: true; randomised: number; screened: number; randomisedPerMonth: number; monthsToTarget: number; perMonth: { month: number; cumulative: number }[]; explanation: string[] } | { ok: false; error: string };
 const MAX_MONTHS = 240;
@@ -13,14 +14,13 @@ export function simulateEnrollment(i: EnrollmentInput): EnrollmentResult {
   const randomised = Math.ceil(i.completers / (1 - i.dropoutPct / 100) - 1e-9);
   const screened = Math.ceil(randomised / (1 - i.screenFailPct / 100) - 1e-9);
   const randomisedPerMonth = i.centres * i.screenedPerCentreMonth * (1 - i.screenFailPct / 100);
-  const perMonth: { month: number; cumulative: number }[] = [];
-  let cumulative = 0, month = 0;
-  while (cumulative < randomised && month < MAX_MONTHS) {
-    month += 1;
-    if (month > i.activationLagMonths) cumulative += randomisedPerMonth;
-    perMonth.push({ month, cumulative: Math.min(Math.round(cumulative * 10) / 10, randomised) });
-  }
-  if (cumulative < randomised) return { ok: false, error: "The rate is too low: the target is not reached within 20 years. Review the assumptions." };
+  const activeMonths = recruitmentMonths(randomised, i.centres, i.screenedPerCentreMonth, i.screenFailPct);
+  if (activeMonths > BigInt(MAX_MONTHS - i.activationLagMonths)) return { ok: false, error: "The rate is too low: the target is not reached within 20 years. Review the assumptions." };
+  const month = Number(activeMonths) + i.activationLagMonths;
+  const perMonth = Array.from({ length: month }, (_, index) => {
+    const active = Math.max(0, index + 1 - i.activationLagMonths);
+    return { month: index + 1, cumulative: Math.min(Math.round(active * randomisedPerMonth * 10) / 10, randomised) };
+  });
   return { ok: true, randomised, screened, randomisedPerMonth: Math.round(randomisedPerMonth * 100) / 100, monthsToTarget: month, perMonth,
     explanation: [
       `Participants to randomise = ${i.completers} ÷ (1 − ${i.dropoutPct}%) = ${randomised}, rounded up to the next whole number.`,
