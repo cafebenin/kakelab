@@ -1,0 +1,449 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAKÈLAB — Quelle situation vous concerne ? KAKÈLAB</title>
+<meta name="description" content="KAKÈLAB KAKÈLAB : entrée par situation concrète pour la recherche clinique au Bénin et en Afrique de l'Ouest. Non publié.">
+<style>
+:root{--ink:#0d2b36;--blue:#17419c;--deep:#1a304e;--soft:#e4eeea;--cream:#fffef9;--navy:#111f32;--ochre:#8a5125;--text:#14243a;--mut:#3b4b61;--bord:#dbe4ee;--danger:#991b1b;--ok:#166534}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;padding:10px 0;font-size:14px}.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+header{padding:22px 0 8px}.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:22px}.brand span{color:var(--blue)}
+nav.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--deep)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;padding:26px 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:8px 0;color:var(--ink)}
+.lede{font-size:19px;color:var(--mut);max-width:62ch}.kicker{color:var(--ochre);font-weight:700}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.counter{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px}.counter b{font-size:30px;color:var(--blue);display:block}.counter span{font-size:13px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(13,43,54,.06)}
+.urgent{border-left:6px solid var(--danger)}
+h2{font-family:Georgia,serif;color:var(--ink);font-size:30px;margin:38px 0 6px}.sub{color:var(--mut);max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.sit{text-align:left;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:18px;cursor:pointer;font:inherit;min-height:118px}
+.sit:hover{border-color:var(--blue)}.sit[aria-pressed="true"]{background:var(--soft);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.sit b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}.sit span{color:var(--mut);font-size:14px}
+.steps{counter-reset:s;padding:0;list-style:none}.steps li{counter-increment:s;padding:12px 0 12px 52px;position:relative;border-top:1px solid var(--bord)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.badge{display:inline-block;background:var(--soft);color:var(--deep);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
+.badge.warn{background:#fdf0e3;color:var(--ochre)}.badge.ok{background:#e3f2e7;color:var(--ok)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input[type=search]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--bord);border-radius:8px;font:inherit;background:#fff}
+.fbtn{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font:inherit}
+.fbtn[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dir h3{margin:4px 0;color:var(--ink)}.dir p{color:var(--mut);font-size:14px}.meta{font-size:12px;color:var(--mut)}
+details{background:#fff;border:1px solid var(--bord);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";float:right;color:var(--blue);font-size:20px}
+details[open] summary::after{content:"−"}details .body{padding:0 18px 18px;color:var(--mut)}
+fieldset{border:1px solid var(--bord);border-radius:12px;margin:12px 0;background:#fff}legend{font-weight:700;color:var(--ink);padding:0 8px}
+label{display:block;padding:6px 4px;cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+footer{background:var(--navy);color:#dbe4ee;margin-top:56px;padding:32px 0;font-size:14px}footer a{color:#fff}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+
+.progress{height:10px;background:#e8eef5;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--ok);width:0}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--bord);padding:10px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:13px;color:var(--mut)} .check label{background:#fff;border:1px solid var(--bord);border-radius:10px;margin:8px 0;padding:12px}
+@media(max-width:820px){table{font-size:13px}th,td{padding:7px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html{scroll-behavior:smooth}
+</style></head><body>
+<a class="skip" href="#situations">Aller aux situations</a>
+<div class="top"><div class="wrap"><span>KAKÈLAB — non publié · Bénin d’abord, Afrique de l’Ouest ensuite</span><span>Sans données patient · Sources datées</span></div></div>
+<header class="wrap">
+<div class="brand">KAKÈ<span>LAB</span></div>
+<nav class="pills" aria-label="Navigation principale">
+<a class="pill" href="#situations">Situations</a><a class="pill" href="#annuaire">Annuaires vérifiés</a><a class="pill" href="#assistant">Je ne sais pas par où commencer</a><a class="pill" href="#existant">Tout l’existant récupéré</a><a class="pill" href="#metiers">Métiers</a><a class="pill" href="#pays">Pays</a><a class="pill" href="#checklists">Checklists</a><a class="pill" href="#outils-chaine">Outils chaîne</a><a class="pill" href="#glossaire">Glossaire</a><a class="pill" href="#faq">FAQ</a><a class="pill" href="#limites">Limites</a> <button class="pill" id="langBtn" type="button">EN</button>
+</nav>
+<div class="hero">
+<div>
+<p class="kicker">Recherche clinique · Repères &amp; méthode</p>
+<h1>Quelle situation vous concerne&nbsp;?</h1>
+<p class="lede">Comme une pharmacie de garde se cherche depuis un besoin concret, la recherche clinique se navigue depuis votre situation : un essai à trouver, un centre, une formation GCP, une autorisation, un financement, un mentor. Choisissez, KAKÈLAB vous aiguille vers les parcours, registres officiels et ressources gratuites déjà construits.</p>
+<div class="counters" aria-label="Compteurs actuels KAKÈLAB">
+<div class="counter"><b>31</b><span>modules de connaissance</span></div>
+<div class="counter"><b>44</b><span>scénarios guidés</span></div>
+<div class="counter"><b>13</b><span>outils pratiques</span></div>
+</div>
+<div class="toolbar"><input type="search" id="globalQ" placeholder="Recherche globale : SAE, consentement, CRA, EDCTP, Bénin…" aria-label="Recherche globale KAKÈLAB"><button class="btn" id="globalBtn" type="button">Chercher partout</button></div><div id="globalRes" aria-live="polite"></div>
+<p class="meta">Compteurs publiés actuels conservés tels quels. Base pédagogique bilingue : 174 entrées, 11 catégories.</p>
+</div>
+<aside class="card urgent" aria-label="Urgence protocole">
+<h3 style="margin-top:0;color:var(--danger)">C’est urgent dans un protocole&nbsp;?</h3>
+<p>Événement indésirable grave, rupture de chaîne du froid, déviation majeure : sécurisez d’abord le participant, puis suivez le protocole, les SOP du promoteur et les délais de déclaration applicables. KAKÈLAB structure la réflexion, il ne remplace ni l’investigateur, ni le promoteur, ni l’autorité.</p>
+<p><span class="badge warn">Aucun identifiant patient ici</span> <span class="badge">Délais à vérifier dans vos documents</span></p>
+<p><a href="/fr/probleme">Ouvrir le parcours existant « J’ai un problème »</a></p>
+</aside>
+</div>
+</header>
+<main class="wrap">
+<section id="situations">
+<h2>Partez de votre situation</h2>
+<p class="sub">Seize portes d’entrée. Chacune ouvre un parcours en étapes, les documents à préparer, les liens officiels et les limites honnêtes. Rien de l’existant n’est supprimé : chaque parcours renvoie vers les pages KAKÈLAB déjà publiées.</p>
+<div class="grid" id="sitGrid" role="group" aria-label="Choisir une situation"></div>
+<article class="card" id="parcours" aria-live="polite"></article>
+</section>
+<section id="annuaire">
+<h2>Annuaires et registres vérifiés</h2>
+<p class="sub">Recherchez, filtrez. Chaque fiche affiche sa source et sa date de vérification. Une fiche d’annuaire ne prouve ni un recrutement ouvert, ni une autorisation en cours de validité : confirmez toujours à la source officielle.</p>
+<div class="toolbar">
+<input type="search" id="q" placeholder="Rechercher : essai, GCP, éthique, financement…" aria-label="Rechercher dans l’annuaire">
+<button class="fbtn" data-f="all" aria-pressed="true">Tout</button>
+<button class="fbtn" data-f="registre" aria-pressed="false">Registres d’essais</button>
+<button class="fbtn" data-f="autorite" aria-pressed="false">Éthique &amp; réglementation</button>
+<button class="fbtn" data-f="formation" aria-pressed="false">Formations gratuites</button>
+<button class="fbtn" data-f="financement" aria-pressed="false">Financement</button>
+</div>
+<div class="grid dir" id="dirGrid"></div>
+<p id="dirEmpty" hidden>Aucune fiche ne correspond. Essayez un mot plus simple, par exemple « essai » ou « formation ».</p>
+</section>
+<section id="assistant">
+<h2>Je ne sais pas par où commencer</h2>
+<p class="sub">Assistant d’orientation prudent, déterministe, sans compte et sans envoi de données : trois questions, une porte d’entrée recommandée. Il ne pose aucun diagnostic et ne donne aucun conseil médical individuel.</p>
+<form id="orient">
+<fieldset><legend>1. Vous êtes plutôt…</legend>
+<label><input type="radio" name="profil" value="patient" required> Patient ou proche</label>
+<label><input type="radio" name="profil" value="pro"> Professionnel de santé ou de recherche</label>
+<label><input type="radio" name="profil" value="etudiant"> Étudiant ou jeune diplômé</label>
+<label><input type="radio" name="profil" value="institution"> Institution, centre ou promoteur</label></fieldset>
+<fieldset><legend>2. Votre besoin immédiat…</legend>
+<label><input type="radio" name="besoin" value="trouver" required> Trouver un essai ou un centre</label>
+<label><input type="radio" name="besoin" value="apprendre"> Apprendre / me former</label>
+<label><input type="radio" name="besoin" value="lancer"> Lancer ou autoriser une étude</label>
+<label><input type="radio" name="besoin" value="carriere"> Emploi, mentor, partenaire</label></fieldset>
+<fieldset><legend>3. Votre horizon…</legend>
+<label><input type="radio" name="horizon" value="urgent" required> Cette semaine</label>
+<label><input type="radio" name="horizon" value="mois"> Ce trimestre</label>
+<label><input type="radio" name="horizon" value="annee"> Cette année</label></fieldset>
+<button class="btn" type="submit">Voir ma porte d’entrée</button>
+<div id="reco" aria-live="polite"></div>
+</form>
+</section>
+<section id="existant">
+<h2>Tout l’existant, récupéré et réorganisé</h2>
+<p class="sub">Inventaire de ce qui est déjà publié et que cette porte « situation » réutilise sans rien supprimer. Les liens pointent vers le site actuel.</p>
+<details open><summary>Parcours et méthode déjà publiés</summary><div class="body">
+<p><span class="badge">J’ai un problème — 8 étapes</span><span class="badge">Concevoir un essai</span><span class="badge">Auditer un essai</span><span class="badge">Campus</span><span class="badge">Afrique de l’Ouest</span></p>
+<p><a href="/fr/probleme">/fr/probleme</a> · <a href="/fr/concevoir-un-essai">/fr/concevoir-un-essai</a> · <a href="/fr/auditer-un-essai">/fr/auditer-un-essai</a> · <a href="/fr/campus">/fr/campus</a> · <a href="/fr/afrique-ouest">/fr/afrique-ouest</a></p></div></details>
+<details><summary>Connaissance : 31 modules, 44 scénarios, 174 entrées</summary><div class="body">
+<p>Modules, scénarios, guides, glossaire, référentiels d’essais, veille documentaire datée, ressources et fiches, en français et en anglais.</p>
+<p><a href="/fr/modules">/fr/modules</a> · <a href="/fr/guides">/fr/guides</a> · <a href="/fr/referentiels-essais">/fr/referentiels-essais</a> · <a href="/fr/ressources">/fr/ressources</a> · <a href="/fr/formation">/fr/formation</a></p></div></details>
+<details><summary>Outils : les 13 outils pratiques</summary><div class="body">
+<p>Fenêtre de visite, CAPA, listes de contrôle monitoring / activation / clôture, calendrier de repères, suivi d’actions, pilotage qualité, modèles, entraînement et quiz, consentement audio et cas de consentement.</p>
+<p><a href="/fr/outils">/fr/outils</a> · <a href="/fr/modeles">/fr/modeles</a> · <a href="/fr/entrainement">/fr/entrainement</a> · <a href="/fr/consentement-cas">/fr/consentement-cas</a></p></div></details>
+<details><summary>Confiance, limites et gouvernance</summary><div class="body">
+<p>Méthode éditoriale, limites, confidentialité, registre des données, conditions, mentions légales, plan du site, page auteur, newsletter sans collecte d’adresse pour l’instant.</p>
+<p><a href="/fr/limites">/fr/limites</a> · <a href="/fr/methode-editoriale">/fr/methode-editoriale</a> · <a href="/fr/confidentialite">/fr/confidentialite</a> · <a href="/fr/plan-du-site">/fr/plan-du-site</a></p></div></details>
+</section>
+
+<section id="metiers"><h2>Métiers, compétences et CV</h2><p class="sub">Cartographie honnête des rôles : ce qu’ils font, les preuves à montrer, les formations gratuites. Aucun diplôme inventé, aucune promesse d’emploi.</p>
+<div class="grid" id="jobs"></div>
+<details><summary>CV recherche clinique qui passe les ATS</summary><div class="body"><p>Un CV par offre : mots exacts de l’annonce, chiffres vérifiables (centres, eCRF, délais), GCP daté, systèmes nommés (EDC, CTMS, eTMF), langues, permis et mobilité dits honnêtement. Lettre courte, écart assumé plutôt que caché. Ne payez jamais pour postuler.</p></div></details>
+<details><summary>Data, biostatistique et programmation</summary><div class="body"><p>Chaîne complète : CRF design, edit checks, queries, codage MedDRA/WHODrug, SDTM/ADaM (CDISC), plan d’analyse statistique, taille d’échantillon, R/SAS/Python, reproductibilité. Ressources : CDISC, NIH IPPCR, OpenWHO, The Global Health Network.</p></div></details>
+<details><summary>Pharmacovigilance et sécurité</summary><div class="body"><p>AE/SAE, critères de gravité, causalité, SUSAR, ICSR, MedDRA, délais de déclaration du protocole et de l’autorité, signal et bénéfice-risque. Uppsala Monitoring Centre et EMA publient des ressources gratuites.</p></div></details>
+<details><summary>Qualité, audit et inspection</summary><div class="body"><p>QMS, SOP, CAPA, déviations, TMF/eTMF inspection-ready, monitoring fondé sur le risque (RBQM), audit interne, préparation inspection AVAREF/OpenWHO.</p></div></details>
+</section>
+<section id="pays"><h2>Pays d’Afrique de l’Ouest : éthique et réglementation</h2><p class="sub">Repères à revérifier à la source avant toute soumission. Autorité médicament ≠ comité d’éthique : les deux avis peuvent être requis.</p>
+<div style="overflow:auto"><table><thead><tr><th>Pays</th><th>Régulateur / repère</th><th>Éthique / repère</th><th>À vérifier</th></tr></thead><tbody>
+<tr><td><strong>Bénin</strong></td><td>ABMed, lignes directrices essais cliniques EC-LD-0001 depuis 12/09/2025</td><td>CNERS, code d’éthique loi 2010-40</td><td>Portail, pièces, délais, frais</td></tr>
+<tr><td>Sénégal</td><td>ARP — Agence sénégalaise de réglementation pharmaceutique</td><td>CNERS Sénégal</td><td>Soumission parallèle ou séquentielle</td></tr>
+<tr><td>Côte d’Ivoire</td><td>AIRP — Autorité ivoirienne de régulation pharmaceutique</td><td>Comité consultatif national de bioéthique</td><td>Textes en vigueur</td></tr>
+<tr><td>Ghana</td><td>FDA Ghana</td><td>Ghana Health Service Ethical Review Committee</td><td>Enregistrement, import produit</td></tr>
+<tr><td>Nigeria</td><td>NAFDAC</td><td>National Health Research Ethics Committee</td><td>NHREC registration</td></tr>
+<tr><td>Burkina Faso</td><td>Agence nationale de régulation pharmaceutique</td><td>CNERS Burkina Faso</td><td>Calendrier des sessions</td></tr>
+<tr><td>Togo / Sierra Leone</td><td>Direction de la pharmacie / Pharmacy Board</td><td>Comités nationaux à confirmer</td><td>Contacts officiels</td></tr>
+</tbody></table></div>
+<p class="small">Réseaux régionaux : AVAREF (OMS Afrique, 55 pays, revues conjointes), WANETAM (12 pays d’Afrique de l’Ouest, TB/VIH/paludisme), WAHO/OOAS CEDEAO, EDCTP3 réseaux d’excellence. Sources consultées 22/12/2026, fiches à dater avant publication.</p>
+</section>
+<section id="checklists"><h2>Checklists interactives</h2><p class="sub">Cochez, la progression se calcule. Rien n’est envoyé ni conservé hors de votre navigateur.</p>
+<div class="toolbar"><button class="fbtn checktab" data-c="activation" aria-pressed="true">Activation centre</button><button class="fbtn checktab" data-c="consentement" aria-pressed="false">Consentement</button><button class="fbtn checktab" data-c="sae" aria-pressed="false">SAE</button><button class="fbtn checktab" data-c="cloture" aria-pressed="false">Clôture</button></div>
+<div class="progress" aria-hidden="true"><i id="progBar"></i></div><p id="progTxt" aria-live="polite"></p><div id="checkBox" class="check"></div>
+<details><summary>Modèles à préparer</summary><div class="body"><p>Protocole synopsis, formulaire de consentement, plan de monitoring, plan de gestion des données, plan d’analyse statistique, registre de déviations, plan CAPA, delegation log, training log, TMF index. Modèles KAKÈLAB existants liés dans « Tout l’existant ».</p></div></details>
+</section>
+<section id="glossaire"><h2>Glossaire express FR/EN</h2><div class="toolbar"><input type="search" id="gq" placeholder="Chercher un terme : SAE, eCRF, query…" aria-label="Chercher dans le glossaire"></div><div class="grid" id="gloss"></div></section>
+<section id="faq"><h2>Questions fréquentes</h2>
+<details><summary>Un essai affiché « recruiting » recrute-t-il vraiment ?</summary><div class="body">Pas forcément : la fiche peut être ancienne. Vérifiez date de mise à jour, centre et contact officiel, puis demandez à votre médecin.</div></details>
+<details><summary>Le GCP gratuit suffit-il pour être ARC ?</summary><div class="body">C’est le socle, pas la qualification complète : monitoring, data, terrain, langues et expérience supervisée comptent.</div></details>
+<details><summary>KAKÈLAB peut-il m’inclure dans un essai ou me recruter ?</summary><div class="body">Non. KAKÈLAB oriente vers les registres, centres et employeurs officiels. Il ne recrute ni participants ni salariés.</div></details>
+<details><summary>Quelles données ne jamais mettre ici ?</summary><div class="body">Nom, identifiant, dossier médical, document patient. Les parcours publics fonctionnent sans compte.</div></details>
+<details><summary>Comment vérifier une opportunité ?</summary><div class="body">Source officielle, date limite, éligibilité pays/institution, employeur identifiable. Méfiance si on vous demande de payer pour postuler.</div></details>
+</section>
+<style>
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.tool{margin:0}.tool summary{min-height:74px}.tool .body{color:var(--text)}
+.tool label{font-size:14px;font-weight:650;color:var(--ink)}.tool input,.tool select,.tool textarea{width:100%;padding:10px;border:1px solid var(--bord);border-radius:8px;font:inherit;background:#fff;margin:4px 0 10px}
+.tool textarea{min-height:92px}.out{background:var(--soft);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}.warnbox{background:#fff7ed;border-left:5px solid var(--ochre);padding:10px;border-radius:8px}
+.mini{padding:8px 12px;font-size:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
+@media print{nav,.toolbar,.btn,.fbtn{display:none!important}details{break-inside:avoid}details:not([open]) .body{display:block}}
+</style>
+<section id="outils-chaine">
+<h2>Boîte à outils de toute la chaîne</h2>
+<p class="sub">Outils gratuits utilisables dans le navigateur, sans compte et sans envoi de données. Filtrez par rôle ou par phase. Les exemples sont fictifs ; ne saisissez aucun identifiant participant. Le protocole, les SOP du promoteur et la réglementation applicable priment toujours.</p>
+<div class="toolbar" role="search">
+<input type="search" id="toolQ" placeholder="Chercher un outil : SAE, budget, RACI, visite…" aria-label="Chercher un outil">
+<select id="toolRole" aria-label="Filtrer par rôle"><option value="all">Tous les rôles</option><option>Promoteur</option><option>Chef de projet</option><option>ARC / CRA</option><option>Coordinateur</option><option>Investigateur</option><option>Pharmacien</option><option>Data manager</option><option>Biostatisticien</option><option>Pharmacovigilance</option><option>Qualité / audit</option><option>Réglementaire / éthique</option><option>Recrutement</option><option>Laboratoire</option><option>Logistique</option><option>Finance / contrats</option><option>Publication</option></select>
+<select id="toolPhase" aria-label="Filtrer par phase"><option value="all">Toutes les phases</option><option>Conception</option><option>Activation</option><option>Recrutement</option><option>Suivi</option><option>Sécurité</option><option>Analyse</option><option>Clôture</option><option>Publication</option></select>
+<button class="btn mini" type="button" onclick="window.print()">Imprimer / PDF</button>
+</div>
+<p id="toolCount" aria-live="polite" class="small"></p>
+<div class="toolgrid" id="toolGrid">
+
+<details class="tool" data-roles="ARC / CRA Coordinateur Investigateur Chef de projet" data-phases="Suivi Recrutement" data-key="visite fenêtre date protocole">
+<summary>1. Fenêtre de visite</summary><div class="body">
+<label>Date de référence <input type="date" id="visitRef"></label>
+<div class="row2"><label>Jour cible <input type="number" id="visitDay" value="28"></label><label>Tolérance ± jours <input type="number" id="visitTol" value="3" min="0"></label></div>
+<button class="btn mini" type="button" data-copy="visitOut">Copier</button><div class="out" id="visitOut" aria-live="polite"></div>
+<p class="small">Vérifiez si le jour de référence est J0 ou J1 dans le protocole.</p></div></details>
+
+<details class="tool" data-roles="Pharmacovigilance Investigateur Coordinateur ARC / CRA Promoteur" data-phases="Sécurité Suivi" data-key="SAE SUSAR échéance déclaration sécurité">
+<summary>2. Échéance SAE / SUSAR — aide-mémoire</summary><div class="body">
+<div class="warnbox"><strong>Prudence :</strong> aucun délai universel n’est appliqué ici. Saisissez le délai exact de votre protocole, SOP et autorité.</div>
+<label>Prise de connaissance <input type="datetime-local" id="saeStart"></label>
+<div class="row2"><label>Type <select id="saeType"><option>SAE</option><option>SUSAR</option><option>Événement d’intérêt particulier</option></select></label>
+<label>Délai applicable (heures) <input type="number" id="saeHours" value="24" min="1"></label></div>
+<button class="btn mini" type="button" data-copy="saeOut">Copier</button><div class="out" id="saeOut" aria-live="polite"></div>
+<p class="small">Références : ICH E2A/E6(R3), protocole, manuel de sécurité, exigences nationales.</p></div></details>
+
+<details class="tool" data-roles="Chef de projet ARC / CRA Qualité / audit Promoteur" data-phases="Activation Suivi Clôture" data-key="CAPA actions centres suivi déviation">
+<summary>3. Suivi d’actions et CAPA</summary><div class="body">
+<label>Action fictive ou libellé sans identifiant <input id="capaAction" value="Exemple fictif : revoir le circuit des queries"></label>
+<div class="row2"><label>Responsable (rôle) <input id="capaOwner" value="ARC / CRA"></label><label>Échéance <input type="date" id="capaDue"></label></div>
+<label>Preuve d’efficacité attendue <input id="capaProof" value="Baisse des queries répétées au prochain monitoring"></label>
+<button class="btn mini" type="button" id="capaAdd">Ajouter à la liste locale</button> <button class="btn mini" type="button" data-copy="capaOut">Copier la liste</button>
+<div class="out" id="capaOut" aria-live="polite">Aucune action ajoutée.</div></div></details>
+
+<details class="tool" data-roles="Chef de projet Promoteur Qualité / audit Réglementaire / éthique" data-phases="Conception Activation Suivi" data-key="risque matrice RBQM probabilité impact">
+<summary>4. Matrice de risques RBQM</summary><div class="body">
+<label>Risque <input id="riskName" value="Exemple fictif : retard d’activation des centres"></label>
+<div class="row2"><label>Probabilité 1–5 <input type="number" id="riskP" value="3" min="1" max="5"></label><label>Impact 1–5 <input type="number" id="riskI" value="4" min="1" max="5"></label></div>
+<label>Mitigation <input id="riskMit" value="Revue hebdomadaire des pièces bloquantes"></label>
+<button class="btn mini" type="button" data-copy="riskOut">Copier</button><div class="out" id="riskOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="Chef de projet Promoteur ARC / CRA Data manager Pharmacovigilance Réglementaire / éthique" data-phases="Conception Activation Suivi Clôture" data-key="RACI responsabilités rôles">
+<summary>5. Générateur RACI</summary><div class="body">
+<label>Activité <select id="raciAct"><option>Activation d’un centre</option><option>Déclaration SAE</option><option>Gel de base de données</option><option>Amendement au protocole</option><option>Clôture d’un centre</option></select></label>
+<button class="btn mini" type="button" data-copy="raciOut">Copier</button><div class="out" id="raciOut" aria-live="polite"></div>
+<p class="small">Modèle de départ à valider dans le plan de projet et les SOP.</p></div></details>
+
+<details class="tool" data-roles="Finance / contrats Chef de projet Promoteur" data-phases="Conception Activation" data-key="budget coût contrat centre participant">
+<summary>6. Budget simple d’étude</summary><div class="body">
+<div class="row2"><label>Participants <input type="number" id="budN" value="100"></label><label>Coût / participant <input type="number" id="budP" value="500"></label></div>
+<div class="row2"><label>Centres <input type="number" id="budS" value="5"></label><label>Coût fixe / centre <input type="number" id="budF" value="3000"></label></div>
+<div class="row2"><label>Autres coûts <input type="number" id="budO" value="10000"></label><label>Contingence % <input type="number" id="budC" value="10"></label></div>
+<button class="btn mini" type="button" data-copy="budOut">Copier</button><div class="out" id="budOut" aria-live="polite"></div>
+<p class="small">Montants fictifs, devise libre. Hors taxes, inflation, change et coûts cachés.</p></div></details>
+
+<details class="tool" data-roles="Recrutement Chef de projet ARC / CRA Coordinateur" data-phases="Recrutement Suivi" data-key="recrutement projection inclusion screening">
+<summary>7. Projection de recrutement</summary><div class="body">
+<div class="row2"><label>Objectif inclusions <input type="number" id="recGoal" value="120"></label><label>Centres actifs <input type="number" id="recSites" value="6"></label></div>
+<div class="row2"><label>Inclusions / centre / mois <input type="number" id="recRate" value="2" step="0.1"></label><label>Échec screening % <input type="number" id="recFail" value="30"></label></div>
+<button class="btn mini" type="button" data-copy="recOut">Copier</button><div class="out" id="recOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="Biostatisticien Chef de projet Promoteur" data-phases="Conception Analyse" data-key="échantillon puissance proportions statistique">
+<summary>8. Taille d’échantillon — 2 proportions</summary><div class="body">
+<div class="row2"><label>Proportion groupe A % <input type="number" id="ssA" value="30"></label><label>Proportion groupe B % <input type="number" id="ssB" value="45"></label></div>
+<div class="row2"><label>Puissance % <input type="number" id="ssPow" value="80"></label><label>Perdus de vue % <input type="number" id="ssDrop" value="10"></label></div>
+<button class="btn mini" type="button" data-copy="ssOut">Copier</button><div class="out" id="ssOut" aria-live="polite"></div>
+<p class="small">Approximation normale bilatérale α=5 %. Ne remplace ni le SAP ni un biostatisticien ; effets de grappe, stratification et analyses intermédiaires non inclus.</p></div></details>
+
+<details class="tool" data-roles="Biostatisticien Data manager Pharmacien" data-phases="Conception Activation" data-key="randomisation bloc pédagogique">
+<summary>9. Randomisation pédagogique par blocs</summary><div class="body">
+<div class="warnbox"><strong>Formation uniquement.</strong> Ne jamais utiliser pour un essai réel : utiliser un système validé, traçable et confidentiel.</div>
+<div class="row2"><label>Nombre de blocs <input type="number" id="randBlocks" value="4"></label><label>Taille de bloc paire <input type="number" id="randSize" value="4" step="2"></label></div>
+<button class="btn mini" type="button" id="randBtn">Générer un exemple</button> <button class="btn mini" type="button" data-copy="randOut">Copier</button>
+<div class="out" id="randOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="ARC / CRA Coordinateur Investigateur Pharmacien Laboratoire Logistique Réglementaire / éthique" data-phases="Activation Suivi Clôture" data-key="checklist activation monitoring clôture pharmacie laboratoire">
+<summary>10. Checklist par rôle et moment</summary><div class="body">
+<div class="row2"><label>Rôle <select id="chkRole"><option>ARC / CRA</option><option>Coordinateur</option><option>Investigateur</option><option>Pharmacien</option><option>Laboratoire</option><option>Logistique</option><option>Réglementaire / éthique</option></select></label>
+<label>Moment <select id="chkMoment"><option>Activation</option><option>Monitoring</option><option>Clôture</option></select></label></div>
+<div id="chkOut" aria-live="polite"></div><button class="btn mini" type="button" data-copy="chkText">Copier le résumé</button><div class="out" id="chkText"></div></div></details>
+
+<details class="tool" data-roles="Data manager Biostatisticien ARC / CRA" data-phases="Suivi Analyse Clôture" data-key="queries eCRF data gel nettoyage">
+<summary>11. Pilotage queries et gel de base</summary><div class="body">
+<div class="row2"><label>Queries ouvertes <input type="number" id="qOpen" value="80"></label><label>Résolues / semaine <input type="number" id="qRate" value="25"></label></div>
+<div class="row2"><label>Formulaires manquants <input type="number" id="qForms" value="12"></label><label>SAE non réconciliés <input type="number" id="qSae" value="2"></label></div>
+<button class="btn mini" type="button" data-copy="qOut">Copier</button><div class="out" id="qOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="Pharmacien Logistique Coordinateur ARC / CRA" data-phases="Activation Suivi" data-key="produit expérimental stock chaîne froid température">
+<summary>12. Stock produit et chaîne du froid</summary><div class="body">
+<div class="row2"><label>Unités en stock <input type="number" id="stockNow" value="240"></label><label>Consommation / semaine <input type="number" id="stockUse" value="30"></label></div>
+<div class="row2"><label>Seuil de réassort <input type="number" id="stockMin" value="90"></label><label>Délai livraison semaines <input type="number" id="stockLead" value="3"></label></div>
+<button class="btn mini" type="button" data-copy="stockOut">Copier</button><div class="out" id="stockOut" aria-live="polite"></div>
+<p class="small">Toute excursion de température suit la procédure du promoteur ; ne pas décider seul de l’utilisation.</p></div></details>
+
+<details class="tool" data-roles="Laboratoire Coordinateur Logistique Data manager" data-phases="Activation Suivi" data-key="laboratoire échantillons kits délais résultats">
+<summary>13. Flux échantillons laboratoire</summary><div class="body">
+<div class="row2"><label>Kits disponibles <input type="number" id="labKits" value="150"></label><label>Prélèvements / semaine <input type="number" id="labRate" value="20"></label></div>
+<div class="row2"><label>Délai résultat jours <input type="number" id="labTat" value="7"></label><label>Échantillons en attente <input type="number" id="labWait" value="18"></label></div>
+<button class="btn mini" type="button" data-copy="labOut">Copier</button><div class="out" id="labOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="Réglementaire / éthique Chef de projet Promoteur" data-phases="Conception Activation Suivi" data-key="soumission éthique autorité amendement documents">
+<summary>14. Suivi soumissions éthique / autorité</summary><div class="body">
+<label>Instance <input id="regBody" value="Exemple fictif : comité d’éthique"></label>
+<div class="row2"><label>Date de dépôt <input type="date" id="regDate"></label><label>Délai annoncé jours <input type="number" id="regDays" value="45"></label></div>
+<label>Question en attente <input id="regQ" value="Préciser le remboursement des déplacements"></label>
+<button class="btn mini" type="button" data-copy="regOut">Copier</button><div class="out" id="regOut" aria-live="polite"></div></div></details>
+
+<details class="tool" data-roles="Publication Investigateur Biostatisticien Chef de projet" data-phases="Publication Clôture Analyse" data-key="publication manuscrit auteur CONSORT registre résultats">
+<summary>15. Checklist publication et résultats</summary><div class="body">
+<label><input type="checkbox" class="pubchk"> Résultats postés au registre dans le délai applicable</label>
+<label><input type="checkbox" class="pubchk"> Plan d’analyse et écarts documentés</label>
+<label><input type="checkbox" class="pubchk"> Auteurs et contributions validés</label>
+<label><input type="checkbox" class="pubchk"> Guide de reporting adapté choisi</label>
+<label><input type="checkbox" class="pubchk"> Données et code : accès et limites décrits</label>
+<div class="out" id="pubOut" aria-live="polite"></div><button class="btn mini" type="button" data-copy="pubOut">Copier</button></div></details>
+
+<details class="tool" data-roles="Chef de projet ARC / CRA Coordinateur Data manager Pharmacovigilance" data-phases="Activation Suivi Clôture" data-key="message modèle rapport email relance">
+<summary>16. Modèles de messages et rapports</summary><div class="body">
+<label>Modèle <select id="tplType"><option>Relance centre polie</option><option>Rapport de monitoring — squelette</option><option>Escalade risque au chef de projet</option><option>Demande de clarification query</option></select></label>
+<label>Contexte sans identifiant <textarea id="tplCtx">Exemple fictif : 6 queries anciennes restent ouvertes.</textarea></label>
+<button class="btn mini" type="button" data-copy="tplOut">Copier le modèle</button><div class="out" id="tplOut" aria-live="polite"></div></div></details>
+
+</div>
+<details><summary>Sources et limites de la boîte à outils</summary><div class="body">
+<p>Références de méthode : ICH E6(R3) Bonnes pratiques cliniques, ICH E2A gestion des données de sécurité, ICH E8(R1) conception des essais, CDISC pour les standards de données, guides de reporting du réseau EQUATOR. Vérifiez toujours la version en vigueur, le protocole, les SOP et les exigences du pays.</p>
+<p>Ces outils aident à préparer, calculer et documenter. Ils ne valident ni un protocole, ni une taille d’échantillon, ni une déclaration de sécurité, ni une décision d’utilisation d’un produit.</p>
+</div></details>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function visit(){const v=$('visitRef').value;if(!v){$('visitOut').textContent='Choisissez une date de référence.';return}const r=new Date(v+'T12:00:00'),t=new Date(r);t.setDate(t.getDate()+num('visitDay'));const a=new Date(t),b=new Date(t);a.setDate(a.getDate()-num('visitTol'));b.setDate(b.getDate()+num('visitTol'));$('visitOut').textContent=`Cible : ${fmt(t)}\nFenêtre : ${fmt(a)} → ${fmt(b)}`}
+function sae(){const v=$('saeStart').value;if(!v){$('saeOut').textContent='Saisissez la prise de connaissance et le délai exact applicable.';return}const d=new Date(v);d.setHours(d.getHours()+num('saeHours'));$('saeOut').textContent=`${$('saeType').value} — échéance calculée : ${d.toLocaleString('fr-FR')}\nÀ confirmer dans protocole, SOP sécurité et réglementation du pays.`}
+let capas=[];
+function capa(){const line=`• ${$('capaAction').value} | Responsable : ${$('capaOwner').value} | Échéance : ${$('capaDue').value||'à fixer'} | Preuve : ${$('capaProof').value}`;capas.push(line);$('capaOut').textContent=capas.join('\n')}
+function risk(){const s=num('riskP')*num('riskI'),lvl=s>=15?'élevé':s>=8?'modéré':'faible';$('riskOut').textContent=`${$('riskName').value}\nScore ${s}/25 — risque ${lvl}\nMitigation : ${$('riskMit').value}\nRevue : date et responsable à fixer.`}
+const RACI={'Activation d’un centre':'R : ARC / CRA + coordinateur\nA : Chef de projet\nC : Réglementaire, pharmacie, laboratoire, finance\nI : Promoteur, investigateur principal','Déclaration SAE':'R : Investigateur + coordinateur\nA : Investigateur principal\nC : Pharmacovigilance, ARC / CRA\nI : Promoteur selon SOP','Gel de base de données':'R : Data manager\nA : Chef de projet / promoteur\nC : Biostatisticien, pharmacovigilance, médical\nI : Centres, rédaction','Amendement au protocole':'R : Chef de projet + rédaction médicale\nA : Promoteur\nC : Réglementaire, éthique, biostatistique, pharmacovigilance\nI : Centres et prestataires','Clôture d’un centre':'R : ARC / CRA + coordinateur\nA : Chef de projet\nC : Pharmacie, laboratoire, finance, archivage\nI : Investigateur, promoteur'};
+function raci(){$('raciOut').textContent=$('raciAct').value+'\n'+RACI[$('raciAct').value]}
+function budget(){const base=num('budN')*num('budP')+num('budS')*num('budF')+num('budO'),tot=base*(1+num('budC')/100);$('budOut').textContent=`Sous-total : ${base.toLocaleString('fr-FR')}\nContingence ${num('budC')} %\nTotal estimé : ${tot.toLocaleString('fr-FR')}\nCoût moyen / participant : ${num('budN')?(tot/num('budN')).toLocaleString('fr-FR',{maximumFractionDigits:0}):'—'}`}
+function recruit(){const monthly=num('recSites')*num('recRate'),months=monthly?num('recGoal')/monthly:0,screen=num('recFail')<100?num('recGoal')/(1-num('recFail')/100):0;$('recOut').textContent=`Rythme : ${monthly.toFixed(1)} inclusions/mois\nDurée estimée : ${months.toFixed(1)} mois\nScreenings nécessaires : ${Math.ceil(screen)}`}
+function sample(){const p1=num('ssA')/100,p2=num('ssB')/100,zB=num('ssPow')>=90?1.282:0.842,d=Math.abs(p2-p1);if(!d||p1<=0||p1>=1||p2<=0||p2>=1){$('ssOut').textContent='Proportions distinctes entre 1 et 99 % requises.';return}const n=Math.pow(1.96+zB,2)*(p1*(1-p1)+p2*(1-p2))/(d*d),adj=n/(1-num('ssDrop')/100);$('ssOut').textContent=`Par groupe : ${Math.ceil(n)} participants\nAprès perdus de vue : ${Math.ceil(adj)} par groupe\nTotal : ${Math.ceil(adj)*2}`}
+function rand(){let size=Math.max(2,Math.round(num('randSize')));if(size%2)size++;const blocks=[];for(let i=0;i<num('randBlocks');i++){const a=[...Array(size/2).fill('A'),...Array(size/2).fill('B')];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}blocks.push(`Bloc ${i+1} : ${a.join(' ')}`)}$('randOut').textContent='EXEMPLE PÉDAGOGIQUE — NE PAS UTILISER EN ESSAI RÉEL\n'+blocks.join('\n')}
+const CHK={Activation:['Documents essentiels et versions approuvées','Contrats, budget et assurances signés','Formation et délégation documentées','Produit, kits et accès systèmes prêts','Visite d’activation et feu vert écrit'],Monitoring:['Consentements et éligibilité vérifiés','Données sources vs eCRF','SAE et déviations réconciliés','Produit et température contrôlés','Actions, responsables et délais écrits'],Clôture:['Queries et SAE résolus/réconciliés','Produit et kits réconciliés/retournés','TMF complet et archivable','Rapport final et paiements soldés','Conservation et accès archives confirmés']};
+const ROLEEXTRA={'Pharmacien':'Comptabilité produit, dispensation et retours.','Laboratoire':'Kits, chaîne du froid et délais résultats.','Logistique':'Expéditions, douane et traçabilité.','Réglementaire / éthique':'Approvals en vigueur et amendements.','Investigateur':'Responsabilité médicale et supervision déléguée.','Coordinateur':'Planning participants et documents sources.','ARC / CRA':'Monitoring fondé sur le risque et suivi CAPA.'};
+function checklist(){const items=CHK[$('chkMoment').value];$('chkOut').innerHTML=items.map((x,i)=>`<label><input type="checkbox" class="rolechk"> ${x}</label>`).join('');const upd=()=>{const all=document.querySelectorAll('.rolechk'),done=[...all].filter(x=>x.checked).length;$('chkText').textContent=`${$('chkRole').value} — ${$('chkMoment').value} : ${done}/${all.length}\nPoint rôle : ${ROLEEXTRA[$('chkRole').value]}`};document.querySelectorAll('.rolechk').forEach(x=>x.onchange=upd);upd()}
+function queries(){const weeks=num('qRate')?num('qOpen')/num('qRate'):0;$('qOut').textContent=`Résolution queries estimée : ${weeks.toFixed(1)} semaine(s)\nBloquants gel : ${num('qForms')} formulaire(s), ${num('qSae')} SAE non réconcilié(s)\nCondition : aucun gel avant réconciliation sécurité et validation des écarts.`}
+function stock(){const weeks=num('stockUse')?num('stockNow')/num('stockUse'):0,need=num('stockMin')+num('stockUse')*num('stockLead');$('stockOut').textContent=`Autonomie : ${weeks.toFixed(1)} semaine(s)\nPoint de commande prudent : ${Math.ceil(need)} unités\n${num('stockNow')<=need?'⚠ Réassort à déclencher selon SOP.':'Stock au-dessus du point calculé.'}`}
+function lab(){const weeks=num('labRate')?num('labKits')/num('labRate'):0;$('labOut').textContent=`Autonomie kits : ${weeks.toFixed(1)} semaine(s)\nRésultats attendus sous environ ${num('labTat')} jour(s)\nEn attente : ${num('labWait')} échantillon(s) — suivre les dépassements de délai.`}
+function reg(){const v=$('regDate').value;if(!v){$('regOut').textContent='Choisissez la date de dépôt.';return}const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+num('regDays'));$('regOut').textContent=`${$('regBody').value}\nRéponse attendue vers : ${fmt(d)}\nQuestion suivie : ${$('regQ').value}`}
+function pub(){const all=document.querySelectorAll('.pubchk'),done=[...all].filter(x=>x.checked).length;$('pubOut').textContent=`Publication : ${done}/${all.length} points cochés. Vérifier registre, SAP, auteurs, reporting et partage des données.`}
+const TPL={'Relance centre polie':'Bonjour,\nJe me permets un suivi courtois sur le point ci-dessous. Pouvez-vous confirmer le responsable et la date de résolution ? Merci pour votre aide.\nContexte : ','Rapport de monitoring — squelette':'Rapport de monitoring\n1. Objectif et documents revus\n2. Consentement et éligibilité\n3. Données sources et eCRF\n4. Sécurité et déviations\n5. Produit et laboratoire\n6. Actions, responsables, échéances\nContexte : ','Escalade risque au chef de projet':'Objet : risque à arbitrer\nFait observé, impact potentiel, options, recommandation, décision demandée et date limite.\nContexte : ','Demande de clarification query':'Bonjour,\nPour fermer cette query, pouvez-vous confirmer la donnée source et, si nécessaire, corriger l’eCRF avec la raison du changement ? Aucun identifiant direct dans la réponse.\nContexte : '};
+function tpl(){$('tplOut').textContent=TPL[$('tplType').value]+$('tplCtx').value}
+function filter(){const q=$('toolQ').value.toLowerCase(),r=$('toolRole').value,p=$('toolPhase').value;let n=0;document.querySelectorAll('.tool').forEach(t=>{const ok=(!q||t.textContent.toLowerCase().includes(q))&&(r==='all'||t.dataset.roles.includes(r))&&(p==='all'||t.dataset.phases.includes(p));t.style.display=ok?'':'none';if(ok)n++});$('toolCount').textContent=n+' outil(s) affiché(s), sans envoi de données.'}
+['visitRef','visitDay','visitTol'].forEach(id=>$(id).oninput=visit);['saeStart','saeType','saeHours'].forEach(id=>$(id).oninput=sae);
+$('capaAdd').onclick=capa;['riskName','riskP','riskI','riskMit'].forEach(id=>$(id).oninput=risk);$('raciAct').onchange=raci;
+['budN','budP','budS','budF','budO','budC'].forEach(id=>$(id).oninput=budget);['recGoal','recSites','recRate','recFail'].forEach(id=>$(id).oninput=recruit);
+['ssA','ssB','ssPow','ssDrop'].forEach(id=>$(id).oninput=sample);$('randBtn').onclick=rand;$('chkRole').onchange=checklist;$('chkMoment').onchange=checklist;
+['qOpen','qRate','qForms','qSae'].forEach(id=>$(id).oninput=queries);['stockNow','stockUse','stockMin','stockLead'].forEach(id=>$(id).oninput=stock);
+['labKits','labRate','labTat','labWait'].forEach(id=>$(id).oninput=lab);['regBody','regDate','regDays','regQ'].forEach(id=>$(id).oninput=reg);
+document.querySelectorAll('.pubchk').forEach(x=>x.onchange=pub);$('tplType').onchange=tpl;$('tplCtx').oninput=tpl;
+['toolQ','toolRole','toolPhase'].forEach(id=>$(id).oninput=filter);
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy).innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copié ✓'}catch(e){b.textContent='Sélectionnez le texte'}});
+visit();sae();risk();raci();budget();recruit();sample();rand();checklist();queries();stock();lab();reg();pub();tpl();filter();
+})();
+</script>
+
+<section id="limites">
+<h2>Orientation responsable</h2>
+<div class="grid">
+<div class="card"><h3>Pas une CRO fictive</h3><p>KAKÈLAB oriente et documente. Il ne se présente pas comme promoteur, CRO ou centre investigateur, et ne recrute aucun participant.</p></div>
+<div class="card"><h3>Pas de promesse</h3><p>Aucune promesse d’emploi, de financement, d’inclusion dans un essai ou d’autorisation. Les opportunités affichent source, date et conditions à vérifier.</p></div>
+<div class="card"><h3>Données minimales</h3><p>Aucun nom, identifiant ou document patient. Les parcours publics fonctionnent sans compte ; l’orientation ci-dessus ne transmet rien.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<p><strong style="color:#fff">KAKÈLAB</strong> — le pont de la recherche clinique, du Bénin à l’Afrique de l’Ouest. KAKÈLAB du 22 décembre 2026, non publié. Site actuel : <a href="/">kakelab-africa.pages.dev</a></p>
+<p>Sources vérifiées le 22/12/2026 : ABMed, PACTR, OMS ICTRP, The Global Health Network, Global Health EDCTP3. Chaque fiche doit être revérifiée avant publication.</p>
+</div></footer>
+<script>
+const SIT=[
+{id:"essai",t:"Je cherche un essai clinique",s:"Pour moi ou un proche, au Bénin ou dans la région",steps:["Notez la maladie, l’âge et le pays souhaité — sans nom ni dossier.","Cherchez dans les registres officiels PACTR et OMS ICTRP, filtrez « recruiting ».","Lisez critères d’inclusion, centre, promoteur et date de mise à jour de la fiche.","Parlez-en à votre médecin : seul le centre investigateur décide d’une inclusion."],docs:["Résumé médical à montrer au médecin (hors KAKÈLAB)","Questions bénéfices, risques, déplacements, coûts"],links:[["PACTR — registre africain OMS","https://pactr.samrc.ac.za/FAQ.aspx"],["OMS ICTRP — portail mondial","https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal"]],limit:"KAKÈLAB ne recrute pas et ne juge pas l’éligibilité d’une personne."},
+{id:"centre",t:"Je cherche un centre ou un investigateur",s:"Hôpital, université, institut, laboratoire",steps:["Définissez le type de centre et la spécialité.","Vérifiez l’existence légale et les essais enregistrés du centre.","Contactez le centre par ses canaux officiels publiés.","Demandez ses SOP, son comité d’éthique institutionnel et ses délais."],docs:["Fiche centre sourcée et datée","Preuve d’activité de recherche"],links:[["KAKÈLAB Afrique de l’Ouest — structures","/fr/afrique-ouest/structures"]],limit:"Annuaire à construire fiche par fiche, avec accord des centres ; aucune fiche inventée."},
+{id:"formation",t:"Je veux une formation GCP gratuite",s:"Bonnes pratiques cliniques, éthique, consentement",steps:["Commencez par l’ICH GCP E6(R3) gratuit de The Global Health Network, en français.","Ajoutez éthique de la recherche et consentement éclairé.","Conservez certificats et dates dans votre dossier de formation.","Complétez par les modules KAKÈLAB et l’entraînement."],docs:["Certificat GCP daté","CV à jour"],links:[["Global Health Training Centre","https://globalhealthtrainingcentre.tghn.org/"],["KAKÈLAB formation","/fr/formation"]],limit:"Un certificat en ligne ne vaut pas qualification par un promoteur pour un rôle donné."},
+{id:"arc",t:"Je vise un poste ARC / CRA ou data",s:"Monitoring, coordination, gestion de données",steps:["Cartographiez les rôles avec KAKÈLAB Campus.","Formez-vous GCP + monitoring + data (EDC, queries, codage).","Préparez un CV orienté terrain : centres, eCRF, événements indésirables.","Surveillez les offres des CRO, instituts et ONG — sans promesse d’embauche."],docs:["CV, certificats, lettre ciblée par offre"],links:[["KAKÈLAB Campus","/fr/campus"],["KAKÈLAB outils monitoring","/fr/outils/monitoring"]],limit:"KAKÈLAB n’est pas un cabinet de recrutement."},
+{id:"ethique",t:"Éthique et réglementation au Bénin",s:"CNERS, ABMed, autorisation d’essai clinique",steps:["Identifiez si votre étude est un essai clinique au sens des lignes directrices ABMed 2025.","Préparez protocole, consentement, CV investigateurs, assurance.","Avis éthique du CNERS et autorisation ABMed : soumission parallèle ou séquentielle.","Enregistrez l’essai prospectivement (PACTR ou registre primaire OMS)."],docs:["Protocole versionné","Formulaire de consentement","Dossier produit (CTD si médicament)"],links:[["ABMed — lignes directrices essais cliniques","https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db"],["KAKÈLAB référentiels","/fr/referentiels-essais"]],limit:"Délais et pièces à confirmer sur les textes en vigueur et le portail officiel."},
+{id:"financement",t:"Je cherche un financement",s:"Appels, bourses, consortiums Afrique–Europe",steps:["Vérifiez l’éligibilité pays/institution avant tout montage.","Global Health EDCTP3 : appels 2027 ouverts le 19 janvier 2027, première étape 9 mars 2027.","Construisez un consortium avec leadership scientifique africain.","Budget, éthique et enregistrement dès la lettre d’intention."],docs:["Concept note 2 pages","Partenaires et rôles","Budget indicatif"],links:[["EDCTP3 — programme 2027","https://www.global-health-edctp3.europa.eu/news-and-events/news/eur50-million-available-fund-global-health-research-and-strengthen-capacity-2026-12-10_en"]],limit:"Aucun financement garanti ; dates revérifiées le 22/12/2026."},
+{id:"mentor",t:"Je cherche un mentor ou un expert",s:"Méthode, oncologie, data, réglementation",steps:["Formulez une question précise et bornée.","Cherchez dans les communautés The Global Health Network et les sociétés savantes.","Proposez un échange court avec ordre du jour.","Documentez les conseils et leurs limites."],docs:["Question en 5 lignes","CV une page"],links:[["The Global Health Network","https://globalhealthtrainingcentre.tghn.org/about-ghtc/"],["KAKÈLAB auteur","/fr/auteur"]],limit:"Profils experts seulement avec accord explicite des personnes."},
+{id:"emploi",t:"Emploi et opportunités",s:"Offres vérifiées, stages, volontariat qualifié",steps:["Filtrez par rôle, pays, langue et date limite.","Vérifiez l’employeur sur son site officiel.","Adaptez CV et lettre à chaque offre.","Ne payez jamais pour postuler."],docs:["CV ATS","Preuves de formation"],links:[["KAKÈLAB gratuit","/fr/gratuit"]],limit:"Aucune offre publiée sans source officielle et date de fin."},
+{id:"partenaire",t:"Je cherche un partenaire d’étude",s:"Centre, laboratoire, université, association de patients",steps:["Décrivez le besoin : recrutement, labo, data, terrain.","Vérifiez les capacités réelles : équipements, personnel, historique d’essais.","Accord écrit : rôles, données, publication, propriété intellectuelle.","Éthique et contrats avant toute donnée."],docs:["Fiche partenaire","Projet d’accord"],links:[["KAKÈLAB Afrique de l’Ouest","/fr/afrique-ouest"]],limit:"KAKÈLAB met en relation documentaire, il ne signe pas à votre place."},
+{id:"urgence",t:"Urgence protocole / problème terrain",s:"SAE, déviation, chaîne du froid, consentement",steps:["Sécurisez le participant et les données sources.","Alertez investigateur et promoteur selon le protocole et les SOP.","Documentez faits, heures, décisions — sans identifiant dans KAKÈLAB.","CAPA et suivi jusqu’à clôture."],docs:["Chronologie factuelle","Plan CAPA"],links:[["KAKÈLAB J’ai un problème","/fr/probleme"],["Outil CAPA","/fr/outils/capa"]],limit:"En urgence vitale : services d’urgence et structure de santé la plus proche."}
+];
+
+SIT.push(
+{id:"data",t:"Data management et biostatistique",s:"eCRF, queries, SDTM, plan d’analyse",steps:["Maîtrisez le flux : CRF, edit checks, queries, gel de base.","Apprenez CDISC SDTM/ADaM et un langage R, SAS ou Python.","Écrivez un plan d’analyse avant de voir les résultats.","Documentez reproductibilité et versions."],docs:["DMP","SAP","Programmes versionnés"],links:[["CDISC","https://www.cdisc.org/"],["KAKÈLAB outils","/fr/outils"]],limit:"Aucune analyse de données patient réelles dans KAKÈLAB."},
+{id:"pv",t:"Pharmacovigilance et sécurité participant",s:"AE, SAE, SUSAR, MedDRA, délais",steps:["Distinguez AE, SAE, SUSAR et critères de gravité.","Appliquez les délais du protocole et de l’autorité.","Codez en MedDRA, évaluez la causalité.","Suivez signal et bénéfice-risque."],docs:["Safety plan","Formulaire SAE"],links:[["Uppsala Monitoring Centre","https://who-umc.org/"]],limit:"Déclaration officielle via promoteur et autorité, jamais via KAKÈLAB."},
+{id:"qualite",t:"Qualité, audit, inspection",s:"QMS, CAPA, TMF, RBQM",steps:["Cartographiez SOP et responsabilités.","Préparez un TMF inspection-ready.","Monitoring fondé sur le risque et indicateurs qualité.","CAPA tracées jusqu’à efficacité."],docs:["Plan qualité","Registre CAPA"],links:[["OpenWHO AVAREF inspections","https://www.classcentral.com/course/openwho-avaref-clinical-trials-inspections-96722"]],limit:"Un audit KAKÈLAB pédagogique ne vaut pas inspection officielle."},
+{id:"consentement",t:"Consentement éclairé et communauté",s:"Information, langue, vulnérabilité, engagement",steps:["Information claire, langue comprise, temps de réflexion.","Témoin impartial si illettrisme, assentiment si mineur selon règles.","Engagement communautaire avant recrutement.","Retrait possible sans pénalité, expliqué."],docs:["Fiche d’information","Formulaire signé daté"],links:[["KAKÈLAB consentement cas","/fr/consentement-cas"]],limit:"Le consentement se recueille au centre, selon protocole approuvé."},
+{id:"publier",t:"Publier et partager les résultats",s:"Registre, article, données, auteurs",steps:["Mettez à jour le registre avec les résultats.","Plan de publication et auteurs dès le protocole.","Partage de données anonymisées selon consentement et loi.","Retour aux participants et communautés."],docs:["Manuscrit","Data sharing plan"],links:[["ICMJE","https://www.icmje.org/"]],limit:"Pas de publication d’identifiants, pas d’auteur fantôme."},
+{id:"carriere2",t:"Reconversion vers la recherche clinique",s:"Soignant, pharmacien, biologiste, data",steps:["GCP daté + rôle cible + compétences transférables.","Stage, volontariat qualifié, mentor.","CV par offre, preuves chiffrées.","Réseaux : TGHN, sociétés savantes, alumni EDCTP."],docs:["CV","Certificats"],links:[["TGHN Training Centre","https://globalhealthtrainingcentre.tghn.org/"]],limit:"Aucune promesse d’embauche."}
+);
+const grid=document.getElementById('sitGrid'),parc=document.getElementById('parcours');
+function renderSit(s){
+ parc.innerHTML='<h3 style="margin-top:0;font-family:Georgia,serif;font-size:26px;color:var(--ink)">'+s.t+'</h3><p class="sub">'+s.s+'</p><ol class="steps">'+s.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><p><strong>À préparer :</strong> '+s.docs.map(d=>'<span class="badge">'+d+'</span>').join('')+'</p><p>'+s.links.map(l=>'<a href="'+l[1]+'">'+l[0]+'</a>').join(' · ')+'</p><p><span class="badge warn">Limite</span> '+s.limit+'</p>';
+ document.querySelectorAll('.sit').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s.id?'true':'false'));
+}
+SIT.forEach(s=>{const b=document.createElement('button');b.className='sit';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');
+ b.innerHTML='<b>'+s.t+'</b><span>'+s.s+'</span>';b.onclick=()=>{renderSit(s);parc.scrollIntoView({behavior:'smooth',block:'start'})};grid.appendChild(b)});
+renderSit(SIT[0]);
+const DIR=[
+{c:"registre",t:"PACTR — Pan African Clinical Trials Registry",p:"Registre primaire OMS pour les essais conduits en Afrique, gratuit, alimente le portail ICTRP.",u:"https://pactr.samrc.ac.za/FAQ.aspx",v:"Vérifié 22/12/2026"},
+{c:"registre",t:"OMS ICTRP — portail de recherche mondial",p:"Point d’accès unique aux registres du monde entier. Ce n’est pas un registre : on s’enregistre auprès d’un registre primaire.",u:"https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal",v:"Vérifié 22/12/2026"},
+{c:"registre",t:"ClinicalTrials.gov",p:"Registre public américain et international, filtres statut, phase, lieu, éligibilité.",u:"https://clinicaltrials.gov",v:"À revérifier avant publication"},
+{c:"autorite",t:"ABMed — Agence béninoise du médicament",p:"Supervision des essais cliniques au Bénin, lignes directrices EC-LD-0001 applicables depuis le 12/09/2025, autorisation d’essai clinique.",u:"https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db",v:"Vérifié 22/12/2026"},
+{c:"autorite",t:"CNERS — Comité national d’éthique pour la recherche en santé",p:"Avis éthique national au Bénin, décret 2013-48, code d’éthique loi 2010-40. Coordonnées officielles à confirmer avant publication.",u:"/fr/referentiels-essais",v:"À vérifier — contact officiel"},
+{c:"formation",t:"The Global Health Network — Training Centre",p:"Formations gratuites en ligne, ICH GCP E6(R3) en français, certificats, communautés de pratique.",u:"https://globalhealthtrainingcentre.tghn.org/",v:"Vérifié 22/12/2026"},
+{c:"financement",t:"Global Health EDCTP3 — appels 2027",p:"35 M€ d’appels compétitifs, ouverture 19/01/2027, première étape 09/03/2027, consortiums Afrique–Europe.",u:"https://www.global-health-edctp3.europa.eu/news-and-events/news/eur50-million-available-fund-global-health-research-and-strengthen-capacity-2026-12-10_en",v:"Vérifié 22/12/2026"},
+{c:"formation",t:"KAKÈLAB — modules, campus, entraînement",p:"31 modules, 44 scénarios, quiz et cas, en français et en anglais, sans compte pour les parcours publics.",u:"/fr/formation",v:"Existant publié"}
+];
+
+DIR.push(
+{c:"autorite",t:"AVAREF — OMS Afrique",p:"Réseau régulateurs et comités d’éthique, revues conjointes, renforcement des essais cliniques en Afrique.",u:"https://www.afro.who.int/node/15236",v:"Vérifié 22/12/2026"},
+{c:"formation",t:"WANETAM — Afrique de l’Ouest",p:"Réseau d’excellence EDCTP, 12 pays, TB, VIH, paludisme, formation et sites.",u:"https://wanetam.net/wanetam-1-3/",v:"Vérifié 22/12/2026"},
+{c:"financement",t:"EDCTP3 outils et réseaux chercheurs",p:"Réseaux d’excellence, PACTR, éthique, ressources chercheurs Afrique subsaharienne.",u:"https://www.global-health-edctp3.europa.eu/funding/tools-and-resources-researchers_en",v:"Vérifié 22/12/2026"},
+{c:"formation",t:"NIH IPPCR — principes de recherche clinique",p:"Cours gratuit en ligne, biostatistique, design, éthique, certificat si examen réussi selon cycle.",u:"https://ocreco.od.nih.gov/courses/ippcr.html",v:"À revérifier cycle"},
+{c:"formation",t:"CDISC — standards de données",p:"SDTM, ADaM, CDASH : standards mondiaux des données d’essais.",u:"https://www.cdisc.org/",v:"Vérifié 22/12/2026"},
+{c:"autorite",t:"ICH — lignes directrices E6(R3), E8, E9",p:"GCP, design, statistiques : référentiels internationaux gratuits.",u:"https://www.ich.org/page/ich-guidelines",v:"Vérifié 22/12/2026"},
+{c:"registre",t:"EU Clinical Trials Register / CTIS",p:"Essais en Europe, utile consortiums et comparaisons réglementaires.",u:"https://euclinicaltrials.eu/",v:"À revérifier avant publication"},
+{c:"financement",t:"Wellcome — financement recherche santé",p:"Programmes internationaux, éligibilité stricte par schéma, vérifier pays du demandeur principal.",u:"https://wellcome.org/grant-funding",v:"À revérifier par appel"}
+);
+const dg=document.getElementById('dirGrid');let filter='all';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function renderDir(){
+ const q=norm(document.getElementById('q').value);
+ const items=DIR.filter(d=>(filter==='all'||d.c===filter)&&norm(d.t+d.p).includes(q));
+ dg.innerHTML=items.map(d=>'<article class="card"><span class="badge ok">'+d.v+'</span><h3>'+d.t+'</h3><p>'+d.p+'</p><a href="'+d.u+'">Source officielle</a></article>').join('');
+ document.getElementById('dirEmpty').hidden=items.length>0;
+}
+document.getElementById('q').addEventListener('input',renderDir);
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderDir()});
+renderDir();
+document.getElementById('orient').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target),p=f.get('profil'),b=f.get('besoin'),h=f.get('horizon');
+ let id='formation',why='Commencez par les fondamentaux gratuits, puis un module KAKÈLAB ciblé.';
+ if(b==='trouver'){id='essai';why='Les registres officiels d’abord, puis votre médecin ou le centre investigateur.'}
+ if(b==='lancer'){id='ethique';why='Au Bénin : avis CNERS, autorisation ABMed, enregistrement prospectif.'}
+ if(b==='carriere'){id=p==='etudiant'?'formation':'arc';why='Formation GCP datée, CV terrain, offres vérifiées à la source.'}
+ if(h==='urgent'&&p==='pro'){id='urgence';why='Sécurité du participant, protocole, SOP, documentation factuelle.'}
+ const s=SIT.find(x=>x.id===id);
+ document.getElementById('reco').innerHTML='<div class="card"><strong>Votre porte d’entrée : '+s.t+'</strong><p>'+why+'</p><button class="btn" type="button" id="goSit">Ouvrir ce parcours</button></div>';
+ document.getElementById('goSit').onclick=()=>{renderSit(s);document.getElementById('parcours').scrollIntoView({behavior:'smooth'})};
+});
+
+const JOBS=[["ARC / CRA","Monitoring centres, SDV, déviations, rapports de visite","GCP, terrain, eCRF, anglais"],["Coordinateur de recherche","Recrutement suivi, visites, documents centre","Organisation, consentement, EDC"],["Data manager","CRF, edit checks, queries, gel base","CDISC, SQL/R, rigueur"],["Biostatisticien","SAP, taille échantillon, analyses","R/SAS, ICH E9"],["Pharmacovigilance","AE/SAE, ICSR, MedDRA, délais","Sécurité, causalité"],["Qualité / audit","QMS, CAPA, TMF, inspections","SOP, RBQM"],["Affaires réglementaires","Dossiers éthique/autorité, amendements","Textes pays, CTD"],["Chef de projet clinique","Planning, budget, risques, promoteur","Coordination, finance"]];
+document.getElementById('jobs').innerHTML=JOBS.map(j=>'<article class="card"><h3>'+j[0]+'</h3><p>'+j[1]+'</p><p><span class="badge">'+j[2]+'</span></p></article>').join('');
+const CHECKS={activation:["Contrat et budget signés","Avis éthique et autorisation reçus","Delegation et training logs à jour","Produit et chaîne du froid vérifiés","EDC accès testés","Visite d’initiation documentée"],consentement:["Version approuvée du formulaire","Langue comprise par le participant","Temps de réflexion proposé","Signature et date avant tout acte d’étude","Copie remise au participant","Retrait expliqué sans pénalité"],sae:["Participant sécurisé","Investigateur alerté","Délai protocole vérifié","Faits et heures documentés","Causalité et gravité évaluées","Suivi jusqu’à résolution"],cloture:["Dernière visite et queries résolues","Produit comptabilisé et retourné/détruit","TMF complet et archivé","Registre mis à jour","Résultats partagés selon plan","Archivage durée réglementaire"]};
+let curCheck='activation';
+function renderCheck(){const items=CHECKS[curCheck];document.getElementById('checkBox').innerHTML=items.map((x,i)=>'<label><input type="checkbox" class="chk"> '+x+'</label>').join('');
+ document.querySelectorAll('.chk').forEach(c=>c.onchange=()=>{const n=document.querySelectorAll('.chk:checked').length;document.getElementById('progBar').style.width=(n/items.length*100)+'%';document.getElementById('progTxt').textContent=n+' / '+items.length+' étapes cochées';});document.getElementById('progBar').style.width='0';document.getElementById('progTxt').textContent='0 / '+items.length+' étapes cochées';}
+document.querySelectorAll('.checktab').forEach(b=>b.onclick=()=>{curCheck=b.dataset.c;document.querySelectorAll('.checktab').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderCheck()});renderCheck();
+const GLOSS=[["SAE / EIG","Serious Adverse Event — événement indésirable grave"],["eCRF","Electronic Case Report Form — cahier d’observation électronique"],["Query","Question de clarification sur une donnée"],["SDV","Source Data Verification — vérification données sources"],["TMF","Trial Master File — dossier maître de l’essai"],["CAPA","Corrective and Preventive Action"],["RBQM","Risk-Based Quality Management"],["SUSAR","Suspected Unexpected Serious Adverse Reaction"],["MedDRA","Dictionnaire médical de codage"],["SDTM / ADaM","Standards CDISC de tabulation et d’analyse"],["PI / Investigateur principal","Responsable de l’essai au centre"],["Promoteur / Sponsor","Responsable légal et financier de l’étude"]];
+function renderGloss(){const q=norm(document.getElementById('gq').value);document.getElementById('gloss').innerHTML=GLOSS.filter(g=>norm(g.join(' ')).includes(q)).map(g=>'<article class="card"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>').join('')}
+document.getElementById('gq').addEventListener('input',renderGloss);renderGloss();
+document.getElementById('globalBtn').onclick=()=>{const q=norm(document.getElementById('globalQ').value);if(!q)return;
+ const hits=[...SIT.filter(s=>norm(s.t+s.s+s.steps.join(' ')).includes(q)).map(s=>['Situation',s.t,'#situations']),...DIR.filter(d=>norm(d.t+d.p).includes(q)).map(d=>['Annuaire',d.t,'#annuaire']),...GLOSS.filter(g=>norm(g.join(' ')).includes(q)).map(g=>['Glossaire',g[0],'#glossaire']),...JOBS.filter(j=>norm(j.join(' ')).includes(q)).map(j=>['Métier',j[0],'#metiers'])];
+ document.getElementById('globalRes').innerHTML=hits.length?'<div class="card"><strong>'+hits.length+' résultat(s)</strong><ul>'+hits.slice(0,12).map(x=>'<li><span class="badge">'+x[0]+'</span> <a href="'+x[2]+'">'+x[1]+'</a></li>').join('')+'</ul></div>':'<p>Aucun résultat. Essayez SAE, CRA, consentement, EDCTP.</p>';};
+let en=false;document.getElementById('langBtn').onclick=e=>{en=!en;document.documentElement.lang=en?'en':'fr';document.querySelector('h1').textContent=en?'What situation are you in?':'Quelle situation vous concerne ?';e.target.textContent=en?'FR':'EN';};
+</script></body></html>
