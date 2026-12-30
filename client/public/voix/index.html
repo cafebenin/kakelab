@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAKÈLAB — Situation à voix haute</title>
+<meta name="description" content="Décrivez votre situation de recherche clinique à voix haute : transcription locale TinyASR dans le navigateur, aucun audio envoyé, orientation vers les fiches et outils KAKÈLAB.">
+<style>
+:root{--ink:#0d2b36;--blue:#17419c;--deep:#1a304e;--soft:#e4eeea;--cream:#fffef9;--navy:#111f32;--ochre:#8a5125;--text:#14243a;--mut:#3b4b61;--bord:#dbe4ee;--danger:#991b1b;--ok:#166534}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;padding:10px 0;font-size:14px}.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+header{padding:22px 0 8px}.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:22px;text-decoration:none}.brand span{color:var(--blue)}
+nav.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--deep)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:8px 0;color:var(--ink)}
+.lede{font-size:19px;color:var(--mut);max-width:64ch}.kicker{color:var(--ochre);font-weight:700}
+.badge{display:inline-block;background:var(--soft);border:1px solid var(--bord);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:22px;margin:20px 0}
+.warn{border-left:5px solid var(--danger);background:#fef2f2;padding:14px 18px;border-radius:8px}
+.note{border-left:5px solid var(--ochre);background:#fff7ed;padding:14px 18px;border-radius:8px}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 22px;border:1px solid var(--bord);background:#fff;color:var(--deep);font-weight:700}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-size:18px}
+button.rec{background:var(--danger);border-color:var(--danger);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:150px;font:inherit;padding:14px;border:1px solid var(--bord);border-radius:12px;background:#fff}
+#status{color:var(--mut);min-height:24px}
+progress{width:min(420px,100%);height:12px}
+.pulse{width:100%;height:64px;display:block}
+.pulse path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+body.listening .pulse path{stroke:var(--danger);animation:dash 1.2s linear infinite;stroke-dasharray:8 6}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){body.listening .pulse path{animation:none}}
+.lex{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lex button{padding:6px 12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0}
+footer{color:var(--mut);font-size:14px;padding:30px 0 50px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>KAKÈLAB — Recherche clinique · Bénin et Afrique de l’Ouest</span><span>31 modules · 44 scénarios · 13 outils</span></div></div>
+<div class="wrap">
+<header>
+<a class="brand" href="/">KAKÈ<span>LAB</span></a>
+<nav class="pills" aria-label="Navigation principale">
+<a class="pill" href="/situation/">Situation</a>
+<a class="pill" href="/voix/" aria-current="page">Situation à voix haute</a>
+<a class="pill" href="/fr/outils">Outils</a>
+<a class="pill" href="/fr/probleme">J’ai un problème</a>
+<a class="pill" href="/fr/confidentialite">Confidentialité</a>
+</nav>
+</header>
+<main>
+<p class="kicker">La voix du terrain — prototype</p>
+<h1>Situation à voix haute</h1>
+<p class="lede">Décrivez votre situation de recherche clinique en parlant : « je dois déclarer un événement grave », « ma visite est hors fenêtre ». KAKÈLAB transcrit sur votre appareil et vous oriente vers la bonne fiche et le bon outil.</p>
+<p><span class="badge">Votre voix reste sur votre appareil — aucun audio envoyé</span></p>
+
+<svg class="pulse" viewBox="0 0 600 64" aria-hidden="true" preserveAspectRatio="none"><path d="M0 32 H120 l14-22 18 40 14-30 10 12 H300 l14-22 18 40 14-30 10 12 H600"/></svg>
+
+<section class="card" aria-labelledby="micro-titre">
+<h2 id="micro-titre">Parler à KAKÈLAB</h2>
+<div class="note">
+<p><strong>Premier usage :</strong> le moteur de transcription TinyASR et le modèle français (environ <strong>31 Mo</strong> au total) se téléchargent depuis les sources officielles, de préférence en Wi-Fi. Ils sont ensuite mis en cache dans votre navigateur. La transcription se fait localement, dans cette page.</p>
+</div>
+<p>
+<button id="mic" class="primary" type="button">🎙 Activer le micro et parler</button>
+<button id="stop" type="button" disabled>■ Arrêter</button>
+</p>
+<p id="status" role="status" aria-live="polite">Micro non activé. Rien n’est téléchargé avant votre clic.</p>
+<p id="dl" hidden><progress id="dlbar" max="100" value="0"></progress> <span id="dltext"></span></p>
+
+<label for="texte"><strong>Votre situation, en texte modifiable</strong></label>
+<textarea id="texte" placeholder="Exemple : je dois déclarer un SAE, quel délai selon mon protocole ? Ou tapez ici au clavier, sans micro."></textarea>
+<div class="lex" id="lexique" aria-label="Corrections du lexique recherche clinique"></div>
+<p>
+<button id="orienter" class="primary" type="button">M’orienter</button>
+<button id="effacer" type="button">Effacer</button>
+</p>
+<div id="orientation" aria-live="polite"></div>
+</section>
+
+<div class="warn" role="note">
+<p><strong>Ne dictez jamais</strong> de nom, d’identifiant, de numéro de participant, de dossier médical ou de document patient. Décrivez seulement la situation, sans identifiant. Le texte transcrit peut contenir des erreurs : relisez et corrigez avant toute action. Le protocole, les SOP du promoteur et la réglementation applicable priment toujours.</p>
+</div>
+
+<section aria-labelledby="exemples">
+<h2 id="exemples">Exemples à essayer</h2>
+<div class="grid">
+<div class="card"><h3>Sécurité</h3><p>« Je dois déclarer un événement grave, SAE ou SUSAR, quel délai ? »</p></div>
+<div class="card"><h3>Visites</h3><p>« Ma visite est hors fenêtre, comment calculer la tolérance ? »</p></div>
+<div class="card"><h3>Monitoring</h3><p>« Je prépare une visite de monitoring ARC, quelle checklist ? »</p></div>
+<div class="card"><h3>Qualité</h3><p>« J’ai une déviation, je dois ouvrir une CAPA. »</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Comment ça marche, honnêtement</h2>
+<ul>
+<li>Moteur <strong>TinyASR</strong> (Telegram, licence Apache 2.0) en WebAssembly, modèle français <code>fr-de</code> téléchargé à la demande depuis Hugging Face <code>TelegramMessenger/TinyASR</code>, mis en cache localement.</li>
+<li>Aucun audio n’est envoyé à un serveur par cette page ; aucun compte, aucune conservation par KAKÈLAB.</li>
+<li>Français d’abord. Aucun pack fon ou yoruba n’est publié par TinyASR à ce jour : nous ne le promettons pas.</li>
+<li>Erreurs possibles sur les sigles et noms propres : les boutons de correction du lexique (SAE, SUSAR, ARC, CRA, CAPA, RBQM) aident, la relecture reste obligatoire.</li>
+<li>Sans micro ou sans téléchargement, tapez votre situation au clavier : l’orientation fonctionne aussi.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>KAKÈLAB oriente et documente ; il ne remplace ni le protocole, ni les SOP, ni l’avis des autorités et comités d’éthique. Transcription : TinyASR, © ses auteurs, licence Apache 2.0. <a href="/situation/">Retour à la passerelle situation</a> · <a href="/fr/limites">Limites</a> · <a href="/fr/confidentialite">Confidentialité</a></p>
+</footer>
+</div>
+<script src="/voix/voix.js" defer></script>
+</body>
+</html>
