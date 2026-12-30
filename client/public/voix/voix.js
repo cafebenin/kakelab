@@ -4,7 +4,15 @@
    Moteur et modèle téléchargés à la demande depuis les sources officielles,
    mis en cache dans le navigateur. Aucun audio envoyé. */
 const $ = (id) => document.getElementById(id);
-const status = (s) => { $("status").textContent = s; };
+const status = (s) => { $("status").textContent = s;
+  const el = $("mic-state-text"); if (!el) return;
+  if (document.body.classList.contains("listening")) el.textContent = "Micro en écoute";
+  else if (/Erreur|impossible|refusé/i.test(s)) { document.body.classList.add("mic-error"); el.textContent = "Micro en erreur — clavier disponible"; }
+  else if (/Arrêté/i.test(s)) el.textContent = "Micro arrêté";
+  else if (/prêt/i.test(s)) el.textContent = "Moteur prêt, micro inactif";
+  else if (/Téléchargement/i.test(s)) el.textContent = "Téléchargement du modèle…";
+  else el.textContent = "Micro inactif";
+};
 const WASM_BASE = "https://dkaraush.github.io/tinyasr/web/";
 const HF = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/";
 const CACHE = "kakelab-voix-tinyasr-v1";
@@ -127,7 +135,7 @@ async function startMic() {
     committed = $("texte").value.trim(); partial = "";
     worker.postMessage({ type: "start" });
     recording = await openMic((x) => worker.postMessage({ type: "audio", x }, [x.buffer]));
-    document.body.classList.add("listening");
+    document.body.classList.remove("mic-error"); document.body.classList.add("listening");
     $("mic").disabled = true; $("mic").classList.add("rec"); $("stop").disabled = false;
     status("Écoute… parlez, puis cliquez Arrêter. Aucun audio n’est envoyé.");
   } catch (e) { status("Micro refusé ou indisponible : " + e.message + " Vous pouvez taper au clavier."); }

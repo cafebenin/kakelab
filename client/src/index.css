@@ -16,3 +16,7 @@
 /* Mode sombre optionnel (bouton en bas à gauche). Le mode clair n'est pas modifié. */
 html.cn-dark { filter: invert(1) hue-rotate(180deg); background: #fff; }
 html.cn-dark img, html.cn-dark video, html.cn-dark picture, html.cn-dark canvas, html.cn-dark iframe { filter: invert(1) hue-rotate(180deg); }
+
+/* Refonte PDF 2026-12-30 : focus visible et mouvement réduit globaux. */
+:focus-visible{outline:3px solid #7c4a1e;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
