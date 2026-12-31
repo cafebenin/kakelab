@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -26,3 +26,14 @@ jobs:
           name: dist-public
           path: dist/public
           retention-days: 3
+      - name: Publish dist to dist-static branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist/public
+          git init -q
+          git config user.name ci
+          git config user.email ci@local
+          git add -A
+          git commit -q -m "dist ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/dist-static
