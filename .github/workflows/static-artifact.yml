@@ -1,6 +1,7 @@
 name: Static artifact
 
 on:
+  push:
   workflow_dispatch:
 
 permissions:
