@@ -1,0 +1,1 @@
+function r(t){const n=[...t];for(let o=n.length-1;o>0;o--){const e=Math.floor(Math.random()*(o+1));[n[o],n[e]]=[n[e],n[o]]}return n}function s(t){const n=r(t.options.map((o,e)=>e));return{...t,options:n.map(o=>t.options[o]),answer:n.indexOf(t.answer)}}function a(t,n=t.length){return r(t).slice(0,Math.max(1,Math.min(n,t.length))).map(s)}export{a as c};

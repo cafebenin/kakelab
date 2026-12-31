@@ -1,0 +1,17 @@
+/* Les classes d'apparition de la couche de refonte laissaient un filtre et une
+   opacité partiels sur les pages statiques (fond tirant vers le bleu-gris).
+   On force l'état final, identique aux pages de l'application. */
+.kx-rv, .kx-in, .kx-d0, .kx-d1, .kx-d2, .kx-d3 {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Fonds et bordures de l'application, forcés à la valeur exacte des pages React
+   (les utilitaires arbitraires ne se résolvaient pas dans ces pages statiques). */
+[class*="bg-[#edf5f1]"] { background-color: #edf5f1 !important; }
+[class*="bg-[#f5f8f7]"] { background-color: #f5f8f7 !important; }
+[class*="bg-[#dce9e4]"] { background-color: #dce9e4 !important; }
+[class*="border-[#dce9e4]"] { border-color: #dce9e4 !important; }
+[class*="bg-[#ffffff]"], [class*="bg-white"] { background-color: #ffffff; }

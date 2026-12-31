@@ -1,0 +1,36 @@
+import{j as e}from"./ui-Co92wq0y.js";import{a as o}from"./react-BDwHunmJ.js";import{E as s,s as r}from"./index-ehv_ko8y.js";function h(){return e.jsx(s,{current:"install",frHref:"/fr/installer",children:e.jsxs("section",{className:"container max-w-3xl py-12",children:[e.jsx("p",{className:"text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]",children:"Install"}),e.jsx("h1",{className:"mt-3 font-serif text-4xl font-bold text-[#0d2b36]",children:"Install KAKÈLAB on your phone"}),e.jsx("p",{className:"mt-4 text-lg leading-8 text-[#3f5a56]",children:"KAKÈLAB is a web application (PWA): free, no account, no app store. Installing adds an icon to your home screen and keeps recently read pages available offline."}),e.jsx("h2",{className:"mt-8 text-xl font-bold text-[#0d2b36]",children:"Android (Chrome, Edge, Firefox)"}),e.jsxs("ol",{className:"mt-3 list-decimal space-y-2 pl-6 text-[#18323a]",children:[e.jsx("li",{children:"Open https://kakelab-africa.pages.dev in the browser."}),e.jsx("li",{children:"Open the browser menu (three dots)."}),e.jsx("li",{children:'Tap "Add to Home screen" or "Install app".'})]}),e.jsx("h2",{className:"mt-8 text-xl font-bold text-[#0d2b36]",children:"iPhone / iPad (Safari)"}),e.jsxs("ol",{className:"mt-3 list-decimal space-y-2 pl-6 text-[#18323a]",children:[e.jsx("li",{children:"Open https://kakelab-africa.pages.dev in Safari."}),e.jsx("li",{children:'Tap the Share button, then "Add to Home Screen".'})]}),e.jsx("h2",{className:"mt-8 text-xl font-bold text-[#0d2b36]",children:"Honest limits"}),e.jsxs("ul",{className:"mt-3 list-disc space-y-2 pl-6 text-[#18323a]",children:[e.jsx("li",{children:"Offline mode covers pages already viewed, not the whole site."}),e.jsx("li",{children:"The notebook and progress stay on the device; uninstalling erases them."}),e.jsx("li",{children:"No store listing has been submitted. Draft store text exists for a future decision, nothing more."})]})]})})}const a=`UPDATE KIT — KAKELAB (paste this before any change request)
+
+1. IDENTITY
+- Name: KAKÈLAB, a public methodological notebook for clinical research.
+- Address: https://kakelab-africa.pages.dev (Cloudflare Pages hosting, free tier).
+- Source code: https://github.com/cafebenin/kakelab (main branch).
+- Content licence: CC BY 4.0. French by default, entry pages in English.
+- Public contact: kevingiscard93@outlook.com.
+
+2. ARCHITECTURE
+- React + Vite + Tailwind app, fully static: no server, no accounts, no database.
+- User data (guided path, quiz, notebook) stays in localStorage, keys kakelab-* and cn_*.
+- Service worker (sw.js) for offline re-reading; manifest.webmanifest for install (PWA).
+- Production build: pnpm build:static (vite build + route copies + prerender + per-route SEO meta).
+- Hosting: Cloudflare Pages, project kakelab-africa, main branch.
+
+3. CONTENT (where to change what)
+- Modules and scenarios: shared/clinicalModules.ts and shared/clinicalContent.ts.
+- Verified official references: shared/referenceRegistry.ts (every source has a URL and a date).
+- Module -> source links: shared/moduleResources.ts.
+- Pages: client/src/pages/ ; editorial styles: client/src/styles/.
+
+4. NON-NEGOTIABLE RULES
+- Free only: no payment, subscription or fake purchase button in the screens.
+- No patient data: free-text fields go through the identifier filter (client/src/lib/identifierFilter.ts).
+- No invented sources: every clinical claim cites a dated official source.
+- Nothing is removed from the site without an explicit request; we add, we do not delete.
+- No store submission, no developer account, no domain or DNS change without the owner's decision.
+- No person's name or postal address on public pages.
+
+5. BEFORE PUBLISHING (mandatory)
+- pnpm test (vitest suite) and pnpm typecheck must pass.
+- pnpm build:static must succeed; check a few pages locally, then online after deployment.
+
+6. TYPICAL REQUEST
+"Here is the KAKÈLAB update kit. I want [describe the change]. Propose the changes file by file, without removing content, following the rules in section 4, and list which tests to run before publishing."`;function p(){const[n,t]=o.useState(!1),i=async()=>{try{await navigator.clipboard.writeText(a),t(!0),window.setTimeout(()=>t(!1),3e3)}catch{t(!1)}};return e.jsx(s,{current:"updatekit",frHref:"/fr/mise-a-jour",children:e.jsxs("section",{className:"container max-w-3xl py-12",children:[e.jsx("p",{className:"text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]",children:"Maintenance"}),e.jsx("h1",{className:"mt-3 font-serif text-4xl font-bold text-[#0d2b36]",children:"Update kit"}),e.jsx("p",{className:"mt-4 text-lg leading-8 text-[#3f5a56]",children:"This kit describes the site for a coding assistant of your choice. Paste it at the start of the conversation before any change request: it states the site's identity, architecture and rules. It contains no secrets."}),e.jsxs("div",{className:"mt-6 flex flex-wrap gap-3",children:[e.jsx("button",{type:"button",onClick:i,className:"rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-semibold text-white",children:n?"Copied":"Copy the kit"}),e.jsx("button",{type:"button",onClick:()=>r("kakelab-update-kit.txt",a,"text/plain"),className:"rounded-lg border border-[#b8d7cd] px-4 py-2 text-sm font-semibold text-[#1c5a50]",children:"Download the kit"})]}),e.jsx("pre",{tabIndex:0,"aria-label":"Update kit content",className:"mt-6 max-h-[34rem] overflow-auto whitespace-pre-wrap rounded-xl border border-[#dce9e4] bg-white p-5 text-xs leading-5 text-[#18323a]",children:a}),e.jsx("p",{className:"mt-4 text-sm leading-6 text-[#3f5a56]",children:"After any change obtained from an assistant, publishing goes through the tests in section 5. When in doubt about a change, ask for an explanation of the diff before applying it."})]})})}export{h as InstallPageEn,p as UpdateKitPageEn};

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fr/admin
+Disallow: /admin
+Sitemap: https://kakelab-africa.pages.dev/sitemap.xml

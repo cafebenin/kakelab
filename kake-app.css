@@ -1,0 +1,94 @@
+/* KAKÈLAB — correctifs de mise en page. Couche ajoutée par-dessus la feuille de l'application.
+   Aucune modification du HTML de l'application : uniquement des règles de rendu. */
+
+/* 1. Titre d'accueil : la colonne de texte était bridée à 11 caractères, d'où un mot par ligne. */
+.cn-editorial .cn-hero h1{max-width:none;text-wrap:balance;text-wrap:pretty}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{max-width:26ch}
+  .cn-hero-grid{grid-template-columns:1.15fr 1fr;gap:clamp(32px,4vw,64px)}
+}
+@media (max-width:1023px){
+  .cn-hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
+}
+@media (max-width:640px){
+  .cn-hero h1{font-size:clamp(28px,8.6vw,38px);line-height:1.08}
+}
+
+/* 2. En-tête : la mention « Recherche clinique » se cassait sur trois lignes. */
+header span.tracking-\[0\.18em\]{white-space:nowrap;letter-spacing:.09em;font-size:.6rem}
+header kbd{white-space:nowrap}
+header .container{padding-inline:clamp(14px,2.4vw,28px)}
+@media (min-width:1024px) and (max-width:1439px){
+  header nav a,header nav button{font-size:12.5px;padding-inline:7px}
+  header .container{gap:10px}
+}
+
+/* Écrans très larges : la colonne de titre respire un peu plus. */
+@media (min-width:1536px){
+  .cn-editorial .cn-hero h1{max-width:30ch}
+  .cn-hero-intro{max-width:38rem}
+}
+
+/* ===== 3. Mouvement (couche ajoutée) : apparition au défilement, en-tête compact ===== */
+@media (prefers-reduced-motion:no-preference){
+  .kx-rv{opacity:0; transform:translateY(12px);
+    transition:opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1)}
+  .kx-rv.kx-in{opacity:1; transform:none}
+  .kx-d1{transition-delay:.06s}.kx-d2{transition-delay:.12s}.kx-d3{transition-delay:.18s}
+  header{transition:box-shadow .25s ease, background-color .25s ease}
+  html.kx-scrolled header{box-shadow:0 6px 20px rgba(13,43,54,.10)}
+  a,button{transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important; transition-duration:.001ms!important}
+}
+
+/* ===== 4. Rythme éditorial : titres de section, cartes, parcours ===== */
+/* Titres de sections de l'accueil : repère vert, serif plus grand, filet de séparation */
+.kl-acc-heading{
+  display:flex; align-items:center; gap:14px;
+  font-family:var(--font-serif,Georgia,"Times New Roman",serif);
+  font-size:clamp(23px,2.5vw,33px); line-height:1.15; letter-spacing:-.015em;
+  padding-block:clamp(18px,2.2vw,26px); text-align:left;
+}
+.kl-acc-heading::before{
+  content:""; flex:0 0 auto; width:10px; height:10px; border-radius:3px;
+  background:#2f6b5a; box-shadow:0 0 0 4px rgba(47,107,90,.12); transform:rotate(45deg);
+}
+.kl-acc-item{border-top:1px solid #dce9e4}
+.kl-acc-item:last-child{border-bottom:1px solid #dce9e4}
+.kl-acc-toolbar{padding-block:10px}
+
+/* Cartes du parcours professionnel */
+.kk-pro-schema{
+  background:#fff; border:1px solid #dce9e4; border-radius:18px;
+  padding:clamp(16px,1.8vw,22px); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kk-pro-schema:hover{transform:translateY(-3px); box-shadow:0 10px 26px rgba(13,43,54,.08); border-color:#b7e0cf}
+.kk-pro-schema h3, .kk-pro-schema h4{letter-spacing:-.01em}
+
+/* Portes d'entrée */
+.cn-path-top{
+  border-left:3px solid #2f6b5a; padding-left:14px; border-radius:2px;
+  transition:background .18s ease, border-color .18s ease;
+}
+.cn-path-top:hover{background:#f1f7f4; border-left-color:#b7e0cf}
+
+/* Têtes de section */
+.cn-section-heading h2, #ecosystem-title-fr, #audience-title-fr{
+  font-family:var(--font-serif,Georgia,serif); letter-spacing:-.02em;
+}
+.cn-section-heading::before{
+  content:""; display:block; width:44px; height:3px; border-radius:2px;
+  background:#2f6b5a; margin-bottom:14px;
+}
+
+/* Héros : plus de présence, filet bas, respiration */
+.cn-hero{border-bottom:1px solid #dce9e4}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{font-size:clamp(40px,4.6vw,62px); line-height:1.03}
+  .cn-hero{padding-block:clamp(40px,5vw,72px)}
+}
+
+/* Bandeaux : rythme vertical homogène */
+.cn-scope-strip, .cn-showcase{padding-block:clamp(28px,3.4vw,52px)}
