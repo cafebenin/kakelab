@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAKÈLAB — Situation à voix haute</title>
+<meta name="description" content="Décrivez votre situation de recherche clinique à voix haute : transcription locale TinyASR dans le navigateur, aucun audio envoyé, orientation vers les fiches et outils KAKÈLAB.">
+<style>/* inlined refonte.css */
+/* KAKÈLAB — refonte professionnelle 2026-12-30 (branche, non publié)
+   Identité calme recherche clinique : bleu profond, vert clinique, ocre sobre. */
+:root{--ink:#0b2530;--blue:#143a8f;--deep:#16283f;--soft:#e6efec;--cream:#fbfaf6;--navy:#0e1c2e;--ochre:#7c4a1e;--text:#16263c;--mut:#3d4e63;--bord:#d5e0ea;--danger:#8f1d1d;--ok:#145c2e;--radius:18px;--shadow:0 14px 34px rgba(11,37,48,.08)}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f3f6f4 0,var(--cream) 340px)}
+.top{background:var(--navy)}
+.pill{transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.pill:hover{border-color:var(--blue);background:var(--soft)}
+.pill[aria-current="page"]{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.card{border-radius:var(--radius);box-shadow:var(--shadow)}
+.sit,.counter,details,fieldset{border-radius:var(--radius)}
+.sit{transition:border-color .18s ease,box-shadow .18s ease}
+.sit:hover{box-shadow:var(--shadow)}
+summary{min-height:48px}
+button,.btn{min-height:48px}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--blue);padding:12px 18px;z-index:20;font-weight:700}
+.skip:focus{left:12px;top:12px}
+.safety{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--danger);background:#fdf1f1;border-radius:var(--radius);padding:16px 18px;margin:18px 0}
+.safety strong{color:var(--danger)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0;padding:0;list-style:none;counter-reset:etape}
+.steps3 li{counter-increment:etape;background:#fff;border:1px solid var(--bord);border-radius:var(--radius);padding:16px 16px 16px 58px;position:relative}
+.steps3 li::before{content:counter(etape);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.mic-state{display:inline-flex;align-items:center;gap:9px;font-weight:700;border:1px solid var(--bord);background:#fff;border-radius:999px;padding:8px 14px}
+.mic-dot{width:12px;height:12px;border-radius:50%;background:#64748b;flex:none}
+body.listening .mic-dot{background:var(--danger);animation:micpulse 1.1s ease-in-out infinite}
+body.mic-error .mic-dot{background:var(--ochre)}
+@keyframes micpulse{50%{transform:scale(1.45);opacity:.55}}
+details.acc{background:#fff;border:1px solid var(--bord);border-radius:var(--radius);margin:12px 0}
+details.acc summary{cursor:pointer;padding:16px 18px;font-weight:800;color:var(--ink);list-style:none}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";float:right;color:var(--blue);font-size:22px;line-height:1}
+details.acc[open] summary::after{content:"−"}
+details.acc .acc-body{padding:0 18px 18px}
+@media(max-width:640px){.wrap{padding:0 16px}.card{padding:18px}button.primary{width:100%}.safety{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{details.acc .acc-body{display:block}.top,nav.pills{display:none}}
+
+/* Correction design 2026-12-30 soir — premier écran mobile premium */
+.top{padding:6px 0;font-size:12px;letter-spacing:.02em}
+.top .wrap{flex-wrap:nowrap;gap:10px;align-items:center}
+.top .counters{white-space:nowrap;font-weight:700;color:#bfe3d8}
+header{padding:12px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:24px}
+nav.pills{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px;max-width:100%}
+nav.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:9px 15px;min-height:42px;display:inline-flex;align-items:center}
+.kicker{margin:14px 0 2px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(32px,8.5vw,52px);margin:2px 0 8px;letter-spacing:-.01em}
+.lede{font-size:17px;line-height:1.45;margin:0 0 10px}
+.badge{font-size:14px;padding:6px 12px}
+.safety{padding:12px 14px;margin:12px 0;border-width:1.5px;font-size:15px;line-height:1.45}
+section.card{margin:12px 0;padding:18px}
+section.card h2{margin:0 0 8px;font-size:24px}
+.pulse{height:34px;margin:6px 0}
+.note{padding:11px 14px;font-size:15px}
+textarea{min-height:104px}
+.steps3{margin:14px 0}
+@media(max-width:640px){
+  .top .wrap span:first-child{display:none}
+  .top .wrap{justify-content:flex-end}
+  header{padding-top:10px}
+  nav.pills{order:3;flex-basis:100%}
+  .lede{font-size:16px}
+  button.primary{width:100%;min-height:56px;font-size:18px}
+  #stop{width:100%;margin-top:8px}
+  .steps3{grid-template-columns:1fr;gap:8px}
+  .steps3 li{padding:12px 14px 12px 52px}
+}
+@media(min-width:641px){nav.pills{flex-wrap:wrap;overflow:visible}}
+@media(max-width:640px){
+  h1{font-size:34px}
+  .lede{font-size:15.5px;line-height:1.4}
+  .badge{font-size:13px}
+  .safety{font-size:14px;padding:10px 12px;margin:10px 0}
+  section.card{padding:16px}
+  section.card h2{font-size:22px;display:inline-block;margin-right:10px;vertical-align:middle}
+  .mic-state{padding:5px 10px;font-size:14px}
+  .pulse{height:26px}
+}
+@media(max-width:640px){
+  .top{display:none}
+  header{flex-wrap:nowrap;padding:10px 0 0}
+  .brand{font-size:21px;flex:none}
+  nav.pills{order:0;flex-basis:auto}
+  .kicker{margin-top:10px}
+  h1{font-size:31px}
+  p:has(>.badge){margin:6px 0}
+  .safety{font-size:13.5px;line-height:1.38}
+  .pulse{display:none}
+  section.card{padding:14px}
+}
+@media(max-width:640px){
+  .top{display:block;padding:4px 0}
+  #mic{position:sticky;bottom:14px;z-index:6;box-shadow:0 12px 28px rgba(20,58,143,.35)}
+}
+@media(max-width:640px){
+  body{padding-bottom:92px}
+  #mic{position:fixed;left:16px;right:16px;bottom:16px;width:auto;z-index:30}
+}
+header nav.pills{flex-wrap:nowrap;overflow-x:auto}
+@media(max-width:640px){header{flex-direction:column;align-items:stretch;gap:6px}header nav.pills{width:100%}}
+
+</style>
+<style>
+:root{--ink:#0b2530;--blue:#143a8f;--deep:#16283f;--soft:#e6efec;--cream:#fbfaf6;--navy:#0e1c2e;--ochre:#7c4a1e;--text:#16263c;--mut:#3d4e63;--bord:#d5e0ea;--danger:#8f1d1d;--ok:#145c2e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+.top{color:#fff;padding:10px 0;font-size:14px}.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+header{padding:22px 0 8px}.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:22px;text-decoration:none}.brand span{color:var(--blue)}
+nav.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--deep)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:8px 0;color:var(--ink)}
+h2{font-family:Georgia,serif;color:var(--ink)}
+.lede{font-size:19px;color:var(--mut);max-width:64ch}.kicker{color:var(--ochre);font-weight:700}
+.badge{display:inline-block;background:var(--soft);border:1px solid var(--bord);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--bord);padding:22px;margin:20px 0}
+.note{border-left:5px solid var(--ochre);background:#fff7ed;padding:14px 18px;border-radius:8px}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 22px;border:1px solid var(--bord);background:#fff;color:var(--deep);font-weight:700}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-size:18px}
+button.rec{background:var(--danger);border-color:var(--danger);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:150px;font:inherit;padding:14px;border:1px solid var(--bord);border-radius:12px;background:#fff}
+#status{color:var(--mut);min-height:24px}
+progress{width:min(420px,100%);height:12px}
+.pulse{width:100%;height:64px;display:block}
+.pulse path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+body.listening .pulse path{stroke:var(--danger);animation:dash 1.2s linear infinite;stroke-dasharray:8 6}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.lex{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lex button{padding:6px 12px;font-size:14px;min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0;box-shadow:none}
+footer{color:var(--mut);font-size:14px;padding:30px 0 50px}
+</style>
+<style>/* inlined kake-chrome/chrome.css */
+/* KAKÈLAB — en-tête et pied de page communs aux pages statiques (/voix/, /situation/).
+   Mêmes mesures, mêmes couleurs et mêmes mots que l'application React :
+   barre de 72 px, fond #f8fbfa translucide, encre #0d2b36, vert doux #b7e0cf. */
+
+#kx-header, #kx-footer{
+  --kx-ink:#0d2b36; --kx-paper:#f8fbfa; --kx-soft:#edf4f1; --kx-green:#b7e0cf;
+  --kx-muted:#58716f; --kx-link:#355a57; --kx-line:#dfe9e6; --kx-max:1200px;
+  font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--kx-ink); box-sizing:border-box;
+}
+/* Les pages /voix/ et /situation/ ont leurs propres regles header/footer : on repart du
+   navigateur pour que l'ossature commune soit identique partout. */
+#kx-header, #kx-header *, #kx-footer, #kx-footer *{all:revert}
+#kx-header *, #kx-footer *{box-sizing:border-box}
+#kx-header{display:block; margin:0; max-width:none; width:auto; border-radius:0; padding:0}
+/* La page /voix/ est un document centre : l'en-tete occupe toute la largeur, comme dans l'application. */
+#kx-header{width:100vw; margin-left:calc(50% - 50vw); left:0}
+#kx-footer{display:block; margin:56px 0 0; max-width:none; width:auto; border-radius:0}
+#kx-footer{width:100vw; margin-left:calc(50% - 50vw)}
+
+/* ---------- En-tête ---------- */
+#kx-header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(248,251,250,.92);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--kx-line);
+}
+#kx-header .kx-container{max-width:var(--kx-max); margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+#kx-header .kx-header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px}
+#kx-header .kx-brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+#kx-header .kx-logo{
+  display:flex; align-items:center; justify-content:center; width:40px; height:40px;
+  border-radius:12px; background:var(--kx-ink); color:var(--kx-green); flex:0 0 auto;
+}
+#kx-header .kx-brandtext{display:flex; flex-direction:column; line-height:1}
+#kx-header .kx-kicker{
+  font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--kx-muted); white-space:nowrap;
+}
+#kx-header .kx-title{
+  margin-top:4px; font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--kx-ink);
+}
+#kx-header .kx-nav{display:flex; align-items:center; gap:2px}
+#kx-header .kx-navlink{
+  display:inline-flex; align-items:center; gap:4px; padding:8px 6px; border:0; background:none;
+  font:inherit; font-size:13px; font-weight:500; color:#49615f; text-decoration:none;
+  border-radius:8px; cursor:pointer; white-space:nowrap;
+}
+#kx-header .kx-navlink:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-navlink.is-current{color:var(--kx-ink); font-weight:700}
+#kx-header .kx-group{position:relative}
+#kx-header .kx-groupbtn svg{transition:transform .18s ease}
+#kx-header .kx-groupbtn[aria-expanded="true"]{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-groupbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+#kx-header .kx-panel{
+  position:absolute; top:calc(100% + 8px); left:0; z-index:70; min-width:260px; padding:10px;
+  background:#fff; border:1px solid var(--kx-line); border-radius:12px;
+  box-shadow:0 18px 40px rgba(13,43,54,.14); display:none;
+}
+#kx-header .kx-groupbtn[aria-expanded="true"] + .kx-panel{display:block}
+#kx-header .kx-panel ul{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+#kx-header .kx-panel a{
+  display:block; padding:8px 10px; border-radius:8px; font-size:14px; color:var(--kx-link); text-decoration:none;
+}
+#kx-header .kx-panel a:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-actions{display:flex; align-items:center; gap:10px}
+#kx-header .kx-lang{font-size:13px; color:var(--kx-muted); text-decoration:none; padding:8px 6px; border-radius:8px}
+#kx-header .kx-lang:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-cta{
+  display:inline-flex; align-items:center; height:36px; padding:0 16px; border-radius:8px;
+  background:var(--kx-ink); color:#fff; font-size:14px; font-weight:700; text-decoration:none;
+}
+#kx-header .kx-cta:hover{background:#12414f}
+#kx-header .kx-burger{
+  display:none; width:44px; height:44px; padding:0; border:1px solid var(--kx-line); border-radius:10px;
+  background:#fff; cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+#kx-header .kx-burger span{display:block; width:18px; height:2px; background:var(--kx-ink); border-radius:2px}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#kx-header .kx-mobilenav{
+  max-height:calc(100dvh - 72px); overflow:auto; padding:8px clamp(16px,4vw,32px) 24px;
+  border-top:1px solid var(--kx-line); background:var(--kx-paper);
+}
+#kx-header .kx-mobilenav[hidden]{display:none}
+#kx-header .kx-mlink{
+  display:block; padding:14px 2px; border-bottom:1px solid var(--kx-line);
+  color:var(--kx-ink); font-size:15px; font-weight:600; text-decoration:none;
+}
+#kx-header .kx-mgroup{border-bottom:1px solid var(--kx-line)}
+#kx-header .kx-mgroup summary{
+  padding:14px 2px; font-size:15px; font-weight:600; color:var(--kx-ink); cursor:pointer; list-style:none;
+}
+#kx-header .kx-mgroup summary::-webkit-details-marker{display:none}
+#kx-header .kx-mgroup summary::after{content:"+"; float:right; color:var(--kx-muted); font-weight:700}
+#kx-header .kx-mgroup[open] summary::after{content:"–"}
+#kx-header .kx-mgroup ul{list-style:none; margin:0 0 10px; padding:0 0 0 12px}
+#kx-header .kx-mgroup a{display:block; padding:9px 0; font-size:14px; color:var(--kx-link); text-decoration:none}
+#kx-header :focus-visible{outline:3px solid #1f6f5c; outline-offset:2px}
+
+@media (max-width:1240px){
+  #kx-header .kx-navlink{padding:8px 4px; font-size:12.5px}
+  #kx-header .kx-actions{gap:6px}
+}
+@media (max-width:1023px){
+  #kx-header .kx-nav{display:none}
+  #kx-header .kx-lang{display:none}
+  #kx-header .kx-burger{display:inline-flex}
+  #kx-header .kx-header-inner{min-height:64px}
+}
+@media (max-width:480px){
+  #kx-header .kx-title{font-size:19px}
+  #kx-header .kx-kicker{font-size:9.5px; letter-spacing:.1em}
+  #kx-header .kx-brand{gap:9px}
+  #kx-header .kx-logo{width:36px; height:36px; border-radius:10px}
+}
+
+/* ---------- Pied de page ---------- */
+#kx-footer{
+  margin-top:56px; padding:44px 0 24px; background:var(--kx-soft); border-top:1px solid var(--kx-line);
+}
+#kx-footer .kx-container{max-width:var(--kx-max); margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+#kx-footer .kx-ftop{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding-bottom:22px; border-bottom:1px solid var(--kx-line)}
+#kx-footer .kx-fbrand{margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--kx-ink)}
+#kx-footer .kx-fpitch{margin:0; max-width:70ch; font-size:13px; line-height:1.55; color:var(--kx-muted)}
+#kx-footer .kx-fgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:26px; padding:26px 0}
+#kx-footer .kx-ftitle{
+  margin:0 0 10px; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#4f716c;
+}
+#kx-footer ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+#kx-footer a{color:var(--kx-link); text-decoration:none; font-size:14px}
+#kx-footer a:hover{color:var(--kx-ink); text-decoration:underline}
+#kx-footer .kx-fbottom{border-top:1px solid var(--kx-line); padding-top:18px; display:grid; gap:8px}
+#kx-footer .kx-fbottom p{margin:0; font-size:13px; color:var(--kx-muted)}
+#kx-footer .kx-fbottom a{font-size:13px; color:var(--kx-link)}
+@media (max-width:600px){
+  #kx-footer{padding-top:32px}
+  #kx-footer .kx-fgrid{gap:18px}
+}
+
+/* Panneau mobile : couvre tout l'écran sous l'en-tête, opaque, et bloque le fond. */
+@media (max-width:1023px){
+  #kx-header .kx-mobilenav{
+    min-height:calc(100dvh - 72px);
+    background:#f8fbfa;
+    box-shadow:0 18px 40px rgba(13,43,54,.16);
+  }
+  body.kx-menu-open{overflow:hidden}
+  body.kx-menu-open .kx-mobilenav{display:block}
+}
+
+/* ---------- Corrections d'alignement avec l'en-tête de l'application ---------- */
+/* 1. Le logo était invisible : la remise à zéro ci-dessus annulait la couleur du SVG. */
+#kx-header .kx-logo svg{width:22px; height:22px; fill:none; stroke:var(--kx-green); color:var(--kx-green)}
+/* 2. Bouton de recherche, présent dans l'application et absent ici. */
+#kx-header .kx-search{
+  display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+  border:1px solid var(--kx-line); border-radius:10px; background:#fff; color:var(--kx-ink); text-decoration:none;
+}
+#kx-header .kx-search:hover{background:var(--kx-soft); border-color:#cfe0da}
+#kx-header .kx-search svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
+/* 3. La langue restait masquée sur mobile alors que l'application la garde. */
+@media (max-width:1023px){
+  #kx-header .kx-lang{
+    display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+    border:1px solid var(--kx-line); border-radius:10px; background:#fff; font-size:0;
+  }
+  #kx-header .kx-lang::before{content:"EN"; font-size:12px; font-weight:700; letter-spacing:.04em}
+  #kx-header .kx-actions{gap:8px}
+}
+
+/* 4. En-tête sur mobile : tout doit tenir sur une ligne, burger compris. */
+#kx-header .kx-header-inner{gap:10px}
+#kx-header .kx-brand{min-width:0}
+#kx-header .kx-actions{flex:0 0 auto}
+@media (max-width:1023px){
+  #kx-header .kx-cta{padding:0 12px; font-size:13px; height:40px}
+}
+@media (max-width:480px){
+  #kx-header .kx-actions{gap:6px}
+  #kx-header .kx-search,#kx-header .kx-lang{width:36px; height:36px}
+  #kx-header .kx-burger{width:38px; height:38px}
+  #kx-header .kx-cta{padding:0 10px; font-size:12.5px; height:36px}
+  #kx-header .kx-title{font-size:18px}
+}
+@media (max-width:400px){
+  #kx-header .kx-cta{display:none}
+}
+
+/* 5. Rendu des icônes : on force explicitement les propriétés que la remise à zéro annule. */
+#kx-header .kx-logo{color:#b7e0cf}
+#kx-header .kx-logo svg,#kx-header .kx-search svg,#kx-header .kx-burger svg{
+  display:block!important; width:22px!important; height:22px!important;
+  fill:none!important; stroke:currentColor!important; stroke-width:2!important;
+  stroke-linecap:round!important; stroke-linejoin:round!important;
+  visibility:visible!important; opacity:1!important;
+}
+#kx-header .kx-search svg{width:18px!important; height:18px!important}
+
+/* 6. Icônes en image de fond : rendu garanti quel que soit le moteur. */
+#kx-header .kx-logo{
+  background:#0d2b36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7e0cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center/22px 22px no-repeat !important;
+}
+#kx-header .kx-logo svg{display:none!important}
+#kx-header .kx-search{
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d2b36' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/18px 18px no-repeat !important;
+}
+#kx-header .kx-search svg{display:none!important}
+
+</style>
+<style>/* inlined kake-app.css */
+/* KAKÈLAB — correctifs de mise en page. Couche ajoutée par-dessus la feuille de l'application.
+   Aucune modification du HTML de l'application : uniquement des règles de rendu. */
+
+/* 1. Titre d'accueil : la colonne de texte était bridée à 11 caractères, d'où un mot par ligne. */
+.cn-editorial .cn-hero h1{max-width:none;text-wrap:balance;text-wrap:pretty}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{max-width:26ch}
+  .cn-hero-grid{grid-template-columns:1.15fr 1fr;gap:clamp(32px,4vw,64px)}
+}
+@media (max-width:1023px){
+  .cn-hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
+}
+@media (max-width:640px){
+  .cn-hero h1{font-size:clamp(28px,8.6vw,38px);line-height:1.08}
+}
+
+/* 2. En-tête : la mention « Recherche clinique » se cassait sur trois lignes. */
+header span.tracking-\[0\.18em\]{white-space:nowrap;letter-spacing:.09em;font-size:.6rem}
+header kbd{white-space:nowrap}
+header .container{padding-inline:clamp(14px,2.4vw,28px)}
+@media (min-width:1024px) and (max-width:1439px){
+  header nav a,header nav button{font-size:12.5px;padding-inline:7px}
+  header .container{gap:10px}
+}
+
+/* Écrans très larges : la colonne de titre respire un peu plus. */
+@media (min-width:1536px){
+  .cn-editorial .cn-hero h1{max-width:30ch}
+  .cn-hero-intro{max-width:38rem}
+}
+
+/* ===== 3. Mouvement (couche ajoutée) : apparition au défilement, en-tête compact ===== */
+@media (prefers-reduced-motion:no-preference){
+  .kx-rv{opacity:0; transform:translateY(12px);
+    transition:opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1)}
+  .kx-rv.kx-in{opacity:1; transform:none}
+  .kx-d1{transition-delay:.06s}.kx-d2{transition-delay:.12s}.kx-d3{transition-delay:.18s}
+  header{transition:box-shadow .25s ease, background-color .25s ease}
+  html.kx-scrolled header{box-shadow:0 6px 20px rgba(13,43,54,.10)}
+  a,button{transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important; transition-duration:.001ms!important}
+}
+
+/* ===== 4. Rythme éditorial : titres de section, cartes, parcours ===== */
+/* Titres de sections de l'accueil : repère vert, serif plus grand, filet de séparation */
+.kl-acc-heading{
+  display:flex; align-items:center; gap:14px;
+  font-family:var(--font-serif,Georgia,"Times New Roman",serif);
+  font-size:clamp(23px,2.5vw,33px); line-height:1.15; letter-spacing:-.015em;
+  padding-block:clamp(18px,2.2vw,26px); text-align:left;
+}
+.kl-acc-heading::before{
+  content:""; flex:0 0 auto; width:10px; height:10px; border-radius:3px;
+  background:#2f6b5a; box-shadow:0 0 0 4px rgba(47,107,90,.12); transform:rotate(45deg);
+}
+.kl-acc-item{border-top:1px solid #dce9e4}
+.kl-acc-item:last-child{border-bottom:1px solid #dce9e4}
+.kl-acc-toolbar{padding-block:10px}
+
+/* Cartes du parcours professionnel */
+.kk-pro-schema{
+  background:#fff; border:1px solid #dce9e4; border-radius:18px;
+  padding:clamp(16px,1.8vw,22px); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kk-pro-schema:hover{transform:translateY(-3px); box-shadow:0 10px 26px rgba(13,43,54,.08); border-color:#b7e0cf}
+.kk-pro-schema h3, .kk-pro-schema h4{letter-spacing:-.01em}
+
+/* Portes d'entrée */
+.cn-path-top{
+  border-left:3px solid #2f6b5a; padding-left:14px; border-radius:2px;
+  transition:background .18s ease, border-color .18s ease;
+}
+.cn-path-top:hover{background:#f1f7f4; border-left-color:#b7e0cf}
+
+/* Têtes de section */
+.cn-section-heading h2, #ecosystem-title-fr, #audience-title-fr{
+  font-family:var(--font-serif,Georgia,serif); letter-spacing:-.02em;
+}
+.cn-section-heading::before{
+  content:""; display:block; width:44px; height:3px; border-radius:2px;
+  background:#2f6b5a; margin-bottom:14px;
+}
+
+/* Héros : plus de présence, filet bas, respiration */
+.cn-hero{border-bottom:1px solid #dce9e4}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{font-size:clamp(40px,4.6vw,62px); line-height:1.03}
+  .cn-hero{padding-block:clamp(40px,5vw,72px)}
+}
+
+/* Bandeaux : rythme vertical homogène */
+.cn-scope-strip, .cn-showcase{padding-block:clamp(28px,3.4vw,52px)}
+
+</style></head>
+<body>
+<a class="skip" href="#micro-titre">Aller à l’action principale</a>
+<div class="wrap">
+<header id="kx-header" class="kx-header"><div class="kx-container kx-header-inner"><a class="kx-brand" href="/"><span class="kx-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg></span><span class="kx-brandtext"><span class="kx-kicker">Recherche clinique</span><span class="kx-title">KAKÈLAB</span></span></a><nav class="kx-nav" aria-label="Navigation principale"><a class="kx-navlink" href="/situation/">Situation</a><a class="kx-navlink is-current" href="/voix/">À voix haute</a><div class="kx-group"><button type="button" class="kx-navlink kx-groupbtn" aria-expanded="false" aria-controls="kx-panel-travailler" id="kx-btn-travailler">Travailler<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="kx-panel" id="kx-panel-travailler" role="group" aria-labelledby="kx-btn-travailler"><ul><li><a href="/fr/probleme">J’ai un problème</a></li><li><a href="/fr/concevoir-un-essai">Concevoir un essai</a></li><li><a href="/fr/concevoir-un-essai/outils">Outils avancés</a></li><li><a href="/fr/outils-etendus">Outils étendus</a></li></ul></div></div><div class="kx-group"><button type="button" class="kx-navlink kx-groupbtn" aria-expanded="false" aria-controls="kx-panel-apprendre" id="kx-btn-apprendre">Apprendre<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="kx-panel" id="kx-panel-apprendre" role="group" aria-labelledby="kx-btn-apprendre"><ul><li><a href="/fr/campus">Campus</a></li><li><a href="/fr/formation">Formation</a></li><li><a href="/fr/entrainement">Se tester et s’entraîner</a></li><li><a href="/fr/progression">Ma progression</a></li><li><a href="/fr/formation-membres">Formation des membres</a></li><li><a href="/fr/explorer">Explorer</a></li><li><a href="/fr/modules">Modules</a></li><li><a href="/fr/essais-complexes">Essais complexes</a></li></ul></div></div><div class="kx-group"><button type="button" class="kx-navlink kx-groupbtn" aria-expanded="false" aria-controls="kx-panel-ressources" id="kx-btn-ressources">Ressources<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="kx-panel" id="kx-panel-ressources" role="group" aria-labelledby="kx-btn-ressources"><ul><li><a href="/fr/ressources">Ressources</a></li><li><a href="/fr/referentiels-essais">ICH E6(R3), SPIRIT, CONSORT</a></li><li><a href="/fr/modeles">Modèles de documents</a></li><li><a href="/fr/livrables">Livrables téléchargeables</a></li><li><a href="/fr/ressources-gratuites">Ressources gratuites</a></li><li><a href="/fr/consentement-audio">Consentement audio</a></li></ul></div></div><div class="kx-group"><button type="button" class="kx-navlink kx-groupbtn" aria-expanded="false" aria-controls="kx-panel-b-nin-r-gion" id="kx-btn-b-nin-r-gion">Bénin & région<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="kx-panel" id="kx-panel-b-nin-r-gion" role="group" aria-labelledby="kx-btn-b-nin-r-gion"><ul><li><a href="/fr/pont-afrique-ouest">Pont Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/afrique-ouest">Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/consentement-cas">Consentement, cas par cas</a></li><li><a href="/fr/cas-afrique-francophone">Cas pédagogiques (fictifs)</a></li><li><a href="/fr/veille">Veille</a></li></ul></div></div><div class="kx-group"><button type="button" class="kx-navlink kx-groupbtn" aria-expanded="false" aria-controls="kx-panel-r-f-rence" id="kx-btn-r-f-rence">Référence<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="kx-panel" id="kx-panel-r-f-rence" role="group" aria-labelledby="kx-btn-r-f-rence"><ul><li><a href="/fr/sources">Sources</a></li><li><a href="/fr/limites">Limites</a></li><li><a href="/fr/comment-ca-marche">Comment ça marche</a></li><li><a href="/fr/systeme">État du système</a></li><li><a href="/fr/auteur">À propos du créateur</a></li><li><a href="/fr/partenariats">Partenariats</a></li><li><a href="/fr/espace-cro">Espace CRO</a></li><li><a href="/fr/hors-ligne">Hors ligne et faible débit</a></li><li><a href="/fr/plan-du-site">Plan du site</a></li></ul></div></div></nav><div class="kx-actions"><a class="kx-search" href="/fr/explorer" aria-label="Rechercher un module, un terme, un outil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a><a class="kx-lang" href="/en" hreflang="en" lang="en">English</a><a class="kx-cta" href="/fr/probleme">Démarrer</a><button type="button" class="kx-burger" id="kx-burger" aria-expanded="false" aria-controls="kx-mobilenav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div></div><div class="kx-mobilenav" id="kx-mobilenav" hidden><a class="kx-mlink" href="/situation/">Situation</a><a class="kx-mlink" href="/voix/">À voix haute</a><details class="kx-mgroup"><summary>Travailler</summary><ul><li><a href="/fr/probleme">J’ai un problème</a></li><li><a href="/fr/concevoir-un-essai">Concevoir un essai</a></li><li><a href="/fr/concevoir-un-essai/outils">Outils avancés</a></li><li><a href="/fr/outils-etendus">Outils étendus</a></li></ul></details><details class="kx-mgroup"><summary>Apprendre</summary><ul><li><a href="/fr/campus">Campus</a></li><li><a href="/fr/formation">Formation</a></li><li><a href="/fr/entrainement">Se tester et s’entraîner</a></li><li><a href="/fr/progression">Ma progression</a></li><li><a href="/fr/formation-membres">Formation des membres</a></li><li><a href="/fr/explorer">Explorer</a></li><li><a href="/fr/modules">Modules</a></li><li><a href="/fr/essais-complexes">Essais complexes</a></li></ul></details><details class="kx-mgroup"><summary>Ressources</summary><ul><li><a href="/fr/ressources">Ressources</a></li><li><a href="/fr/referentiels-essais">ICH E6(R3), SPIRIT, CONSORT</a></li><li><a href="/fr/modeles">Modèles de documents</a></li><li><a href="/fr/livrables">Livrables téléchargeables</a></li><li><a href="/fr/ressources-gratuites">Ressources gratuites</a></li><li><a href="/fr/consentement-audio">Consentement audio</a></li></ul></details><details class="kx-mgroup"><summary>Bénin & région</summary><ul><li><a href="/fr/pont-afrique-ouest">Pont Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/afrique-ouest">Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/consentement-cas">Consentement, cas par cas</a></li><li><a href="/fr/cas-afrique-francophone">Cas pédagogiques (fictifs)</a></li><li><a href="/fr/veille">Veille</a></li></ul></details><details class="kx-mgroup"><summary>Référence</summary><ul><li><a href="/fr/sources">Sources</a></li><li><a href="/fr/limites">Limites</a></li><li><a href="/fr/comment-ca-marche">Comment ça marche</a></li><li><a href="/fr/systeme">État du système</a></li><li><a href="/fr/auteur">À propos du créateur</a></li><li><a href="/fr/partenariats">Partenariats</a></li><li><a href="/fr/espace-cro">Espace CRO</a></li><li><a href="/fr/hors-ligne">Hors ligne et faible débit</a></li><li><a href="/fr/plan-du-site">Plan du site</a></li></ul></details><a class="kx-mlink" href="/fr/probleme">Démarrer</a><a class="kx-mlink" href="/en" hreflang="en" lang="en">English</a></div></header>
+<main>
+<p class="kicker">La voix du terrain — prototype</p>
+<h1>Situation à voix haute</h1>
+<p class="lede">Décrivez votre situation de recherche clinique en parlant : « je dois déclarer un événement grave », « ma visite est hors fenêtre ». KAKÈLAB transcrit sur votre appareil et vous oriente vers la bonne fiche et le bon outil.</p>
+<p><span class="badge">Votre voix reste sur votre appareil — aucun audio envoyé</span></p>
+
+<div class="safety" role="note" aria-label="Consigne de sécurité avant utilisation">
+<p style="margin:0"><strong>Ne dictez jamais</strong> de nom, d’identifiant, de numéro de participant, de dossier médical ou de document patient. Décrivez seulement la situation, sans identifiant. Le texte transcrit peut contenir des erreurs : relisez et corrigez avant toute action. Le protocole, les SOP du promoteur et la réglementation applicable priment toujours.</p>
+</div>
+
+
+
+<section class="card" aria-labelledby="micro-titre">
+<h2 id="micro-titre">Parler à KAKÈLAB</h2>
+<p><span class="mic-state"><span class="mic-dot" aria-hidden="true"></span><span id="mic-state-text">Micro inactif</span></span></p>
+<svg class="pulse" viewBox="0 0 600 64" aria-hidden="true" preserveAspectRatio="none"><path d="M0 32 H120 l14-22 18 40 14-30 10 12 H300 l14-22 18 40 14-30 10 12 H600"/></svg>
+<p>
+<button id="mic" class="primary" type="button">Activer le micro et parler</button>
+<button id="stop" type="button" disabled>■ Arrêter</button>
+</p>
+<p id="status" role="status" aria-live="polite">Micro non activé. Rien n’est téléchargé avant votre clic.</p>
+<p id="dl" hidden><progress id="dlbar" max="100" value="0" aria-label="Progression du téléchargement du modèle"></progress> <span id="dltext"></span></p>
+<div class="note">
+<p><strong>Premier usage :</strong> le moteur de transcription TinyASR et le modèle français (environ <strong>31 Mo</strong> au total) se téléchargent depuis les sources officielles, de préférence en Wi-Fi. Ils sont ensuite mis en cache dans votre navigateur. La transcription se fait localement, dans cette page.</p>
+</div>
+
+<label for="texte"><strong>Votre situation, en texte modifiable</strong></label>
+<textarea id="texte" placeholder="Exemple : je dois déclarer un SAE, quel délai selon mon protocole ? Ou tapez ici au clavier, sans micro."></textarea>
+<div class="lex" id="lexique" aria-label="Corrections du lexique recherche clinique"></div>
+<p>
+<button id="orienter" class="primary" type="button">M’orienter</button>
+<button id="effacer" type="button">Effacer</button>
+</p>
+<div id="orientation" aria-live="polite"></div>
+</section>
+<ol class="steps3" aria-label="Parcours en trois étapes">
+<li><strong>Décrivez</strong> votre situation, à la voix ou au clavier, sans aucun identifiant.</li>
+<li><strong>Relisez</strong> et corrigez la transcription, sigles compris.</li>
+<li><strong>Orientez-vous</strong> vers la fiche ou l’outil, puis vérifiez dans votre protocole.</li>
+</ol>
+
+<details class="acc">
+<summary>Exemples à essayer</summary>
+<div class="acc-body">
+<section aria-labelledby="exemples">
+<h2 id="exemples">Exemples à essayer</h2>
+<div class="grid">
+<div class="card"><h3>Sécurité</h3><p>« Je dois déclarer un événement grave, SAE ou SUSAR, quel délai ? »</p></div>
+<div class="card"><h3>Visites</h3><p>« Ma visite est hors fenêtre, comment calculer la tolérance ? »</p></div>
+<div class="card"><h3>Monitoring</h3><p>« Je prépare une visite de monitoring ARC, quelle checklist ? »</p></div>
+<div class="card"><h3>Qualité</h3><p>« J’ai une déviation, je dois ouvrir une CAPA. »</p></div>
+</div>
+</section>
+</div>
+</details>
+
+<details class="acc">
+<summary>Comment ça marche, honnêtement</summary>
+<div class="acc-body">
+<section>
+<h2>Comment ça marche, honnêtement</h2>
+<ul>
+<li>Moteur <strong>TinyASR</strong> (Telegram, licence Apache 2.0) en WebAssembly, modèle français <code>fr-de</code> téléchargé à la demande depuis Hugging Face <code>TelegramMessenger/TinyASR</code>, mis en cache localement.</li>
+<li>Aucun audio n’est envoyé à un serveur par cette page ; aucun compte, aucune conservation par KAKÈLAB.</li>
+<li>Français d’abord. Aucun pack fon ou yoruba n’est publié par TinyASR à ce jour : nous ne le promettons pas.</li>
+<li>Erreurs possibles sur les sigles et noms propres : les boutons de correction du lexique (SAE, SUSAR, ARC, CRA, CAPA, RBQM) aident, la relecture reste obligatoire.</li>
+<li>Sans micro ou sans téléchargement, tapez votre situation au clavier : l’orientation fonctionne aussi.</li>
+</ul>
+</section>
+</div>
+</details>
+</main>
+<footer id="kx-footer" class="kx-footer"><div class="kx-container"><div class="kx-ftop"><p class="kx-fbrand">KAKÈLAB</p><p class="kx-fpitch">Un outil d’orientation opérationnelle et documentaire pour la recherche clinique. Il ne remplace ni le protocole, ni les SOP, ni les responsables compétents.</p></div><div class="kx-fgrid"><div class="kx-fcol"><p class="kx-ftitle">Travailler</p><ul><li><a href="/fr/probleme">J’ai un problème</a></li><li><a href="/fr/concevoir-un-essai">Concevoir un essai</a></li><li><a href="/fr/concevoir-un-essai/outils">Outils avancés</a></li><li><a href="/fr/outils-etendus">Outils étendus</a></li></ul></div><div class="kx-fcol"><p class="kx-ftitle">Apprendre</p><ul><li><a href="/fr/campus">Campus</a></li><li><a href="/fr/formation">Formation</a></li><li><a href="/fr/entrainement">Se tester et s’entraîner</a></li><li><a href="/fr/progression">Ma progression</a></li><li><a href="/fr/formation-membres">Formation des membres</a></li><li><a href="/fr/explorer">Explorer</a></li><li><a href="/fr/modules">Modules</a></li><li><a href="/fr/essais-complexes">Essais complexes</a></li></ul></div><div class="kx-fcol"><p class="kx-ftitle">Ressources</p><ul><li><a href="/fr/ressources">Ressources</a></li><li><a href="/fr/referentiels-essais">ICH E6(R3), SPIRIT, CONSORT</a></li><li><a href="/fr/modeles">Modèles de documents</a></li><li><a href="/fr/livrables">Livrables téléchargeables</a></li><li><a href="/fr/ressources-gratuites">Ressources gratuites</a></li><li><a href="/fr/consentement-audio">Consentement audio</a></li></ul></div><div class="kx-fcol"><p class="kx-ftitle">Bénin & région</p><ul><li><a href="/fr/pont-afrique-ouest">Pont Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/afrique-ouest">Bénin &amp; Afrique de l’Ouest</a></li><li><a href="/fr/consentement-cas">Consentement, cas par cas</a></li><li><a href="/fr/cas-afrique-francophone">Cas pédagogiques (fictifs)</a></li><li><a href="/fr/veille">Veille</a></li></ul></div><div class="kx-fcol"><p class="kx-ftitle">Référence</p><ul><li><a href="/fr/sources">Sources</a></li><li><a href="/fr/limites">Limites</a></li><li><a href="/fr/comment-ca-marche">Comment ça marche</a></li><li><a href="/fr/systeme">État du système</a></li><li><a href="/fr/auteur">À propos du créateur</a></li><li><a href="/fr/partenariats">Partenariats</a></li><li><a href="/fr/espace-cro">Espace CRO</a></li><li><a href="/fr/hors-ligne">Hors ligne et faible débit</a></li><li><a href="/fr/plan-du-site">Plan du site</a></li></ul></div><div class="kx-fcol"><p class="kx-ftitle">Confiance</p><ul><li><a href="/fr/confidentialite">Confidentialité</a></li><li><a href="/fr/mentions-legales">Mentions légales</a></li><li><a href="/fr/mes-donnees">Mes données</a></li><li><a href="/fr/registre-donnees">Registre des données</a></li><li><a href="/fr/methode-editoriale">Méthode éditoriale</a></li><li><a href="/fr/contact">Contact</a></li><li><a href="/fr/newsletter">Newsletter gratuite</a></li><li><a href="/feed.xml">Flux RSS</a></li><li><a href="/fr/propriete-intellectuelle">Propriété intellectuelle</a></li><li><a href="https://www.instagram.com/kevin48life/">@kevin48life</a></li><li><a href="https://www.tiktok.com/@cafedubenin">@cafedubenin</a></li><li><a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a></li><li><a href="/fr/statut-et-versions">Statut et versions</a></li><li><a href="/fr/comment-citer">Comment citer</a></li></ul></div></div><div class="kx-fbottom"><p>KAKÈLAB — le pont de la recherche clinique, du Bénin à l’Afrique de l’Ouest. Contenus sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license noopener" target="_blank">CC BY 4.0</a>.</p><p><a href="/fr/statut-et-versions">Statut et versions</a> · <a href="/fr/methode-editoriale">Méthode</a> · <a href="/fr/comment-citer">Comment citer</a> · <a href="/feed.xml">Flux RSS</a> · <a href="https://www.instagram.com/kevin48life/" rel="noopener" target="_blank">@kevin48life</a> · <a href="https://www.tiktok.com/@cafedubenin" rel="noopener" target="_blank">@cafedubenin</a></p></div></div></footer>
+</div>
+<script>/* inlined voix/voix.js */
+"use strict";
+/* KAKÈLAB — Situation à voix haute (prototype)
+   Transcription locale TinyASR (Apache 2.0) en WebAssembly.
+   Moteur et modèle téléchargés à la demande depuis les sources officielles,
+   mis en cache dans le navigateur. Aucun audio envoyé. */
+const $ = (id) => document.getElementById(id);
+const status = (s) => { $("status").textContent = s;
+  const el = $("mic-state-text"); if (!el) return;
+  if (document.body.classList.contains("listening")) el.textContent = "Micro en écoute";
+  else if (/Erreur|impossible|refusé/i.test(s)) { document.body.classList.add("mic-error"); el.textContent = "Micro en erreur — clavier disponible"; }
+  else if (/Arrêté/i.test(s)) el.textContent = "Micro arrêté";
+  else if (/prêt/i.test(s)) el.textContent = "Moteur prêt, micro inactif";
+  else if (/Téléchargement/i.test(s)) el.textContent = "Téléchargement du modèle…";
+  else el.textContent = "Micro inactif";
+};
+const WASM_BASE = "https://dkaraush.github.io/tinyasr/web/";
+const HF = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/";
+const CACHE = "kakelab-voix-tinyasr-v1";
+
+async function cachedFetch(url, label) {
+  let cache = null;
+  try { cache = await caches.open(CACHE); const hit = await cache.match(url); if (hit) return hit.arrayBuffer(); } catch (e) { /* cache indisponible */ }
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(label + " : téléchargement impossible (" + r.status + ")");
+  const total = +r.headers.get("content-length") || 0;
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  $("dl").hidden = false;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); got += value.length;
+    if (total) { $("dlbar").value = Math.round(100 * got / total); $("dltext").textContent = label + " : " + (got / 1e6).toFixed(1) + " / " + (total / 1e6).toFixed(1) + " Mo"; }
+  }
+  const buf = await new Blob(parts).arrayBuffer();
+  if (cache) { try { await cache.put(url, new Response(buf.slice(0))); } catch (e) { /* quota */ } }
+  return buf;
+}
+async function gunzip(buf) {
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return buf;
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+async function pickWasm() {
+  try {
+    const b = await cachedFetch(WASM_BASE + "tinyasr-relaxed.wasm", "Moteur TinyASR");
+    if (WebAssembly.validate(b)) return b;
+  } catch (e) { /* repli ci-dessous */ }
+  return cachedFetch(WASM_BASE + "tinyasr.wasm", "Moteur TinyASR");
+}
+
+const workerSrc = `
+let x=null, MEM=null, M=0, S=0;
+const mem=()=>new Uint8Array(MEM.buffer);
+function str(p){if(!p)return null;const m=mem();let e=p;while(m[e])e++;return new TextDecoder().decode(m.slice(p,e));}
+function put(b){const p=x.tinyasr_alloc(b.length);mem().set(b,p);return[p,b.length];}
+function withPcm(a,f){const p=x.tinyasr_alloc(a.length*4);new Float32Array(MEM.buffer,p,a.length).set(a);try{return f(p);}finally{x.tinyasr_dealloc(p,a.length*4);}}
+onmessage=async(ev)=>{
+  const m=ev.data;
+  try{
+    if(m.type==="init"){
+      const ex=new WebAssembly.Instance(new WebAssembly.Module(m.wasm),{env:{now:()=>performance.now()/1000}}).exports;
+      x=ex; MEM=ex.memory;
+      const a=put(new Uint8Array(m.model)), v=put(new Uint8Array(m.vad)), err=x.tinyasr_alloc(256);
+      M=x.tinyasr_load(a[0],a[1],v[0],v[1],err,256);
+      const e=str(err); x.tinyasr_dealloc(err,256);
+      if(!M) throw new Error(e||"modèle illisible");
+      if(m.para){const pb=put(new Uint8Array(m.para)),pe=x.tinyasr_alloc(256);x.tinyasr_set_para(M,pb[0],pb[1],pe,256);x.tinyasr_dealloc(pe,256);}
+      postMessage({type:"ready"});
+    }else if(m.type==="start"){
+      const l=put(new TextEncoder().encode("fr\0")), err=x.tinyasr_alloc(512); mem()[err]=0;
+      S=x.tinyasr_session_new(M,l[0],x.tinyasr_clock(),1,0,err,512);
+      const e=str(err); x.tinyasr_dealloc(err,512);
+      if(!S) throw new Error(e||"session impossible");
+    }else if(m.type==="audio"){
+      if(S) postMessage({type:"events",ev:JSON.parse(str(withPcm(m.x,p=>x.tinyasr_session_push(S,p,m.x.length))))});
+    }else if(m.type==="stop"){
+      if(S){postMessage({type:"events",ev:JSON.parse(str(x.tinyasr_session_finish(S)))});x.tinyasr_session_free(S);S=0;}
+      postMessage({type:"stopped"});
+    }
+  }catch(err){postMessage({type:"error",text:String(err&&err.message||err)});}
+};`;
+
+let worker = null, ready = false, recording = null;
+let committed = "", partial = "";
+function renderText() {
+  const t = (committed + (partial ? " " + partial : "")).trim();
+  if (t) $("texte").value = t;
+  lexique();
+}
+function onWorker(ev) {
+  const m = ev.data;
+  if (m.type === "ready") { ready = true; $("dl").hidden = true; status("Moteur prêt. Cliquez à nouveau sur le micro pour parler."); $("mic").disabled = false; }
+  else if (m.type === "error") { status("Erreur de transcription : " + m.text + " Vous pouvez taper au clavier."); stopMic(false); }
+  else if (m.type === "events") {
+    for (const e of m.ev) {
+      if (e.type === "commit" || e.type === "replace") {
+        const words = e.words.filter(w => w.text !== "
+" && w.text !== "
+
+").map(w => w.text).join(" ");
+        if (e.type === "replace") committed = words; else committed = (committed + " " + words).trim();
+        partial = "";
+      } else if (e.type === "partial") {
+        partial = [...(e.open || []), ...(e.tail || [])].map(w => w.text).join(" ");
+      }
+    }
+    renderText();
+  }
+}
+async function boot() {
+  status("Téléchargement du moteur et du modèle français (environ 31 Mo, une seule fois)…");
+  const [wasm, model, vad, para] = await Promise.all([
+    pickWasm(),
+    cachedFetch(HF + "fr-de.tzf.gz", "Modèle français").then(gunzip),
+    cachedFetch(HF + "silero_vad.onnx.gz", "Détection de voix").then(gunzip),
+    cachedFetch(HF + "tinypar.tpar.gz", "Paragraphes").then(gunzip).catch(() => null),
+  ]);
+  worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" })));
+  worker.onmessage = onWorker;
+  const transfer = [wasm, model, vad].concat(para ? [para] : []);
+  worker.postMessage({ type: "init", wasm, model, vad, para }, transfer);
+}
+async function openMic(onChunk) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const ctx = new AudioContext();
+  const proc = "class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.t=0;this.o=[]}" +
+    "process(i){const c=i[0][0];if(!c)return true;let t=this.t;while(t<c.length-1){const k=Math.floor(t),f=t-k;this.o.push(c[k]+(c[k+1]-c[k])*f);t+=this.r}this.t=t-c.length;" +
+    "if(this.o.length>=640){const o=Float32Array.from(this.o);this.o=[];this.port.postMessage(o,[o.buffer])}return true}}registerProcessor('p',P)";
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([proc], { type: "text/javascript" })));
+  const src = ctx.createMediaStreamSource(stream), node = new AudioWorkletNode(ctx, "p");
+  node.port.onmessage = (ev) => onChunk(ev.data);
+  src.connect(node);
+  if (ctx.state === "suspended") await ctx.resume();
+  return { stream, ctx };
+}
+async function startMic() {
+  if (!ready) { $("mic").disabled = true; try { await boot(); } catch (e) { status("Chargement impossible : " + e.message + " Vérifiez la connexion, ou tapez au clavier."); $("mic").disabled = false; } return; }
+  try {
+    committed = $("texte").value.trim(); partial = "";
+    worker.postMessage({ type: "start" });
+    recording = await openMic((x) => worker.postMessage({ type: "audio", x }, [x.buffer]));
+    document.body.classList.remove("mic-error"); document.body.classList.add("listening");
+    $("mic").disabled = true; $("mic").classList.add("rec"); $("stop").disabled = false;
+    status("Écoute… parlez, puis cliquez Arrêter. Aucun audio n’est envoyé.");
+  } catch (e) { status("Micro refusé ou indisponible : " + e.message + " Vous pouvez taper au clavier."); }
+}
+function stopMic(announce = true) {
+  if (recording) { recording.stream.getTracks().forEach(t => t.stop()); recording.ctx.close(); recording = null; }
+  if (worker && ready) worker.postMessage({ type: "stop" });
+  document.body.classList.remove("listening");
+  $("mic").disabled = false; $("mic").classList.remove("rec"); $("stop").disabled = true;
+  if (announce) status("Arrêté. Relisez et corrigez le texte, puis cliquez M’orienter.");
+  lexique();
+}
+$("mic").addEventListener("click", startMic);
+$("stop").addEventListener("click", () => stopMic(true));
+$("effacer").addEventListener("click", () => { committed = ""; partial = ""; $("texte").value = ""; $("orientation").innerHTML = ""; lexique(); });
+
+const LEX = [
+  [/s[ée] a/gi, "SAE"], [/susar/gi, "SUSAR"], [/a r c/gi, "ARC"], [/c r a/gi, "CRA"],
+  [/capa/gi, "CAPA"], [/rbqm/gi, "RBQM"], [/ecrf/gi, "eCRF"], [/etmf/gi, "eTMF"],
+];
+function lexique() {
+  const box = $("lexique"); box.innerHTML = "";
+  const t = $("texte").value;
+  for (const [re, mot] of LEX) {
+    if (re.test(t) && !t.includes(mot)) {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = "Corriger en " + mot;
+      b.addEventListener("click", () => { $("texte").value = $("texte").value.replace(re, mot); lexique(); });
+      box.appendChild(b);
+    }
+    re.lastIndex = 0;
+  }
+}
+$("texte").addEventListener("input", lexique);
+
+const ROUTES = [
+  { mots: ["sae", "susar", "événement grave", "evenement grave", "sécurité", "securite", "pharmacovigilance"], titre: "Sécurité : SAE / SUSAR", texte: "Ouvrez la boîte à outils de la passerelle situation, outil 2 « Échéance SAE / SUSAR » : saisissez le délai exact de votre protocole, aucun délai universel n’est appliqué.", lien: "/situation/", lienTexte: "Passerelle situation et outils" },
+  { mots: ["fenêtre", "fenetre", "visite", "tolérance", "tolerance", "hors fenêtre"], titre: "Fenêtre de visite", texte: "Outil 1 « Fenêtre de visite » de la passerelle situation : date de référence, jour cible, tolérance. Vérifiez J0 ou J1 dans le protocole.", lien: "/situation/", lienTexte: "Passerelle situation et outils" },
+  { mots: ["monitoring", "arc", "cra", "monitorée", "monitoree"], titre: "Monitoring ARC / CRA", texte: "Checklists par rôle et moment (outil 10) et parcours métiers de la passerelle situation.", lien: "/situation/", lienTexte: "Passerelle situation" },
+  { mots: ["capa", "déviation", "deviation", "qualité", "qualite", "audit"], titre: "Qualité, déviations, CAPA", texte: "Outil 3 « Suivi d’actions et CAPA » et matrice de risques RBQM (outil 4).", lien: "/situation/", lienTexte: "Passerelle situation et outils" },
+  { mots: ["recrutement", "inclusion", "screening"], titre: "Recrutement", texte: "Projection de recrutement (outil 7) et taille d’échantillon pédagogique (outil 8).", lien: "/situation/", lienTexte: "Passerelle situation et outils" },
+  { mots: ["éthique", "ethique", "autorisation", "soumission", "réglementation", "reglementation"], titre: "Éthique et autorisations", texte: "Suivi des soumissions éthique / autorité (outil 14) et repères pays d’Afrique de l’Ouest à revérifier à la source.", lien: "/situation/", lienTexte: "Passerelle situation" },
+  { mots: ["consentement"], titre: "Consentement", texte: "Cas de consentement et modèles KAKÈLAB existants.", lien: "/fr/consentement-cas", lienTexte: "Cas de consentement" },
+  { mots: ["formation", "gcp", "quiz", "entraînement", "entrainement"], titre: "Formation", texte: "Entraînement, quiz et formations gratuites repérées.", lien: "/fr/entrainement", lienTexte: "Entraînement" },
+];
+$("orienter").addEventListener("click", () => {
+  const t = $("texte").value.toLowerCase();
+  const out = $("orientation");
+  if (!t.trim()) { out.innerHTML = "<p>Décrivez d’abord votre situation, à la voix ou au clavier.</p>"; return; }
+  const hits = ROUTES.filter(r => r.mots.some(m => t.includes(m)));
+  if (!hits.length) {
+    out.innerHTML = "<div class='card'><h3>Orientation générale</h3><p>Je n’ai pas reconnu de mot-clé précis. Partez de la passerelle situation : seize portes d’entrée, annuaires vérifiés et boîte à outils complète.</p><p><a href='/situation/'>Ouvrir la passerelle situation</a> · <a href='/fr/outils'>Les 13 outils pratiques</a></p></div>";
+    return;
+  }
+  out.innerHTML = hits.map(r =>
+    "<div class='card'><h3>" + r.titre + "</h3><p>" + r.texte + "</p><p><a href='" + r.lien + "'>" + r.lienTexte + "</a></p></div>"
+  ).join("");
+});
+lexique();
+
+</script>
+<script>/* inlined kake-chrome/menu.js */
+/* KAKÈLAB — menus de l'en-tête commun (pages statiques). */
+(function () {
+  var head = document.getElementById('kx-header');
+  if (!head) return;
+  var groups = [].slice.call(head.querySelectorAll('.kx-groupbtn'));
+  function closeAll(except) {
+    groups.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  }
+  groups.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      closeAll(btn);
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!head.contains(e.target)) closeAll(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeAll(null); }
+  });
+  var burger = document.getElementById('kx-burger');
+  var panel = document.getElementById('kx-mobilenav');
+  if (burger && panel) {
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      burger.setAttribute('aria-label', open ? 'Ouvrir le menu' : 'Fermer le menu');
+      if (open) { panel.setAttribute('hidden', ''); document.body.classList.remove('kx-menu-open'); }
+      else { panel.removeAttribute('hidden'); document.body.classList.add('kx-menu-open'); }
+    });
+  }
+})();
+
+</script>
+<script>/* inlined kake-motion.js */
+/* KAKÈLAB — mouvement discret : apparition au défilement, en-tête compact.
+   Les classes sont ajoutées par ce script : si le script ne charge pas, rien n'est masqué. */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  function onScroll(){
+    if (window.scrollY > 30) root.classList.add('kx-scrolled');
+    else root.classList.remove('kx-scrolled');
+  }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  if (reduce) return;
+
+  function start(){
+    var main = document.querySelector('main');
+    if (!main) return;
+    var nodes = main.querySelectorAll('section, article, [class*="rounded-2xl"]');
+    var i = 0, list = [];
+    Array.prototype.forEach.call(nodes, function(el){
+      if (el.closest('header, footer, nav')) return;
+      if (el.hasAttribute('data-kx-skip')) return;
+      var r = el.getBoundingClientRect();
+      if (r.height < 60 || el.offsetParent === null) return;
+      if (el.parentElement && el.parentElement.closest('.kx-rv')) return;
+      el.classList.add('kx-rv', 'kx-d' + (i % 3)); i++; list.push(el);
+    });
+    if (!('IntersectionObserver' in window)){
+      list.forEach(function(el){ el.classList.add('kx-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('kx-in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.05});
+    list.forEach(function(el){ io.observe(el); });
+    /* filet de sécurité : tout ce qui est encore caché après 6 s est révélé */
+    setTimeout(function(){ list.forEach(function(el){ el.classList.add('kx-in'); }); }, 6000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 120); });
+  else setTimeout(start, 120);
+})();
+
+</script>
+</body>
+</html>
