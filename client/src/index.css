@@ -16,3 +16,4 @@
 /* Mode sombre optionnel (bouton en bas à gauche). Le mode clair n'est pas modifié. */
 html.cn-dark { filter: invert(1) hue-rotate(180deg); background: #fff; }
 html.cn-dark img, html.cn-dark video, html.cn-dark picture, html.cn-dark canvas, html.cn-dark iframe { filter: invert(1) hue-rotate(180deg); }
+@import "./styles/refonte-2026.css";

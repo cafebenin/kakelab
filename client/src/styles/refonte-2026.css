@@ -1,0 +1,302 @@
+/* KAKÈLAB — correctifs de mise en page. Couche ajoutée par-dessus la feuille de l'application.
+   Aucune modification du HTML de l'application : uniquement des règles de rendu. */
+
+/* 1. Titre d'accueil : la colonne de texte était bridée à 11 caractères, d'où un mot par ligne. */
+.cn-editorial .cn-hero h1{max-width:none;text-wrap:balance;text-wrap:pretty}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{max-width:26ch}
+  .cn-hero-grid{grid-template-columns:1.15fr 1fr;gap:clamp(32px,4vw,64px)}
+}
+@media (max-width:1023px){
+  .cn-hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
+}
+@media (max-width:640px){
+  .cn-hero h1{font-size:clamp(28px,8.6vw,38px);line-height:1.08}
+}
+
+/* 2. En-tête : la mention « Recherche clinique » se cassait sur trois lignes. */
+header span.tracking-\[0\.18em\]{white-space:nowrap;letter-spacing:.09em;font-size:.6rem}
+header kbd{white-space:nowrap}
+header .container{padding-inline:clamp(14px,2.4vw,28px)}
+@media (min-width:1024px) and (max-width:1439px){
+  header nav a,header nav button{font-size:12.5px;padding-inline:7px}
+  header .container{gap:10px}
+}
+
+/* Écrans très larges : la colonne de titre respire un peu plus. */
+@media (min-width:1536px){
+  .cn-editorial .cn-hero h1{max-width:30ch}
+  .cn-hero-intro{max-width:38rem}
+}
+
+/* ===== 3. Mouvement (couche ajoutée) : apparition au défilement, en-tête compact ===== */
+@media (prefers-reduced-motion:no-preference){
+  .kx-rv{opacity:0; transform:translateY(12px);
+    transition:opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1)}
+  .kx-rv.kx-in{opacity:1; transform:none}
+  .kx-d1{transition-delay:.06s}.kx-d2{transition-delay:.12s}.kx-d3{transition-delay:.18s}
+  header{transition:box-shadow .25s ease, background-color .25s ease}
+  html.kx-scrolled header{box-shadow:0 6px 20px rgba(13,43,54,.10)}
+  a,button{transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important; transition-duration:.001ms!important}
+}
+
+/* ===== 4. Rythme éditorial : titres de section, cartes, parcours ===== */
+/* Titres de sections de l'accueil : repère vert, serif plus grand, filet de séparation */
+.kl-acc-heading{
+  display:flex; align-items:center; gap:14px;
+  font-family:var(--font-serif,Georgia,"Times New Roman",serif);
+  font-size:clamp(23px,2.5vw,33px); line-height:1.15; letter-spacing:-.015em;
+  padding-block:clamp(18px,2.2vw,26px); text-align:left;
+}
+.kl-acc-heading::before{
+  content:""; flex:0 0 auto; width:10px; height:10px; border-radius:3px;
+  background:#2f6b5a; box-shadow:0 0 0 4px rgba(47,107,90,.12); transform:rotate(45deg);
+}
+.kl-acc-item{border-top:1px solid #dce9e4}
+.kl-acc-item:last-child{border-bottom:1px solid #dce9e4}
+.kl-acc-toolbar{padding-block:10px}
+
+/* Cartes du parcours professionnel */
+.kk-pro-schema{
+  background:#fff; border:1px solid #dce9e4; border-radius:18px;
+  padding:clamp(16px,1.8vw,22px); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kk-pro-schema:hover{transform:translateY(-3px); box-shadow:0 10px 26px rgba(13,43,54,.08); border-color:#b7e0cf}
+.kk-pro-schema h3, .kk-pro-schema h4{letter-spacing:-.01em}
+
+/* Portes d'entrée */
+.cn-path-top{
+  border-left:3px solid #2f6b5a; padding-left:14px; border-radius:2px;
+  transition:background .18s ease, border-color .18s ease;
+}
+.cn-path-top:hover{background:#f1f7f4; border-left-color:#b7e0cf}
+
+/* Têtes de section */
+.cn-section-heading h2, #ecosystem-title-fr, #audience-title-fr{
+  font-family:var(--font-serif,Georgia,serif); letter-spacing:-.02em;
+}
+.cn-section-heading::before{
+  content:""; display:block; width:44px; height:3px; border-radius:2px;
+  background:#2f6b5a; margin-bottom:14px;
+}
+
+/* Héros : plus de présence, filet bas, respiration */
+.cn-hero{border-bottom:1px solid #dce9e4}
+@media (min-width:1024px){
+  .cn-editorial .cn-hero h1{font-size:clamp(40px,4.6vw,62px); line-height:1.03}
+  .cn-hero{padding-block:clamp(40px,5vw,72px)}
+}
+
+/* Bandeaux : rythme vertical homogène */
+.cn-scope-strip, .cn-showcase{padding-block:clamp(28px,3.4vw,52px)}
+/* KAKÈLAB — en-tête et pied de page communs aux pages statiques (/voix/, /situation/).
+   Mêmes mesures, mêmes couleurs et mêmes mots que l'application React :
+   barre de 72 px, fond #f8fbfa translucide, encre #0d2b36, vert doux #b7e0cf. */
+
+#kx-header, #kx-footer{
+  --kx-ink:#0d2b36; --kx-paper:#f8fbfa; --kx-soft:#edf4f1; --kx-green:#b7e0cf;
+  --kx-muted:#58716f; --kx-link:#355a57; --kx-line:#dfe9e6; --kx-max:1200px;
+  font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--kx-ink); box-sizing:border-box;
+}
+/* Les pages /voix/ et /situation/ ont leurs propres regles header/footer : on repart du
+   navigateur pour que l'ossature commune soit identique partout. */
+#kx-header, #kx-header *, #kx-footer, #kx-footer *{all:revert}
+#kx-header *, #kx-footer *{box-sizing:border-box}
+#kx-header{display:block; margin:0; max-width:none; width:auto; border-radius:0; padding:0}
+/* La page /voix/ est un document centre : l'en-tete occupe toute la largeur, comme dans l'application. */
+#kx-header{width:100vw; margin-left:calc(50% - 50vw); left:0}
+#kx-footer{display:block; margin:56px 0 0; max-width:none; width:auto; border-radius:0}
+#kx-footer{width:100vw; margin-left:calc(50% - 50vw)}
+
+/* ---------- En-tête ---------- */
+#kx-header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(248,251,250,.92);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--kx-line);
+}
+#kx-header .kx-container{max-width:var(--kx-max); margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+#kx-header .kx-header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px}
+#kx-header .kx-brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+#kx-header .kx-logo{
+  display:flex; align-items:center; justify-content:center; width:40px; height:40px;
+  border-radius:12px; background:var(--kx-ink); color:var(--kx-green); flex:0 0 auto;
+}
+#kx-header .kx-brandtext{display:flex; flex-direction:column; line-height:1}
+#kx-header .kx-kicker{
+  font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--kx-muted); white-space:nowrap;
+}
+#kx-header .kx-title{
+  margin-top:4px; font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--kx-ink);
+}
+#kx-header .kx-nav{display:flex; align-items:center; gap:2px}
+#kx-header .kx-navlink{
+  display:inline-flex; align-items:center; gap:4px; padding:8px 6px; border:0; background:none;
+  font:inherit; font-size:13px; font-weight:500; color:#49615f; text-decoration:none;
+  border-radius:8px; cursor:pointer; white-space:nowrap;
+}
+#kx-header .kx-navlink:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-navlink.is-current{color:var(--kx-ink); font-weight:700}
+#kx-header .kx-group{position:relative}
+#kx-header .kx-groupbtn svg{transition:transform .18s ease}
+#kx-header .kx-groupbtn[aria-expanded="true"]{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-groupbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+#kx-header .kx-panel{
+  position:absolute; top:calc(100% + 8px); left:0; z-index:70; min-width:260px; padding:10px;
+  background:#fff; border:1px solid var(--kx-line); border-radius:12px;
+  box-shadow:0 18px 40px rgba(13,43,54,.14); display:none;
+}
+#kx-header .kx-groupbtn[aria-expanded="true"] + .kx-panel{display:block}
+#kx-header .kx-panel ul{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+#kx-header .kx-panel a{
+  display:block; padding:8px 10px; border-radius:8px; font-size:14px; color:var(--kx-link); text-decoration:none;
+}
+#kx-header .kx-panel a:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-actions{display:flex; align-items:center; gap:10px}
+#kx-header .kx-lang{font-size:13px; color:var(--kx-muted); text-decoration:none; padding:8px 6px; border-radius:8px}
+#kx-header .kx-lang:hover{background:var(--kx-soft); color:var(--kx-ink)}
+#kx-header .kx-cta{
+  display:inline-flex; align-items:center; height:36px; padding:0 16px; border-radius:8px;
+  background:var(--kx-ink); color:#fff; font-size:14px; font-weight:700; text-decoration:none;
+}
+#kx-header .kx-cta:hover{background:#12414f}
+#kx-header .kx-burger{
+  display:none; width:44px; height:44px; padding:0; border:1px solid var(--kx-line); border-radius:10px;
+  background:#fff; cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+#kx-header .kx-burger span{display:block; width:18px; height:2px; background:var(--kx-ink); border-radius:2px}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+#kx-header .kx-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#kx-header .kx-mobilenav{
+  max-height:calc(100dvh - 72px); overflow:auto; padding:8px clamp(16px,4vw,32px) 24px;
+  border-top:1px solid var(--kx-line); background:var(--kx-paper);
+}
+#kx-header .kx-mobilenav[hidden]{display:none}
+#kx-header .kx-mlink{
+  display:block; padding:14px 2px; border-bottom:1px solid var(--kx-line);
+  color:var(--kx-ink); font-size:15px; font-weight:600; text-decoration:none;
+}
+#kx-header .kx-mgroup{border-bottom:1px solid var(--kx-line)}
+#kx-header .kx-mgroup summary{
+  padding:14px 2px; font-size:15px; font-weight:600; color:var(--kx-ink); cursor:pointer; list-style:none;
+}
+#kx-header .kx-mgroup summary::-webkit-details-marker{display:none}
+#kx-header .kx-mgroup summary::after{content:"+"; float:right; color:var(--kx-muted); font-weight:700}
+#kx-header .kx-mgroup[open] summary::after{content:"–"}
+#kx-header .kx-mgroup ul{list-style:none; margin:0 0 10px; padding:0 0 0 12px}
+#kx-header .kx-mgroup a{display:block; padding:9px 0; font-size:14px; color:var(--kx-link); text-decoration:none}
+#kx-header :focus-visible{outline:3px solid #1f6f5c; outline-offset:2px}
+
+@media (max-width:1240px){
+  #kx-header .kx-navlink{padding:8px 4px; font-size:12.5px}
+  #kx-header .kx-actions{gap:6px}
+}
+@media (max-width:1023px){
+  #kx-header .kx-nav{display:none}
+  #kx-header .kx-lang{display:none}
+  #kx-header .kx-burger{display:inline-flex}
+  #kx-header .kx-header-inner{min-height:64px}
+}
+@media (max-width:480px){
+  #kx-header .kx-title{font-size:19px}
+  #kx-header .kx-kicker{font-size:9.5px; letter-spacing:.1em}
+  #kx-header .kx-brand{gap:9px}
+  #kx-header .kx-logo{width:36px; height:36px; border-radius:10px}
+}
+
+/* ---------- Pied de page ---------- */
+#kx-footer{
+  margin-top:56px; padding:44px 0 24px; background:var(--kx-soft); border-top:1px solid var(--kx-line);
+}
+#kx-footer .kx-container{max-width:var(--kx-max); margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+#kx-footer .kx-ftop{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding-bottom:22px; border-bottom:1px solid var(--kx-line)}
+#kx-footer .kx-fbrand{margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--kx-ink)}
+#kx-footer .kx-fpitch{margin:0; max-width:70ch; font-size:13px; line-height:1.55; color:var(--kx-muted)}
+#kx-footer .kx-fgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:26px; padding:26px 0}
+#kx-footer .kx-ftitle{
+  margin:0 0 10px; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#4f716c;
+}
+#kx-footer ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+#kx-footer a{color:var(--kx-link); text-decoration:none; font-size:14px}
+#kx-footer a:hover{color:var(--kx-ink); text-decoration:underline}
+#kx-footer .kx-fbottom{border-top:1px solid var(--kx-line); padding-top:18px; display:grid; gap:8px}
+#kx-footer .kx-fbottom p{margin:0; font-size:13px; color:var(--kx-muted)}
+#kx-footer .kx-fbottom a{font-size:13px; color:var(--kx-link)}
+@media (max-width:600px){
+  #kx-footer{padding-top:32px}
+  #kx-footer .kx-fgrid{gap:18px}
+}
+
+/* Panneau mobile : couvre tout l'écran sous l'en-tête, opaque, et bloque le fond. */
+@media (max-width:1023px){
+  #kx-header .kx-mobilenav{
+    min-height:calc(100dvh - 72px);
+    background:#f8fbfa;
+    box-shadow:0 18px 40px rgba(13,43,54,.16);
+  }
+  body.kx-menu-open{overflow:hidden}
+  body.kx-menu-open .kx-mobilenav{display:block}
+}
+
+/* ---------- Corrections d'alignement avec l'en-tête de l'application ---------- */
+/* 1. Le logo était invisible : la remise à zéro ci-dessus annulait la couleur du SVG. */
+#kx-header .kx-logo svg{width:22px; height:22px; fill:none; stroke:var(--kx-green); color:var(--kx-green)}
+/* 2. Bouton de recherche, présent dans l'application et absent ici. */
+#kx-header .kx-search{
+  display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+  border:1px solid var(--kx-line); border-radius:10px; background:#fff; color:var(--kx-ink); text-decoration:none;
+}
+#kx-header .kx-search:hover{background:var(--kx-soft); border-color:#cfe0da}
+#kx-header .kx-search svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
+/* 3. La langue restait masquée sur mobile alors que l'application la garde. */
+@media (max-width:1023px){
+  #kx-header .kx-lang{
+    display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+    border:1px solid var(--kx-line); border-radius:10px; background:#fff; font-size:0;
+  }
+  #kx-header .kx-lang::before{content:"EN"; font-size:12px; font-weight:700; letter-spacing:.04em}
+  #kx-header .kx-actions{gap:8px}
+}
+
+/* 4. En-tête sur mobile : tout doit tenir sur une ligne, burger compris. */
+#kx-header .kx-header-inner{gap:10px}
+#kx-header .kx-brand{min-width:0}
+#kx-header .kx-actions{flex:0 0 auto}
+@media (max-width:1023px){
+  #kx-header .kx-cta{padding:0 12px; font-size:13px; height:40px}
+}
+@media (max-width:480px){
+  #kx-header .kx-actions{gap:6px}
+  #kx-header .kx-search,#kx-header .kx-lang{width:36px; height:36px}
+  #kx-header .kx-burger{width:38px; height:38px}
+  #kx-header .kx-cta{padding:0 10px; font-size:12.5px; height:36px}
+  #kx-header .kx-title{font-size:18px}
+}
+@media (max-width:400px){
+  #kx-header .kx-cta{display:none}
+}
+
+/* 5. Rendu des icônes : on force explicitement les propriétés que la remise à zéro annule. */
+#kx-header .kx-logo{color:#b7e0cf}
+#kx-header .kx-logo svg,#kx-header .kx-search svg,#kx-header .kx-burger svg{
+  display:block!important; width:22px!important; height:22px!important;
+  fill:none!important; stroke:currentColor!important; stroke-width:2!important;
+  stroke-linecap:round!important; stroke-linejoin:round!important;
+  visibility:visible!important; opacity:1!important;
+}
+#kx-header .kx-search svg{width:18px!important; height:18px!important}
+
+/* 6. Icônes en image de fond : rendu garanti quel que soit le moteur. */
+#kx-header .kx-logo{
+  background:#0d2b36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7e0cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center/22px 22px no-repeat !important;
+}
+#kx-header .kx-logo svg{display:none!important}
+#kx-header .kx-search{
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d2b36' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/18px 18px no-repeat !important;
+}
+#kx-header .kx-search svg{display:none!important}
