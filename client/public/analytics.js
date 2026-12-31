@@ -44,13 +44,20 @@
   var prefs = function () {
     if (pb) return;
     pb = document.createElement('button'); pb.type = 'button'; pb.textContent = t('Mesure d\u2019audience', 'Audience measurement');
-    pb.style.cssText = 'position:fixed;left:72px;bottom:8px;z-index:40;padding:4px 8px;min-height:24px;border-radius:8px;border:1px solid #b9d8cc;background:#fff;color:#1c4f45;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85';
+    pb.style.cssText = 'position:fixed;left:72px;bottom:8px;z-index:40;padding:4px 8px;min-height:44px;border-radius:8px;border:1px solid #b9d8cc;background:#fff;color:#1c4f45;font:12px system-ui,sans-serif;cursor:pointer;opacity:.85';
     pb.addEventListener('click', function () { show(); });
     document.body.appendChild(pb);
   };
   var init = function () {
     var c = get();
-    if (c === 'yes') { load(); prefs(); } else if (c === 'no') { prefs(); } else { show(); }
+    if (c === 'yes') { load(); prefs(); return; }
+    if (c === 'no') { prefs(); return; }
+    // File unique de bandeaux : l'avertissement médical d'abord, jamais deux fixes empilés.
+    var disclaimerDone = false;
+    try { disclaimerDone = localStorage.getItem('cn_disclaimer_v1') === 'accepted'; } catch (e) {}
+    if (disclaimerDone) { show(); return; }
+    var onDone = function () { window.removeEventListener('cn-disclaimer-done', onDone); show(); };
+    window.addEventListener('cn-disclaimer-done', onDone);
   };
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
 })();
